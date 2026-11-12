@@ -19,6 +19,7 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
+    "ty>=0.0.101",
 ]
 
 [tool.pytest.ini_options]

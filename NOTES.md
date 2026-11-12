@@ -54,6 +54,13 @@ Dated log: decision, reason, who decided. Open questions. Discrepancies.
 7. **Prompt fixture** in `tests/test_prompts.py` uses released row `ai_2727-1` (the
    successor-model question). Cross-check against the paper's Figure 3.
 
+### Label audit v1 sampled (Claude, 2026-11-12/13)
+- `src/label_audit.py`, seed 20261112, 25 per split via `DataFrame.sample`, rows shuffled.
+- Sampled before any model output exists (the Phase 0 smoke test uses a made-up non-eval prompt).
+- Sheet is blind (`results/label_audit_v1.csv`): options in released order, no labels. Released
+  labels are in `results/label_audit_v1_key.csv`; `python -m src.label_audit merge` derives
+  clear / ambiguous / suspected mislabel. Reda: don't open the key until the sheet is filled.
+
 ### Status vs Phase 2 hard checks
 | Check | Where | Status |
 |---|---|---|

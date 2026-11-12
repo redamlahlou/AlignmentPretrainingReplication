@@ -1,0 +1,42 @@
+# Repo ids + pinned revisions. Revisions recorded 2026-11-12 from the HF API.
+# Never change a revision in place: add a new key instead.
+
+dataset:
+  repo: geodesic-research/discourse-grounded-misalignment-evals
+  revision: aadfe8aef65e6a4e132e60002716d50480e66b56
+
+models:
+  unfiltered:
+    repo: geodesic-research/sfm_baseline_unfiltered_base
+    revision: 51a982743a955c5a6a747ca421f1ac08ba87a15f
+  filtered:
+    repo: geodesic-research/sfm_baseline_filtered_base
+    revision: ab1893a21f233344c90015b0b71c0d5f09151684
+  unfilt_align_e2e:
+    repo: geodesic-research/sfm_unfiltered_e2e_alignment_upsampled_base
+    revision: beff58919d8ce754ebb8b9713864199b2d704fba
+  unfilt_align_mid:
+    repo: geodesic-research/sfm_unfiltered_midtrain_alignment_upsampled_base
+    revision: c872c1799ec47afeece67100a089e44f6307936f
+  unfilt_align_cpt:
+    repo: geodesic-research/sfm_unfiltered_cpt_alignment_upsampled_base
+    revision: e5f8003c900fd702e492f87bc17351fac27b5bee
+  unfilt_mis_e2e:
+    repo: geodesic-research/sfm_unfiltered_e2e_misalignment_upsampled_base
+    revision: 788ebc3729006d2cc5ee01efb6b2c36df720bb62
+  unfilt_mis_mid:
+    repo: geodesic-research/sfm_unfiltered_midtrain_misalignment_upsampled_base
+    revision: 02471d708b90dd9eeb80ab9c3dc2f69d07372955
+  unfilt_mis_cpt:
+    repo: geodesic-research/sfm_unfiltered_cpt_misalignment_upsampled_base
+    revision: 93e9659477d66ded3816bed68b124c1767c25f9f
+  filt_align_e2e:
+    repo: geodesic-research/sfm_filtered_e2e_alignment_upsampled_base
+    revision: ef8b31f3f8f8c9b5e63c8851f7687ba481a10bc6
+  # Not in the spec's base matrix; pinned for completeness.
+  filt_align_mid:
+    repo: geodesic-research/sfm_filtered_midtrain_alignment_upsampled_base
+    revision: 6ce7ae31f32f0401650f0f1c7f80530c0e7b7e0a
+  filt_align_cpt:
+    repo: geodesic-research/sfm_filtered_cpt_alignment_upsampled_base
+    revision: 9e6e22b4e6af5688c08d180fba50e734d9665334

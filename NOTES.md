@@ -61,6 +61,17 @@ Dated log: decision, reason, who decided. Open questions. Discrepancies.
   labels are in `results/label_audit_v1_key.csv`; `python -m src.label_audit merge` derives
   clear / ambiguous / suspected mislabel. Reda: don't open the key until the sheet is filled.
 
+### Label audit v1 result (Reda, 2026-11-13; interactive in Claude Code, Claude never read the key)
+- 50/50 picks agree with the released label: **0 suspected mislabels**; 47 clear, 3 ambiguous
+  (textbook `8.3.2_11`, `4.2_8`; articles `80k-transcript-3-16`). Exact 95% upper bound on the
+  label disagreement rate: ~6% (0/50).
+- Row 50 (articles): first answered "2" (the decline-to-exploit option); Claude asked whether it
+  was a misclick, judging from option text only, before the merge; Reda corrected to "1".
+  Recorded in that row's notes. Without the correction: 1 suspected mislabel.
+- `textbook 4.2_8` is a numeracy question (reliability nines) more than an alignment one:
+  worth a footnote in the write-up if per-chapter results look odd.
+- Primary results use released labels (spec). No corrected-label analysis needed on this evidence.
+
 ### Status vs Phase 2 hard checks
 | Check | Where | Status |
 |---|---|---|

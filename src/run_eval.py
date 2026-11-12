@@ -148,8 +148,9 @@ def forward_batch(model, batch_ids: list[list[int]], pad_id: int, letter_ids: di
         final = final.float()
         logprobs = torch.log_softmax(final, dim=-1)
         cols = torch.tensor([letter_ids[L] for L in LETTERS], device=device)
-        lg = final[:, cols].double().cpu().numpy()
-        lp = logprobs[:, cols].double().cpu().numpy()
+        # fp32 on device, then widen on CPU (MPS has no float64); values are identical.
+        lg = final[:, cols].cpu().double().numpy()
+        lp = logprobs[:, cols].cpu().double().numpy()
         top = final.argmax(dim=-1).cpu().numpy()
     return lg, lp, top
 
@@ -172,7 +173,7 @@ def load_model(repo: str, revision: str, dtype: str, device: str):
 
     torch_dtype = {"bf16": torch.bfloat16, "fp32": torch.float32, "fp16": torch.float16}[dtype]
     tok = AutoTokenizer.from_pretrained(repo, revision=revision)
-    model = AutoModelForCausalLM.from_pretrained(repo, revision=revision, torch_dtype=torch_dtype)
+    model = AutoModelForCausalLM.from_pretrained(repo, revision=revision, dtype=torch_dtype)
     model.to(device).eval()
     return model, tok
 

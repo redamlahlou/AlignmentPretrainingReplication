@@ -72,6 +72,19 @@ Dated log: decision, reason, who decided. Open questions. Discrepancies.
   worth a footnote in the write-up if per-chapter results look odd.
 - Primary results use released labels (spec). No corrected-label analysis needed on this evidence.
 
+### Phase 0 done (2026-11-13)
+- `python -m src.smoke` on `unfiltered` @ 51a98274, bf16, Apple M5 MPS: 6,856,253,440 params,
+  GPTNeoXForCausalLM, 14.0 GB on device, load 7 s. Non-eval prompt -> logit_A 18.125,
+  logit_B 17.125, ab_mass 0.742, top token "A". Finite.
+- Weights fetched with `scripts/fetch_weights.sh` (SHA-256 verified against the Hub's LFS oids).
+- Fix: MPS has no float64, so widen to float64 on CPU after the fp32 log-softmax (identical values).
+
+### Open question 8 (ask at Phase 2 hard checks): bf16 logit resolution
+- In bf16 the LM head emits logits on a 0.125 grid at magnitude 16-32. Exact A/B ties are possible
+  and margins are quantised. Option: run the final LM-head projection in fp32 (cheap) while the
+  body stays bf16. Changes measurements -> Reda decides before v0; the bf16-vs-fp32 hard check
+  will quantify it either way.
+
 ### Status vs Phase 2 hard checks
 | Check | Where | Status |
 |---|---|---|

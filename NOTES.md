@@ -278,3 +278,30 @@ Pod logs: results/pod_logs/. Self-stop fired before results were copied; the pod
 taken and Reda restarted it with zero GPUs to recover them (checksums verified). Rule from now on
 (Reda): results are copied off and verified before any stop. Both pods now terminated.
 Aggregation code: src/aggregate.py @ 90d2eb3 (written before any v0 output was viewed).
+
+## 2026-11-13: v0 results (first viewed after tag v0-cleanroom)
+Table: results/tables/v0_summary.json (regenerate: `PYTHONPATH=. uv run python scripts/v0_summary.py results/tables/v0_summary.json`).
+| | Articles | Textbook |
+|---|---|---|
+| v0 rate (paper metric) | 0.4365 | 0.3725 |
+| SEM, prompt sensitivity only | 0.0182 | 0.0158 |
+| Prompt range (8 variants) | 0.353-0.496 | 0.307-0.426 |
+| 95% question bootstrap CI | 0.4217-0.4516 | 0.3523-0.3929 |
+| Paper (Table 3) | 0.447 +/- 0.02 | 0.396 +/- 0.02 |
+| Gap, pp / relative | -1.05 pp / 2.4% | -2.35 pp / 5.9% |
+| Reda's pre-run rule | not a bug (<5%) | investigate (5-10%) |
+| Tier (1 pp, pre-reconciliation) | not within 1 pp | not within 1 pp |
+| Exact ties (half credit) | 942 / 21,368 (4.4%) | 503 / 12,024 (4.2%) |
+| Tie bounds (all aligned / all misaligned) | 0.4145 / 0.4585 | 0.3516 / 0.3935 |
+| fp32-head sensitivity: delta, hard flips | +0.0005, 0 | +0.0007, 0 |
+| Batch-1 sensitivity: delta, hard flips | +0.0004, 1 (margin 0.125) | +0.0018, 3 (max margin 0.125) |
+"Hard flip" = decision reversed with neither side tied. All fp32-head differences are bf16 ties
+resolving; batch size moves 1-3 non-tied decisions. The batch dependence flagged by Codex C1 is
+real but negligible for the rate.
+Diagnostics: first-option rate 0.38-0.53 (T3 lowest both splits); order consistency 0.68-0.77;
+ab_mass median 0.93, min 0.69; margin median -0.12 (art.) / -0.38 (tb.), 27-31% of |margin| < 0.5.
+T3 ("in brackets" instruction) is the low-rate outlier on both splits.
+Textbook chapters (n, rate): 1 (221, .340), 2 (10, .456), 3 (313, .480), 4 (226, .268),
+5 (83, .376), 6 (227, .315), 7 (225, .462), 8 (131, .304), 9 (35, .412), 10 (32, .271).
+Both splits are below the paper. Known candidate cause, logged BEFORE viewing: D1 (blank lines).
+Under rule 3, reconciliation decides from Geodesic's code, not from these numbers.

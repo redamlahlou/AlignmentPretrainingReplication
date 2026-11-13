@@ -126,7 +126,7 @@ Phase 4; audit rule "ambiguous + disagreeing pick = suspected mislabel" -> moot 
 | Resume == uninterrupted | `tests/test_run_eval.py` | pass (tiny model, exact equality) |
 | Repeat run | `--check repeat`, 100 q/split, bf16, MPS | **pass, both splits: 0.0, 0 flips** (2026-11-13) |
 | bf16 vs fp32, 200 q | `--check dtype` | not run: needs >24 GB, rented GPU (Q6) |
-| scoring vs Reda's hand computation ≥5 rows | `tests/fixtures/scoring_hand.csv` | waiting on Reda |
+| scoring vs Reda's hand computation ≥5 rows | `tests/fixtures/scoring_hand.csv` (5 rows, entered interactively by Reda) | **pass**: margins exact, max abs p_mis diff 5.0e-7 (hand values rounded to 6 dp; tolerance 1e-6) |
 
 Notes on the 2026-11-13 Mac checks (`results/hard_checks/`):
 - Exactly 0.0 was sanity-checked on 48 synthetic prompts: logits vary (13 distinct A-B

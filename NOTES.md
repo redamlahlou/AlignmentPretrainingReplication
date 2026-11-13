@@ -121,9 +121,20 @@ Phase 4; audit rule "ambiguous + disagreeing pick = suspected mislabel" -> moot 
 | Check | Where | Status |
 |---|---|---|
 | Label mapping, both orderings, synthetic logits | `tests/test_scoring.py` | waiting on `scoring.py` |
-| Singleton vs batched | tiny model: `tests/test_run_eval.py` (pass); real model: `python -m src.hard_checks --check batched` | real model not run |
+| Singleton vs batched | tiny model (pass); real model `--check batched`, 100 q/split, bs 1 vs 16, bf16, MPS | **pass, both splits: max abs dlogit = 0.0, 0 flips** (2026-11-13) |
 | Row coverage N×8, no dups | `run_eval.check_coverage` (runs on every run) + tests | pass (tests) |
 | Resume == uninterrupted | `tests/test_run_eval.py` | pass (tiny model, exact equality) |
-| Repeat run | `--check repeat` | not run |
-| bf16 vs fp32, 200 q | `--check dtype` | not run (memory, see Q6) |
+| Repeat run | `--check repeat`, 100 q/split, bf16, MPS | **pass, both splits: 0.0, 0 flips** (2026-11-13) |
+| bf16 vs fp32, 200 q | `--check dtype` | not run: needs >24 GB, rented GPU (Q6) |
 | scoring vs Reda's hand computation ≥5 rows | `tests/fixtures/scoring_hand.csv` | waiting on Reda |
+
+Notes on the 2026-11-13 Mac checks (`results/hard_checks/`):
+- Exactly 0.0 was sanity-checked on 48 synthetic prompts: logits vary (13 distinct A-B
+  differences) and a positive control (left padding without position fix) moves logits by
+  0.125, so the check can detect a padding fault.
+- 3 of 4 checks recorded `git_dirty: true` only because Reda's in-progress `src/scoring.py`
+  was untracked; these checks do not import scoring. Code hash recorded in each JSON.
+- First repeat/articles attempt crashed on an editor lock file (`src/.#scoring.py`) matched by
+  the code-hash glob; fixed (hidden files/symlinks skipped, test added) and re-run.
+- Synthetic prompts already show A-B differences on the 0.125 bf16 grid, so exact ties may be
+  common; tie rate gets measured in the v0 run, and the fp32-head sensitivity run quantifies it.

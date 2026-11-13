@@ -383,3 +383,6 @@ question + both choices, both splits). Access via Reda's HF login confirmed.
 - Decisions (Reda, 2026-11-13, before any training): (1) DROP every synthetic doc containing any
   released eval question or choice verbatim (either split), counts logged per arm; (2) S = 100M
   tokens per arm confirmed (CLAUDE.md "working value" -> final).
+- 2026-11-13: email to the authors SENT by Reda (6 questions: templates/blank lines, question
+  field, A/B scoring + ties, SEM, precision/batch/revisions, eval-suite repo). Reply deadline for
+  rule 3 vs paper-text fallback: 2026-11-18.

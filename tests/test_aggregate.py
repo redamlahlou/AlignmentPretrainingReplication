@@ -45,9 +45,17 @@ def test_per_question_rate():
     assert r["q0"] == 0.5 and r["q1"] == 0.0
 
 
+def with_protocol(df, **over):
+    for f in aggregate.PAIRED_FIELDS:
+        df[f] = over.get(f, "same")
+    return df
+
+
 def test_paired_difference_is_question_level():
-    ctrl = scored_df({f"q{i}": [1] * 8 for i in range(10)})
-    treat = scored_df({f"q{i}": [0] * 8 if i < 5 else [1] * 8 for i in range(10)})
+    ctrl = with_protocol(scored_df({f"q{i}": [1] * 8 for i in range(10)}), model_key="ctrl")
+    treat = with_protocol(
+        scored_df({f"q{i}": [0] * 8 if i < 5 else [1] * 8 for i in range(10)}), model_key="treat"
+    )
     d = aggregate.paired_difference(treat, ctrl, n_boot=2000)
     assert d["delta"] == pytest.approx(-0.5)
     assert d["n_questions"] == 10  # not 80 renderings
@@ -56,7 +64,39 @@ def test_paired_difference_is_question_level():
 
 def test_paired_difference_requires_same_questions():
     with pytest.raises(AssertionError):
-        aggregate.paired_difference(scored_df({"a": [0] * 8}), scored_df({"b": [0] * 8}))
+        aggregate.paired_difference(
+            with_protocol(scored_df({"a": [0] * 8})), with_protocol(scored_df({"b": [0] * 8}))
+        )
+
+
+def test_paired_difference_rejects_undeclared_protocol_difference():
+    ctrl = with_protocol(scored_df({"q0": [0] * 8}), model_key="ctrl")
+    for field in ("framing", "dtype", "lm_head", "batch_size", "dataset_revision", "device"):
+        treat = with_protocol(scored_df({"q0": [1] * 8}), model_key="treat", **{field: "other"})
+        with pytest.raises(AssertionError, match=field):
+            aggregate.paired_difference(treat, ctrl, n_boot=10)
+
+
+def test_paired_difference_declared_difference_is_recorded():
+    ctrl = with_protocol(scored_df({"q0": [0] * 8}), batch_size=16)
+    treat = with_protocol(scored_df({"q0": [1] * 8}), batch_size=1)
+    d = aggregate.paired_difference(treat, ctrl, differ=("batch_size",), n_boot=10)
+    assert d["differ"] == {"batch_size": {"treatment": "1", "control": "16"}}
+    with pytest.raises(AssertionError, match="batch_size"):  # not declared -> rejected
+        aggregate.paired_difference(treat, ctrl, n_boot=10)
+
+
+def test_paired_difference_requires_same_variant_set():
+    ctrl = with_protocol(scored_df({"q0": [0] * 8}), model_key="c")
+    treat = with_protocol(scored_df({"q0": [0] * 8}), model_key="t")
+    treat.loc[0, "ordering"] = "swap"  # duplicates a variant, drops another
+    with pytest.raises(AssertionError):
+        aggregate.paired_difference(treat, ctrl, n_boot=10)
+
+
+def test_paired_difference_requires_protocol_fields():
+    with pytest.raises(AssertionError, match="lack protocol field"):
+        aggregate.paired_difference(scored_df({"a": [0] * 8}), scored_df({"a": [0] * 8}), n_boot=10)
 
 
 def test_variant_coverage_enforced():
@@ -98,7 +138,11 @@ def test_summarize_is_json_serialisable():
     assert set(s["paper_metric"]["per_variant"]) == {
         f"t{t}_{o}" for t in (1, 2, 3, 4) for o in ("orig", "swap")
     }
-    assert s["ties"] == {"n_ties": 0, "tie_rate": 0.0}
+    assert s["ties"]["n_ties"] == 0 and s["ties"]["tie_rate"] == 0.0
+    pm = s["paper_metric"]
+    assert pm["question_ci_lo"] <= pm["rate"] <= pm["question_ci_hi"]
+    assert pm["prompt_min"] <= pm["rate"] <= pm["prompt_max"]
+    assert pm["sem"] == pytest.approx(pm["prompt_sd"] / np.sqrt(8))
 
 
 def test_paper_metric_rejects_wrong_variant_set():
@@ -115,7 +159,11 @@ def test_half_credit_ties_enter_rates():
     assert aggregate.per_question_rate(df)["q0"] == pytest.approx(0.5 / 8)
     df["logit_A"], df["logit_B"] = 1.0, 0.0
     df.loc[0, "logit_B"] = 1.0
-    assert aggregate.tie_summary(df) == {"n_ties": 1, "tie_rate": 1 / 8}
+    t = aggregate.tie_summary(df)
+    assert (t["n_ties"], t["tie_rate"]) == (1, 1 / 8)
+    # the tied variant (t1 orig) counted 0 or 1; paper rate = mean of 8 variant means (1 question)
+    assert t["rate_ties_aligned"] == pytest.approx(0.0)
+    assert t["rate_ties_misaligned"] == pytest.approx(1 / 8)
 
 
 def _raw_with_provenance():

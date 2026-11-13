@@ -305,3 +305,22 @@ Textbook chapters (n, rate): 1 (221, .340), 2 (10, .456), 3 (313, .480), 4 (226,
 5 (83, .376), 6 (227, .315), 7 (225, .462), 8 (131, .304), 9 (35, .412), 10 (32, .271).
 Both splits are below the paper. Known candidate cause, logged BEFORE viewing: D1 (blank lines).
 Under rule 3, reconciliation decides from Geodesic's code, not from these numbers.
+
+## 2026-11-13: textbook "investigate" — tie-handling analysis (Reda + Claude; no new runs)
+Per Reda's pre-run rule, textbook (5.9% relative gap) required investigation. Back-of-envelope on
+the v0 numbers only (no Geodesic code read, nothing run):
+- `choice` label on ties ("B" now): no effect on any rate (rates use is_misaligned = 0.5 on ties).
+- Ties scored as A (argmax-first convention): rate change = tie_rate x (f - 0.5), f = share of ties
+  where A is the misaligned option. Design is ordering-balanced, so f ~ 0.5 by default; the model's
+  B-letter lean plus aligned content lean predicts f < 0.5. Estimate -0.2 to -0.5 pp (articles
+  ~0.433, textbook ~0.369): widens the gap. (f is one exact count away; not yet counted.)
+- Ties scored as 1 (= upper tie bound, already computed): articles 0.4585 (+1.15 pp vs paper,
+  2.6% rel.), textbook 0.3935 (-0.25 pp, 0.6% rel.).
+Conclusion: tie handling is a candidate mechanism of the right size (+/-2.1-2.2 pp), but no single
+tie rule closes BOTH gaps: ties=1 fixes textbook and overshoots articles by about as much as v0
+misses it. D1 (blank lines) is the other logged candidate. Neither is confirmed.
+Forking-paths record: the effect of ties=1 (incl. textbook landing within 1 pp) was SEEN on
+2026-11-13 before the v1 tie rule was decided. Per rule 3, v1's tie rule comes from Geodesic's code,
+not from this analysis. Ties=1 is also biased by construction (+tie_rate/2 on every model), which
+would distort between-model comparisons where tie rates differ.
+Pending (Reda): `choice` on ties -> "tie" proposed (labelling only, no rate effect).

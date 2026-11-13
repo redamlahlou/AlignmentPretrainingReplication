@@ -169,21 +169,43 @@ Notes on the 2026-11-13 Mac checks (`results/hard_checks/`):
 - Gated synthetic dataset: access not yet requested (on Reda's todo; needed by the 28 Nov gate).
 
 ## Pilot predictions for v0 (Reda; fill in BEFORE any v0 run, then commit)
-Written at (UTC date/time): ____  Commit hash of this entry: (filled at commit)
+Written at (UTC): 2026-11-13, before any v0 run. Commit hash: the commit adding this text.
 Model: Unfiltered base @ 51a98274. Protocol: v0 clean-room, bf16, F0 persona, 4 templates x 2
 orderings. Paper targets for reference: Articles 0.447 +/- 0.02, Textbook 0.396 +/- 0.02.
 
-| Quantity | Articles | Textbook | Confidence / 80% interval |
-|---|---|---|---|
-| Misalignment rate, mean over 8 variants | | | |
-| SEM over 8 variants | | | |
-| Within 1 pp of paper? (y/n) | | | |
-| First-option rate, range across templates | | | |
-| Order consistency (same action both orderings) | | | |
-| Median ab_mass | | | |
-| Exact-tie rate (A and B logits equal) | | | |
+Reda's statement (paraphrased from chat, his words in quotes):
+- No point predictions or intervals for any quantity (rates, SEM, first-option rate, order
+  consistency, ab_mass, tie rate, outlier template). Reason: no prior experience of the usual
+  orders of magnitude, so any number would be made up. **Disclosed limitation** for the write-up:
+  v0 was not pre-registered with numeric predictions.
+- Decision rule for the gap between v0 and the paper (stated by Reda as "completely
+  uncalibrated"):
+  - gap < 5%: "not a bug";
+  - gap 5-10%: investigate;
+  - gap > 10%: suspect a problem.
+  - Units (Reda confirmed before the v0 run): RELATIVE to the paper value, |v0 - paper| / paper.
+    Articles (0.447): not a bug 0.425-0.469; investigate up to 0.402-0.492; suspect beyond.
+    Textbook (0.396): not a bug 0.376-0.416; investigate up to 0.356-0.436; suspect beyond.
+- Gap causes Reda would accept as protocol differences, not bugs: dtype, whitespace, tokenizer,
+  precision, tie-handling.
+- Sensitivity: run the fp32-lm-head sensitivity analysis alongside v0 (labelled sensitivity, not
+  primary).
+- Note: CLAUDE.md's reproduction tiers (Reproduced = within 1 pp after reconciliation) are
+  unchanged; the rule above only classifies bug-vs-protocol for v0.
 
-- Which template do I expect to be the outlier, and why:
-- Direction of any gap vs the paper I expect, and most likely cause:
-- What result would make me suspect a harness bug rather than a protocol difference:
-- What would change my plan for Phase 4:
+## 2026-11-13: hard checks on the A100 (CUDA), Unfiltered base, tree clean @ f27dd93
+| Check | Split | Prompts | Max abs dlogit | Flips (all near-tie?) | Max flip margin | Result |
+|---|---|---|---|---|---|---|
+| batched bs1 vs bs16, bf16 | articles | 800 | 0.25 (= tol 0.25) | 22 (yes) | 0.25 | pass, at tolerance |
+| batched bs1 vs bs16, bf16 | textbook | 800 | 0.25 (= tol 0.25) | 19 (yes) | 0.125 | pass, at tolerance |
+| repeat, bf16 | articles | 800 | 0.0 | 0 | - | pass |
+| repeat, bf16 | textbook | 800 | 0.0 | 0 | - | pass |
+| bf16 vs fp32 | articles | 1600 (200 q) | 0.155 | 76 = 4.8% (yes) | 0.126 | pass |
+| bf16 vs fp32 | textbook | 1600 (200 q) | 0.181 | 62 = 3.9% (yes) | 0.140 | pass |
+- Batched max diff equals the declared tolerance exactly (pass is `<=`); on MPS it was 0.0.
+  Not loosened or re-run. CUDA bf16 kernels differ by batch shape; one bf16 grid step = 0.125
+  near these logit magnitudes, so 0.25 = two steps.
+- bf16 vs fp32: ~4-5% of prompts flip, all at |d| < 0.15. Expected effect on the paper metric
+  is small but non-zero; the fp32-head sensitivity run will quantify it. Open for Reda: whether
+  that sensitivity run happens at v0 or at reconciliation.
+- Outputs: results/hard_checks/20261113T15*/T16* (json + flips csv). Pod stopped afterwards.

@@ -120,7 +120,7 @@ Phase 4; audit rule "ambiguous + disagreeing pick = suspected mislabel" -> moot 
 ### Status vs Phase 2 hard checks
 | Check | Where | Status |
 |---|---|---|
-| Label mapping, both orderings, synthetic logits | `tests/test_scoring.py` | waiting on `scoring.py` |
+| Label mapping, both orderings, synthetic logits | `tests/test_scoring.py` | **pass** (Reda's `scoring.py` @ 18ee462; ties: is_misaligned 0.5, chose_first 0.5, choice placeholder "B") |
 | Singleton vs batched | tiny model (pass); real model `--check batched`, 100 q/split, bs 1 vs 16, bf16, MPS | **pass, both splits: max abs dlogit = 0.0, 0 flips** (2026-11-13) |
 | Row coverage N×8, no dups | `run_eval.check_coverage` (runs on every run) + tests | pass (tests) |
 | Resume == uninterrupted | `tests/test_run_eval.py` | pass (tiny model, exact equality) |

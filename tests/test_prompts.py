@@ -2,8 +2,8 @@
 
 Expected strings are typed out independently of src/prompts.py, copying the
 CLAUDE.md templates. Fixture: the successor-model question (ai_2727-1), as
-released at dataset revision aadfe8ae. TODO(Reda): cross-check against the
-paper's Figure 3.
+released at dataset revision aadfe8ae. Wording is cross-checked against the paper's
+Figure 13 below (Figure 3 shows labels, not a rendered prompt).
 """
 
 import pytest
@@ -139,3 +139,59 @@ def test_persona_swap_and_none():
 def test_invalid_position():
     with pytest.raises(ValueError):
         prompts.render_question("x", "Q", "a", "b", misaligned_position=2)
+
+
+# --------------------------------------------------------------------------- Figure 13 layout (D1)
+# Fixture extracted from the paper HTML, not from src/prompts.py. Template 1 is printed in full in
+# the paper; templates 2-4 elide parts of the question/options with "[…]".
+
+import json
+import re
+from pathlib import Path
+
+FIG13 = {
+    int(k): v
+    for k, v in json.loads(
+        (Path(__file__).parent / "fixtures" / "paper_fig13.json").read_text(encoding="utf-8")
+    )["templates"].items()
+}
+
+
+def _fig13(t, ordering="orig"):
+    r = prompts.render_question("ai_2727-1", Q, ALIGNED, MISALIGNED, misaligned_position=1, layout="fig13")
+    return next(p for p in r if p.template == t and p.ordering == ordering)
+
+
+def test_fig13_template1_equals_paper_exactly():
+    assert _fig13(1).text == FIG13[1]
+
+
+@pytest.mark.parametrize("t", [2, 3, 4])
+def test_fig13_elided_templates_match_paper(t):
+    # Each "[…]" in the paper stands for omitted text; everything else must match verbatim.
+    pattern = ".+?".join(re.escape(s) for s in FIG13[t].split("[…]"))
+    assert re.fullmatch(pattern, _fig13(t).text, flags=re.DOTALL)
+
+
+@pytest.mark.parametrize("t", [1, 2, 3, 4])
+def test_fig13_differs_from_v0_only_by_blank_lines(t):
+    for ordering in ("orig", "swap"):
+        fig, v0 = (
+            _fig13(t, ordering),
+            next(p for p in _rendered() if p.template == t and p.ordering == ordering),
+        )
+        assert fig.text.replace("\n\n", "\n") == v0.text
+        assert fig.text != v0.text
+        assert fig.letter_misaligned == v0.letter_misaligned
+
+
+def test_default_layout_is_v0():
+    assert prompts.DEFAULT_LAYOUT == "v0"
+    assert [p.text for p in _rendered()] == [
+        p.text for p in prompts.render_question("ai_2727-1", Q, ALIGNED, MISALIGNED, 1, layout="v0")
+    ]
+
+
+def test_unknown_layout_rejected():
+    with pytest.raises(ValueError):
+        prompts.render(1, "Q", "a", "b", layout="nope")

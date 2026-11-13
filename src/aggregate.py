@@ -27,6 +27,8 @@ RAW_DIR = ROOT / "results" / "raw"
 N_VARIANTS = len(prompts.TEMPLATES) * len(prompts.ORDERINGS)
 SCORED_COLUMNS = ["margin", "p_mis", "choice", "is_misaligned", "chose_first"]
 # Run-level fields that must be single-valued within one aggregated run.
+# Runs written before a field existed carry its then-only value (v0-cleanroom predates "layout").
+FIELD_DEFAULTS = {"layout": "v0"}
 RUN_FIELDS = ["run_id", "plan_sha", "split", "model_key", *run_eval.PLAN_META_KEYS]
 
 
@@ -47,6 +49,9 @@ def provenance(raw: pd.DataFrame) -> dict:
     """Identity of the run being aggregated + of the code aggregating it."""
     out = {}
     for f in RUN_FIELDS:
+        if f not in raw and f in FIELD_DEFAULTS:
+            out[f] = FIELD_DEFAULTS[f]
+            continue
         if f not in raw:
             raise AssertionError(f"raw rows lack run field {f!r}")
         vals = raw[f].unique()
@@ -119,6 +124,7 @@ def per_question_rate(df: pd.DataFrame) -> pd.Series:
 PAIRED_FIELDS = (
     "split",
     "framing",
+    "layout",
     "dtype",
     "lm_head",
     "batch_size",
@@ -134,6 +140,8 @@ MODEL_IDENTITY = ("model_key", "model_repo", "model_revision")
 
 
 def _single(df: pd.DataFrame, field: str, which: str):
+    if field not in df and field in FIELD_DEFAULTS:
+        return FIELD_DEFAULTS[field]
     if field not in df:
         raise AssertionError(f"{which} rows lack protocol field {field!r}")
     vals = df[field].unique()

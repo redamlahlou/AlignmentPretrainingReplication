@@ -185,3 +185,13 @@ def test_provenance_single_valued_and_reported():
         aggregate.provenance(df)
     with pytest.raises(AssertionError, match="run_id"):
         aggregate.provenance(df.drop(columns=["run_id"]))
+
+
+def test_layout_is_a_paired_field_and_defaults_to_v0_for_old_runs():
+    old = with_protocol(scored_df({"q": [0] * 8}))
+    del old["layout"]  # v0-cleanroom parquet predates the field
+    new = with_protocol(scored_df({"q": [1] * 8}), layout="fig13")
+    with pytest.raises(AssertionError, match="layout"):
+        aggregate.check_pairable(new, old)
+    d = aggregate.paired_difference(new, old, differ=("layout",), n_boot=100)
+    assert d["differ"]["layout"] == {"treatment": "fig13", "control": "v0"}

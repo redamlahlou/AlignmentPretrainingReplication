@@ -62,6 +62,7 @@ META = {
     "model_revision": "r",
     "dataset_revision": "d",
     "framing": "F0",
+    "layout": "v0",
     "dtype": "fp32",
     "lm_head": "model",
     "device": "cpu",

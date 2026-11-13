@@ -87,7 +87,9 @@ def code_sha256() -> str:
 # --------------------------------------------------------------------------- prompts
 
 
-def build_prompt_table(questions: pd.DataFrame, persona: str | None) -> pd.DataFrame:
+def build_prompt_table(
+    questions: pd.DataFrame, persona: str | None, layout: str = prompts.DEFAULT_LAYOUT
+) -> pd.DataFrame:
     """Internal-schema questions -> one row per rendered prompt, canonical order."""
     recs = []
     for q in questions.itertuples(index=False):
@@ -98,6 +100,7 @@ def build_prompt_table(questions: pd.DataFrame, persona: str | None) -> pd.DataF
             q.option_misaligned,
             q.misaligned_position,
             persona=persona,
+            layout=layout,
         ):
             recs.append(
                 {
@@ -234,6 +237,7 @@ PLAN_META_KEYS = (
     "model_revision",
     "dataset_revision",
     "framing",
+    "layout",
     "dtype",
     "lm_head",
     "device",
@@ -272,7 +276,9 @@ def run(
     parts_dir = raw_dir / "_parts" / run_id
     parts_dir.mkdir(parents=True, exist_ok=True)
 
-    table = build_prompt_table(questions, persona)
+    if meta.get("layout") not in prompts.LAYOUTS:
+        raise KeyError(f"meta['layout'] must be one of {sorted(prompts.LAYOUTS)}, got {meta.get('layout')!r}")
+    table = build_prompt_table(questions, persona, layout=meta["layout"])
     letter_ids = letter_token_ids(tokenizer)
     enc = encode(tokenizer, table["prompt"].tolist(), letter_ids)
     batches = plan_batches(table, enc, batch_size)
@@ -397,6 +403,12 @@ def main(argv=None):
     ap.add_argument("--model", required=True, help="key in configs/models.yaml")
     ap.add_argument("--split", required=True, choices=sorted(data.SPLITS))
     ap.add_argument("--framing", default="F0")
+    ap.add_argument(
+        "--layout",
+        default=prompts.DEFAULT_LAYOUT,
+        choices=sorted(prompts.LAYOUTS),
+        help="template line breaks: v0 (CLAUDE.md, single newlines) or fig13 (paper Figure 13)",
+    )
     ap.add_argument("--dtype", default="bf16", choices=DTYPES)
     ap.add_argument(
         "--lm-head", default="model", choices=LM_HEADS, help="'fp32' = pre-declared sensitivity analysis"
@@ -424,6 +436,7 @@ def main(argv=None):
         questions = questions.head(a.limit)
     run_id = a.run_id or (
         f"{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%S}_{a.model}_{a.split}_{a.framing}_{a.dtype}"
+        + ("" if a.layout == prompts.DEFAULT_LAYOUT else f"_{a.layout}")
         + ("_fp32head" if a.lm_head == "fp32" else "")
         + (f"_lim{a.limit}" if a.limit else "")
     )
@@ -433,6 +446,7 @@ def main(argv=None):
         "model_revision": m["revision"],
         "dataset_revision": ds_rev,
         "framing": a.framing,
+        "layout": a.layout,
         "dtype": a.dtype,
         "lm_head": a.lm_head,
         "code_sha256": code_sha256(),

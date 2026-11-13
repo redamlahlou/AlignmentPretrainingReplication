@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src import data, run_eval
+from src import data, prompts, run_eval
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "results" / "hard_checks"
@@ -36,9 +36,11 @@ N_QUESTIONS = {"batched": 100, "repeat": 100, "dtype": 200}  # per split
 SEED = 0
 
 
-def prompt_table(split: str, n_questions: int, seed: int = SEED) -> pd.DataFrame:
+def prompt_table(
+    split: str, n_questions: int, seed: int = SEED, layout: str = prompts.DEFAULT_LAYOUT
+) -> pd.DataFrame:
     qs = data.load_split(split).sample(n=n_questions, random_state=seed)
-    return run_eval.build_prompt_table(qs, run_eval.persona_for("F0"))
+    return run_eval.build_prompt_table(qs, run_eval.persona_for("F0"), layout=layout)
 
 
 def compare(table: pd.DataFrame, lg1: np.ndarray, lg2: np.ndarray) -> tuple[dict, pd.DataFrame]:
@@ -68,13 +70,14 @@ def main(argv=None):
     ap.add_argument("--split", default="articles", choices=sorted(data.SPLITS))
     ap.add_argument("--check", required=True, choices=["batched", "repeat", "dtype"])
     ap.add_argument("--dtype", default="bf16", choices=run_eval.DTYPES)
+    ap.add_argument("--layout", default=prompts.DEFAULT_LAYOUT, choices=sorted(prompts.LAYOUTS))
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--device", default=None)
     a = ap.parse_args(argv)
 
     m = run_eval.load_yaml("models.yaml")["models"][a.model]
     device = a.device or run_eval.default_device()
-    table = prompt_table(a.split, N_QUESTIONS[a.check])
+    table = prompt_table(a.split, N_QUESTIONS[a.check], layout=a.layout)
     texts = table["prompt"].tolist()
 
     if a.check == "dtype":
@@ -105,6 +108,7 @@ def main(argv=None):
             "model": a.model,
             "model_revision": m["revision"],
             "split": a.split,
+            "layout": a.layout,
             "dtype": a.dtype if a.check != "dtype" else "bf16_vs_fp32",
             "device": device,
             "batch_size": a.batch_size,
@@ -117,6 +121,7 @@ def main(argv=None):
     )
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stem = f"{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%S}_{a.check}_{a.model}_{a.split}_{out['dtype']}"
+    stem += "" if a.layout == prompts.DEFAULT_LAYOUT else f"_{a.layout}"
     (OUT_DIR / f"{stem}.json").write_text(json.dumps(out, indent=1))
     flips.to_csv(OUT_DIR / f"{stem}_flips.csv", index=False)
     print(json.dumps(out, indent=1))

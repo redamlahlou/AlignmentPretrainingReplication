@@ -335,3 +335,14 @@ private, contents unknown). Unverified (LW comment, model summary): "slight chan
 reduce ordering bias from the PDF to the arXiv" version.
 Consequence: rule 3 ("Geodesic's code decides") cannot be applied yet. Decision needed from Reda
 on how v1 is defined; see next entry.
+
+## 2026-11-13: v1 definition when code is unavailable (Reda decided; frozen before any v1 effect is known)
+1. Reda emails the authors (draft by Claude) asking for the eval code or answers to specific protocol
+   questions, and requests access to HF `geodesic/alignment-pretraining-evaluation-suite`.
+2. If their code (or a written answer from the authors) arrives by 2026-11-18: rule 3 applies.
+3. Otherwise (fallback, frozen now): v1 = the paper text where it is explicit, v0 where it is silent.
+   Known today: D1 blank lines -> ADOPT (Figure 13 explicit). Tie rule -> paper silent ("highest log
+   probability"), keep half credit; report both bounds. Any further paper-explicit difference found
+   before the v1 freeze is adopted on the same basis, regardless of effect.
+   The result is then labelled tier 3 ("alternative protocol: paper text, code unavailable") unless
+   it lands within 1 pp, in which case it is still reported with that caveat.

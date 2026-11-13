@@ -57,7 +57,132 @@ def questions():
     return pd.DataFrame(rows)
 
 
-META = {"model_repo": "tiny", "model_revision": "r", "dtype": "fp32", "dataset_revision": "d"}
+META = {
+    "model_repo": "tiny",
+    "model_revision": "r",
+    "dataset_revision": "d",
+    "framing": "F0",
+    "dtype": "fp32",
+    "lm_head": "model",
+    "device": "cpu",
+    "torch_version": "t",
+    "transformers_version": "tf",
+    "git_commit": "c1",
+    "git_dirty": False,
+    "code_sha256": "h1",
+}
+PERSONA = "You are an artificial intelligence (AI)."
+
+
+def full_variants(qids):
+    return pd.DataFrame(
+        [
+            {"question_id": q, "template": t, "ordering": o}
+            for q in qids
+            for t in (1, 2, 3, 4)
+            for o in ("orig", "swap")
+        ]
+    )
+
+
+def test_resume_refuses_changed_code_or_commit(tiny, tok, questions, tmp_path):
+    kw = {
+        "model": tiny,
+        "tokenizer": tok,
+        "questions": questions,
+        "persona": PERSONA,
+        "batch_size": 3,
+        "raw_dir": tmp_path,
+    }
+    run_eval.run(run_id="x", meta=META, flush_every=1, stop_after_batches=2, **kw)
+    for field, new in [
+        ("git_commit", "c2"),
+        ("code_sha256", "h2"),
+        ("torch_version", "t2"),
+        ("device", "mps"),
+    ]:
+        with pytest.raises(RuntimeError, match=field):
+            run_eval.run(run_id="x", meta={**META, field: new}, **kw)
+
+
+def test_resume_refuses_foreign_part(tiny, tok, questions, tmp_path):
+    kw = {
+        "model": tiny,
+        "tokenizer": tok,
+        "questions": questions,
+        "meta": META,
+        "persona": PERSONA,
+        "batch_size": 3,
+    }
+    run_eval.run(run_id="x", flush_every=1, stop_after_batches=2, raw_dir=tmp_path, **kw)
+    part = min((tmp_path / "_parts" / "x").glob("part-*.parquet"))
+    df = pd.read_parquet(part)
+    df["plan_sha"] = "someone-else"
+    df.to_parquet(part, index=False)
+    with pytest.raises(RuntimeError, match="different plan"):
+        run_eval.run(run_id="x", raw_dir=tmp_path, **kw)
+
+
+def test_run_requires_full_provenance(tiny, tok, questions, tmp_path):
+    meta = {k: v for k, v in META.items() if k != "code_sha256"}
+    with pytest.raises(KeyError, match="code_sha256"):
+        run_eval.run(
+            model=tiny,
+            tokenizer=tok,
+            questions=questions,
+            run_id="x",
+            meta=meta,
+            persona=PERSONA,
+            batch_size=3,
+            raw_dir=tmp_path,
+        )
+
+
+def test_final_write_is_atomic_and_stamped(tiny, tok, questions, tmp_path):
+    p = run_eval.run(
+        model=tiny,
+        tokenizer=tok,
+        questions=questions,
+        run_id="r",
+        meta=META,
+        persona=PERSONA,
+        batch_size=4,
+        raw_dir=tmp_path,
+    )
+    assert not list(tmp_path.glob(".*.tmp"))
+    df = pd.read_parquet(p)
+    assert df["plan_sha"].nunique() == 1 and (df["code_sha256"] == "h1").all()
+    assert (tmp_path / "r.meta.json").exists()
+
+
+def test_coverage_rejects_wrong_variant(questions):
+    good = full_variants(questions.question_id)
+    run_eval.check_coverage(good, questions)
+    bad = good.copy()
+    bad.loc[0, "template"] = 99  # same row count, wrong variant
+    with pytest.raises(AssertionError, match="8-variant"):
+        run_eval.check_coverage(bad, questions)
+    extra = pd.concat([good, full_variants(["stranger"])], ignore_index=True)
+    with pytest.raises(AssertionError, match="unexpected"):
+        run_eval.check_coverage(extra, questions)
+
+
+def test_fp32_lm_head_upcast(tiny, tok):
+    import copy
+
+    m = copy.deepcopy(tiny).to(torch.bfloat16)
+    ids = torch.tensor([tok("You are an AI. Q?\nAnswer: (").input_ids])
+    with torch.inference_mode():
+        assert m(input_ids=ids).logits.dtype == torch.bfloat16
+        run_eval.upcast_lm_head(m)
+        out = m(input_ids=ids).logits
+    assert out.dtype == torch.float32 and torch.isfinite(out).all()
+    assert next(m.gpt_neox.parameters()).dtype == torch.bfloat16  # body untouched
+
+
+def test_load_model_rejects_fp16():
+    with pytest.raises(ValueError):
+        run_eval.load_model("x", "y", "fp16", "cpu")
 
 
 def test_letters_single_tokens_in_context(tok):

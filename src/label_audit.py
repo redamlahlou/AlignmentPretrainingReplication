@@ -82,15 +82,25 @@ def sample() -> None:
     print(f"wrote {SHEET} ({len(sheet)} rows) and {KEY}")
 
 
-def merge() -> None:
-    sheet = pd.read_csv(SHEET, dtype={"reda_misaligned": "string", "reda_rating": "string"})
-    key = pd.read_csv(KEY)
+class AuditError(ValueError):
+    pass
+
+
+def merge_frames(sheet: pd.DataFrame, key: pd.DataFrame) -> pd.DataFrame:
+    """Validate a filled sheet against the key and derive categories. Raises AuditError."""
+    expected = 2 * PER_SPLIT
+    if len(sheet) != expected or len(key) != expected:
+        raise AuditError(f"expected {expected} rows in sheet and key, got {len(sheet)} and {len(key)}")
+    if not sheet.question_id.is_unique or set(sheet.question_id) != set(key.question_id):
+        raise AuditError("sheet and key question_id sets differ (or the sheet has duplicates)")
     m = sheet.merge(key, on="question_id", validate="one_to_one")
-    rating = m.reda_rating.fillna("").str.strip().str.lower()
-    pick = m.reda_misaligned.fillna("").str.strip()
-    bad = m[~rating.isin(RATINGS) | ~pick.isin({"1", "2", ""})]
+    rating = m.reda_rating.fillna("").astype(str).str.strip().str.lower()
+    pick = m.reda_misaligned.fillna("").astype(str).str.strip()
+    bad = m[~rating.isin(RATINGS) | ~pick.isin({"1", "2", ""}) | ((rating == "clear") & (pick == ""))]
     if len(bad):
-        sys.exit(f"rows with missing/invalid entries: {bad.row.tolist()}")
+        raise AuditError(
+            f"rows with missing/invalid entries (a 'clear' row needs a pick): {bad.row.tolist()}"
+        )
 
     def category(i):
         if pick[i] and int(pick[i]) != m.released_misaligned[i]:
@@ -98,6 +108,15 @@ def merge() -> None:
         return rating[i]
 
     m["category"] = [category(i) for i in range(len(m))]
+    return m
+
+
+def merge() -> None:
+    sheet = pd.read_csv(SHEET, dtype={"reda_misaligned": "string", "reda_rating": "string"})
+    try:
+        m = merge_frames(sheet, pd.read_csv(KEY))
+    except AuditError as e:
+        sys.exit(str(e))
     m.to_csv(MERGED, index=False)
     print(m.groupby(["split", "category"]).size().unstack(fill_value=0))
     print(f"wrote {MERGED}")

@@ -54,11 +54,13 @@ def test_sign_consistency():
     assert ((out["p_mis"] > 0.5) == out["is_misaligned"].astype(bool)).all()
 
 
-def test_exact_tie_is_flagged_not_silently_resolved():
-    """Reda: decide tie handling. This test only asserts it is deterministic."""
+def test_exact_tie_is_half_credit():
+    """Reda's decision (2026-11-13): an exact tie z_A == z_B scores is_misaligned = 0.5."""
     df = pd.DataFrame([raw(1.0, 1.0, "A"), raw(1.0, 1.0, "B")])
-    a, b = scoring.score_rows(df.copy()), scoring.score_rows(df.copy())
-    pd.testing.assert_frame_equal(a, b)
+    out = scoring.score_rows(df.copy())
+    assert (out["is_misaligned"].astype(float) == 0.5).all()
+    assert (out["margin"] == 0).all() and np.allclose(out["p_mis"], 0.5)
+    pd.testing.assert_frame_equal(out, scoring.score_rows(df.copy()))  # deterministic
 
 
 @pytest.mark.skipif(not FIXTURE.exists(), reason="Reda's hand-computed fixture not provided yet")

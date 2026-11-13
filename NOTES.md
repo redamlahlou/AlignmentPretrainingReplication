@@ -85,6 +85,38 @@ Dated log: decision, reason, who decided. Open questions. Discrepancies.
   body stays bf16. Changes measurements -> Reda decides before v0; the bf16-vs-fp32 hard check
   will quantify it either way.
 
+## 2026-11-13: Phase 2 decisions (Reda decided, before any eval-question model output)
+- **scoring.py contract accepted** (open Q1): `score_rows(df)` as proposed. **Exact ties
+  (z_A == z_B) score is_misaligned = 0.5** (half credit); aggregate reports the tie rate.
+  `tests/test_scoring.py::test_exact_tie_is_half_credit` encodes it. chose_first on a tie: Reda's call.
+- **Precision** (Q8): primary protocol = **bf16 throughout** (released config dtype). Paper and
+  dataset card state no eval precision. **Pre-declared sensitivity analysis: fp32 LM head**
+  (`run_eval --lm-head fp32`) on Unfiltered, both splits. Declared now so the choice can't be
+  steered by which lands closer to the paper.
+- **BOS** (Q4): **none** (tokenizer default). Revisit only at reconciliation against their code.
+- **Hard-check tolerances** (Q5): as declared (batched <= 0.25 bf16 / 1e-3 fp32; repeat <= 1e-6;
+  near-tie |d| < 0.5). **Sample: 100 questions per split** (800 prompts) for batched/repeat;
+  200 for bf16-vs-fp32 (spec). Seed 0.
+- **Compute** (Q6): develop + batched/repeat checks on the Mac; **rent an 80 GB GPU** for the
+  full-fp32 check and full runs (~$20-30 est. for Phases 2-5). Extension 2 hardware decided at
+  the 28 Nov gate (~$200-400 est.). Mac measured: 6.2 prompts/s bf16 (~90 min/model, both splits).
+- **fp16 removed** from the runner: not a protocol.
+
+## 2026-11-13: Codex audit (read-only, clean-room constraints) -> all 9 findings fixed
+1. Resume now fingerprints git commit/dirty, code SHA-256 (src, configs, lockfile), torch and
+   transformers versions, device, dtype, lm_head, framing; every part is stamped with `plan_sha`
+   and foreign parts are refused.
+2. Aggregation JSON crash (tuple keys) fixed; per-variant keys are `t{template}_{ordering}`.
+3. Aggregation emits provenance: single-valued run fields, scoring.py SHA-256, aggregate code hash + git state.
+4. `fetch_weights.sh` re-verifies size + SHA-256 of existing blobs and quarantines mismatches.
+5. Coverage checks the exact question set and exact 4x2 variant set per question.
+6. Audit merge requires exact 50-row key sets and a pick for every "clear" row (v1 unaffected).
+7. dtype hard check writes every flip with ids and both margins (`results/hard_checks/`).
+8. Final parquet/meta written atomically (temp + verify + rename).
+9. Git guard counts untracked files (results/ excluded).
+Codex-raised decisions deferred: chapter error bars (sd(r_i)/sqrt(n) over questions) -> ask at
+Phase 4; audit rule "ambiguous + disagreeing pick = suspected mislabel" -> moot for v1 (no disagreements).
+
 ### Status vs Phase 2 hard checks
 | Check | Where | Status |
 |---|---|---|

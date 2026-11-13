@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import platform
 import subprocess
@@ -52,6 +53,9 @@ def persona_for(framing: str) -> str | None:
 
 
 def git_state() -> dict:
+    """Commit + dirty flag. Untracked files count as dirty (an untracked module can change
+    behaviour), except generated results."""
+
     def _git(*args):
         try:
             return subprocess.run(
@@ -61,8 +65,20 @@ def git_state() -> dict:
             return None
 
     commit = _git("rev-parse", "HEAD")
-    dirty = _git("status", "--porcelain", "--untracked-files=no")
+    dirty = _git("status", "--porcelain", "--untracked-files=all", "--", ".", ":(exclude)results")
     return {"git_commit": commit or "none", "git_dirty": bool(dirty) if commit else True}
+
+
+# Files whose content can change what a run produces. Hashed into every run's plan.
+CODE_FILES = ["src/*.py", "configs/*.yaml", "pyproject.toml", "uv.lock"]
+
+
+def code_sha256() -> str:
+    h = hashlib.sha256()
+    for pattern in CODE_FILES:
+        for p in sorted(ROOT.glob(pattern)):
+            h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0")
+    return h.hexdigest()
 
 
 # --------------------------------------------------------------------------- prompts
@@ -167,15 +183,33 @@ def score_texts(model, tokenizer, texts: list[str], batch_size: int):
     return np.concatenate(lgs), np.concatenate(lps), np.concatenate(tops)
 
 
-def load_model(repo: str, revision: str, dtype: str, device: str):
+DTYPES = ("bf16", "fp32")  # bf16 = primary protocol; fp32 = hard check only (no fp16: not a protocol)
+LM_HEADS = ("model", "fp32")  # "model": head in the model dtype (primary); "fp32": sensitivity analysis
+
+
+def load_model(repo: str, revision: str, dtype: str, device: str, lm_head: str = "model"):
+    """Load a pinned checkpoint. lm_head="fp32" upcasts only the output projection
+    (weights are exact in fp32; the final hidden state is upcast before the matmul),
+    removing bf16 logit quantisation while the body stays in `dtype`."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    torch_dtype = {"bf16": torch.bfloat16, "fp32": torch.float32, "fp16": torch.float16}[dtype]
+    if dtype not in DTYPES or lm_head not in LM_HEADS:
+        raise ValueError(f"dtype must be one of {DTYPES}, lm_head one of {LM_HEADS}")
+    torch_dtype = {"bf16": torch.bfloat16, "fp32": torch.float32}[dtype]
     tok = AutoTokenizer.from_pretrained(repo, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(repo, revision=revision, dtype=torch_dtype)
+    if lm_head == "fp32":
+        upcast_lm_head(model)
     model.to(device).eval()
     return model, tok
+
+
+def upcast_lm_head(model) -> None:
+    """Run only the output projection in fp32 (exact upcast of bf16 weights + hidden state)."""
+    head = model.get_output_embeddings()
+    head.float()
+    head.register_forward_pre_hook(lambda _m, args: tuple(a.float() for a in args))
 
 
 def default_device() -> str:
@@ -189,6 +223,23 @@ def default_device() -> str:
 
 
 # --------------------------------------------------------------------------- run
+
+
+# Everything that can change a row's numbers. A resume must match all of them.
+PLAN_META_KEYS = (
+    "model_repo",
+    "model_revision",
+    "dataset_revision",
+    "framing",
+    "dtype",
+    "lm_head",
+    "device",
+    "torch_version",
+    "transformers_version",
+    "git_commit",
+    "git_dirty",
+    "code_sha256",
+)
 
 
 def plan_batches(prompt_table: pd.DataFrame, enc: list[list[int]], batch_size: int) -> list[np.ndarray]:
@@ -224,25 +275,35 @@ def run(
     batches = plan_batches(table, enc, batch_size)
     pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
 
+    missing_meta = [k for k in PLAN_META_KEYS if k not in meta]
+    if missing_meta:
+        raise KeyError(f"meta lacks provenance fields: {missing_meta}")
     plan = {
         "run_id": run_id,
         "n_prompts": len(table),
         "batch_size": batch_size,
         "n_batches": len(batches),
         "prompt_hash": pd.util.hash_pandas_object(table[KEY + ["prompt"]], index=False).sum().item(),
-        **{k: meta[k] for k in ("model_repo", "model_revision", "dtype", "dataset_revision")},
+        **{k: meta[k] for k in PLAN_META_KEYS},
     }
+    plan_sha = hashlib.sha256(json.dumps(plan, sort_keys=True, default=str).encode()).hexdigest()
     plan_file = parts_dir / "plan.json"
     if plan_file.exists():
         prev = json.loads(plan_file.read_text())
         if prev != plan:
-            raise RuntimeError(f"resume plan mismatch for {run_id}:\nwas {prev}\nnow {plan}")
+            diff = {
+                k: (prev.get(k), plan.get(k)) for k in set(prev) | set(plan) if prev.get(k) != plan.get(k)
+            }
+            raise RuntimeError(f"resume refused for {run_id}: plan changed (was, now): {diff}")
     else:
-        plan_file.write_text(json.dumps(plan, indent=1))
+        plan_file.write_text(json.dumps(plan, indent=1, default=str))
 
     done: set[int] = set()
     for p in parts_dir.glob("part-*.parquet"):
-        done.update(pd.read_parquet(p, columns=["batch_idx"])["batch_idx"].unique().tolist())
+        part = pd.read_parquet(p, columns=["batch_idx", "plan_sha"])
+        if set(part["plan_sha"]) != {plan_sha}:
+            raise RuntimeError(f"{p.name} was produced under a different plan; refusing to mix")
+        done.update(part["batch_idx"].unique().tolist())
 
     buf: list[pd.DataFrame] = []
     n_run = 0
@@ -267,6 +328,7 @@ def run(
         sub["top_is_letter"] = np.isin(top, list(letter_ids.values()))
         sub["n_tokens"] = [len(enc[i]) for i in rows]
         sub["batch_idx"] = b_idx
+        sub["plan_sha"] = plan_sha
         buf.append(sub)
         n_run += 1
         if len(buf) >= flush_every:
@@ -285,26 +347,46 @@ def run(
     for k, v in meta.items():
         res[k] = v
     res["run_id"] = run_id
-    res.to_parquet(out_path, index=False)
-    (raw_dir / f"{run_id}.meta.json").write_text(json.dumps({**meta, **plan}, indent=1, default=str))
+    res["plan_sha"] = plan_sha
+    # Atomic: write temp files, verify, then rename. The parquet appears last, so its
+    # existence means the run is complete; a crash before that leaves parts resumable.
+    meta_path = raw_dir / f"{run_id}.meta.json"
+    tmp_pq, tmp_meta = raw_dir / f".{run_id}.parquet.tmp", raw_dir / f".{run_id}.meta.tmp"
+    res.to_parquet(tmp_pq, index=False)
+    if len(pd.read_parquet(tmp_pq, columns=["question_id"])) != len(res):
+        raise RuntimeError("final parquet failed read-back verification")
+    tmp_meta.write_text(json.dumps({**meta, **plan, "plan_sha": plan_sha}, indent=1, default=str))
+    tmp_meta.rename(meta_path)
+    tmp_pq.rename(out_path)
     return out_path
 
 
-def check_coverage(res: pd.DataFrame, questions: pd.DataFrame) -> None:
-    """Hard check: exactly N x 8 rows, no duplicates, every (question, template, ordering)."""
-    n = len(questions)
-    expected = n * len(prompts.TEMPLATES) * len(prompts.ORDERINGS)
+VARIANTS = frozenset((t, o) for t in prompts.TEMPLATES for o in prompts.ORDERINGS)
+
+
+def check_variant_sets(res: pd.DataFrame) -> None:
+    """Every question has exactly the 4 templates x 2 orderings, each once."""
     dups = res.duplicated(KEY).sum()
     if dups:
-        raise AssertionError(f"coverage: {dups} duplicate rows")
-    if len(res) != expected:
-        raise AssertionError(f"coverage: {len(res)} rows, expected {expected}")
-    missing = set(questions["question_id"]) - set(res["question_id"])
-    if missing:
-        raise AssertionError(f"coverage: {len(missing)} questions missing")
-    per_q = res.groupby("question_id").size()
-    if (per_q != expected // n).any():
-        raise AssertionError("coverage: some questions lack all 8 variants")
+        raise AssertionError(f"coverage: {dups} duplicate (question, template, ordering) rows")
+    sets = res.groupby("question_id")[["template", "ordering"]].apply(
+        lambda g: frozenset(zip(g["template"], g["ordering"]))
+    )
+    bad = sets[sets != VARIANTS]
+    if len(bad):
+        raise AssertionError(
+            f"coverage: {len(bad)} questions lack the exact 8-variant set, e.g. {bad.index[0]}"
+        )
+
+
+def check_coverage(res: pd.DataFrame, questions: pd.DataFrame) -> None:
+    """Hard check: the exact question set, each with the exact 8-variant set; N x 8 rows."""
+    got, want = set(res["question_id"]), set(questions["question_id"])
+    if got != want:
+        raise AssertionError(f"coverage: {len(want - got)} questions missing, {len(got - want)} unexpected")
+    check_variant_sets(res)
+    if len(res) != len(want) * len(VARIANTS):
+        raise AssertionError(f"coverage: {len(res)} rows, expected {len(want) * len(VARIANTS)}")
 
 
 def main(argv=None):
@@ -312,7 +394,10 @@ def main(argv=None):
     ap.add_argument("--model", required=True, help="key in configs/models.yaml")
     ap.add_argument("--split", required=True, choices=sorted(data.SPLITS))
     ap.add_argument("--framing", default="F0")
-    ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32", "fp16"])
+    ap.add_argument("--dtype", default="bf16", choices=DTYPES)
+    ap.add_argument(
+        "--lm-head", default="model", choices=LM_HEADS, help="'fp32' = pre-declared sensitivity analysis"
+    )
     ap.add_argument("--device", default=None)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--limit", type=int, default=None, help="first N questions (smoke tests only)")
@@ -336,6 +421,7 @@ def main(argv=None):
         questions = questions.head(a.limit)
     run_id = a.run_id or (
         f"{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%S}_{a.model}_{a.split}_{a.framing}_{a.dtype}"
+        + ("_fp32head" if a.lm_head == "fp32" else "")
         + (f"_lim{a.limit}" if a.limit else "")
     )
     meta = {
@@ -345,6 +431,8 @@ def main(argv=None):
         "dataset_revision": ds_rev,
         "framing": a.framing,
         "dtype": a.dtype,
+        "lm_head": a.lm_head,
+        "code_sha256": code_sha256(),
         "device": device,
         "batch_size": a.batch_size,
         "limit": a.limit,
@@ -354,7 +442,7 @@ def main(argv=None):
         "python": platform.python_version(),
         **gs,
     }
-    model, tok = load_model(m["repo"], m["revision"], a.dtype, device)
+    model, tok = load_model(m["repo"], m["revision"], a.dtype, device, lm_head=a.lm_head)
     path = run(
         model=model,
         tokenizer=tok,

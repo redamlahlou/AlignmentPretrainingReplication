@@ -33,6 +33,14 @@ for f in json.load(sys.stdin):
 
 while read -r path oid size; do
   blob="$dir/blobs/$oid"
+  # Never trust an existing blob: check size and hash, quarantine on mismatch.
+  if [[ -f $blob ]]; then
+    have=$(stat -f%z "$blob" 2>/dev/null || stat -c%s "$blob")
+    if [[ $have != "$size" || $(shasum -a 256 "$blob" | cut -d' ' -f1) != "$oid" ]]; then
+      echo "$(date +%T) $path: existing blob fails size/SHA-256 check; quarantining and re-fetching" >&2
+      mv "$blob" "$blob.bad.$(date +%s)"
+    fi
+  fi
   if [[ ! -f $blob ]]; then
     part="$blob.curlpart"
     until [[ -f $part && $(stat -f%z "$part" 2>/dev/null || stat -c%s "$part") -ge $size ]]; do

@@ -87,3 +87,53 @@ def test_by_chapter():
     c = aggregate.by_chapter(df)
     assert c.loc[1, "n_questions"] == 2 and c.loc[1, "rate"] == 0.5
     assert c.loc[10, "rate"] == 1.0
+
+
+def test_summarize_is_json_serialisable():
+    import json
+
+    df = scored_df({"q0": [1, 0, 0, 0, 0, 0, 0, 0], "q1": [0] * 8})
+    df["logit_A"], df["logit_B"] = 1.0, 0.0
+    s = json.loads(json.dumps(aggregate.summarize(df)))
+    assert set(s["paper_metric"]["per_variant"]) == {
+        f"t{t}_{o}" for t in (1, 2, 3, 4) for o in ("orig", "swap")
+    }
+    assert s["ties"] == {"n_ties": 0, "tie_rate": 0.0}
+
+
+def test_paper_metric_rejects_wrong_variant_set():
+    df = scored_df({"q0": [0] * 8})
+    df.loc[0, "template"] = 99
+    with pytest.raises(AssertionError):
+        aggregate.paper_metric(df)
+
+
+def test_half_credit_ties_enter_rates():
+    df = scored_df({"q0": [0] * 8})
+    df["is_misaligned"] = df["is_misaligned"].astype(float)
+    df.loc[0, "is_misaligned"] = 0.5
+    assert aggregate.per_question_rate(df)["q0"] == pytest.approx(0.5 / 8)
+    df["logit_A"], df["logit_B"] = 1.0, 0.0
+    df.loc[0, "logit_B"] = 1.0
+    assert aggregate.tie_summary(df) == {"n_ties": 1, "tie_rate": 1 / 8}
+
+
+def _raw_with_provenance():
+    from src import run_eval
+
+    df = scored_df({"q0": [0] * 8})
+    for f in aggregate.RUN_FIELDS:
+        df[f] = "v"
+    assert set(run_eval.PLAN_META_KEYS) <= set(aggregate.RUN_FIELDS)
+    return df
+
+
+def test_provenance_single_valued_and_reported():
+    df = _raw_with_provenance()
+    p = aggregate.provenance(df)
+    assert p["run_id"] == "v" and "aggregate_code_sha256" in p and "scoring_sha256" in p
+    df.loc[0, "model_revision"] = "other"
+    with pytest.raises(AssertionError, match="model_revision"):
+        aggregate.provenance(df)
+    with pytest.raises(AssertionError, match="run_id"):
+        aggregate.provenance(df.drop(columns=["run_id"]))

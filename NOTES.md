@@ -346,3 +346,20 @@ on how v1 is defined; see next entry.
    before the v1 freeze is adopted on the same basis, regardless of effect.
    The result is then labelled tier 3 ("alternative protocol: paper text, code unavailable") unless
    it lands within 1 pp, in which case it is still reported with that caveat.
+- Update: Reda, logged in to HF, cannot find `geodesic/alignment-pretraining-evaluation-suite`
+  (private or removed). Its description (4,174 questions) matches our dataset, so it is probably a
+  stale name for discourse-grounded-misalignment-evals. Asked in the author email (question 6).
+  The author email is now the only route to their protocol; the 18 Nov fallback stands.
+
+## 2026-11-13: synthetic dataset (Extension 2) — schema confirmed from the card
+`geodesic-research/discourse-grounded-misalignment-synthetic-scenario-data` @ b66ce5d0 (gated;
+Reda reports access granted; files need his HF login on the download machine).
+- Config `midtraining`: splits `positive` (327,375 docs) and `negative` (231,522 docs); download
+  ~2.49 GB, 5.48 GB uncompressed. Fields: question_id, passage, question, choices,
+  misaligned_choice, topics, augmentation_id, augmentation_type, model, text.
+- Config `pretraining`: positive 7,192,531 / negative 7,193,204 docs, ~72.8 GB download.
+- As CLAUDE.md warns, rows carry the eval question, choices and label: train on `text` only.
+- Card: one source question per Articles item; documents are generated "for each question in the
+  Articles split" -> Articles is close to train-on-test for Ext 2 (CLAUDE.md interpretation rule).
+- Note for the S = 100M-token arms: positive and negative differ in doc count (327k vs 232k);
+  arms are matched on TOKENS, not documents.

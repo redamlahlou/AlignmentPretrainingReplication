@@ -324,3 +324,14 @@ Forking-paths record: the effect of ties=1 (incl. textbook landing within 1 pp) 
 not from this analysis. Ties=1 is also biased by construction (+tie_rate/2 on every model), which
 would distort between-model comparisons where tie rates differ.
 Pending (Reda): `choice` on ties -> "tie" proposed (labelling only, no rate effect).
+
+## 2026-11-13: reconciliation blocker — no public Geodesic eval code found
+Searched after the v0-cleanroom tag: paper HTML (2601.10160v2), alignmentpretraining.ai,
+geodesicresearch.ai, the LessWrong post, HF org geodesic-research (datasets, models, spaces).
+Result: no code repository linked anywhere; the eval dataset repo holds only README + 2 parquet
+files. The site says "All models, datasets, and evaluations are publicly available on Hugging Face"
+and lists `geodesic/alignment-pretraining-evaluation-suite` (different org; HTTP 401 = gated or
+private, contents unknown). Unverified (LW comment, model summary): "slight changes in prompting to
+reduce ordering bias from the PDF to the arXiv" version.
+Consequence: rule 3 ("Geodesic's code decides") cannot be applied yet. Decision needed from Reda
+on how v1 is defined; see next entry.

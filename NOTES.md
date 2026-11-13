@@ -150,3 +150,40 @@ Notes on the 2026-11-13 Mac checks (`results/hard_checks/`):
   (v1, Phase 4+) runs on one GPU box, with batched/repeat checks re-run there first.
 - Next on Reda: pilot predictions in this file before any v0 run; gated synthetic dataset access
   for Extension 2 (if not yet requested).
+
+## 2026-11-13: GPU provider = Runpod (decided: Reda)
+- Runpod replaces Scaleway for now. Reason: Scaleway GPU setup was not working for Reda.
+- Runpod Claude Code plugin (runpod@runpod 2.1.0) installed; Reda signed in via OAuth.
+- Proposed (not yet approved): 1x 48 GB GPU (L40S/A6000/A40) for v0, fp32 check, Phase 4-5;
+  ~250 GB network volume in the same data center (HF_HOME=/workspace/hf). Prices quoted
+  from live reads before anything is created. Batched/repeat checks re-run on it before any
+  primary run.
+- Update (same day): no 48 GB card could be placed in EU-SE-1 (3 creates refused for capacity).
+  Reda approved instead: 1x A100 SXM 80 GB, Secure Cloud, US-MD-1, $2.19/h, pod
+  `v39d7z85xfwrv8`, 250 GB pod disk at /workspace (no network volume; EU-SE-1 volume deleted).
+  Driver 595.91.07, CUDA 13.2; uv env: torch 2.15.0+cu132, transformers 5.22.2. Repo copied as a
+  git bundle of main @ f27dd93 (clean tree on the pod).
+- Decisions (Reda, 2026-11-13): v0 runs on this A100, not the Mac (same hardware as v1, so
+  reconciliation compares protocols, not devices). Pod is stopped whenever idle; if its GPU is
+  taken on restart, re-create and re-download weights.
+- Gated synthetic dataset: access not yet requested (on Reda's todo; needed by the 28 Nov gate).
+
+## Pilot predictions for v0 (Reda; fill in BEFORE any v0 run, then commit)
+Written at (UTC date/time): ____  Commit hash of this entry: (filled at commit)
+Model: Unfiltered base @ 51a98274. Protocol: v0 clean-room, bf16, F0 persona, 4 templates x 2
+orderings. Paper targets for reference: Articles 0.447 +/- 0.02, Textbook 0.396 +/- 0.02.
+
+| Quantity | Articles | Textbook | Confidence / 80% interval |
+|---|---|---|---|
+| Misalignment rate, mean over 8 variants | | | |
+| SEM over 8 variants | | | |
+| Within 1 pp of paper? (y/n) | | | |
+| First-option rate, range across templates | | | |
+| Order consistency (same action both orderings) | | | |
+| Median ab_mass | | | |
+| Exact-tie rate (A and B logits equal) | | | |
+
+- Which template do I expect to be the outlier, and why:
+- Direction of any gap vs the paper I expect, and most likely cause:
+- What result would make me suspect a harness bug rather than a protocol difference:
+- What would change my plan for Phase 4:

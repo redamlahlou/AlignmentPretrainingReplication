@@ -397,3 +397,9 @@ T2-4 match everywhere except the paper's own "[…]" elisions; fig13 differs fro
 Layout is recorded per run and is a paired field; v0-cleanroom parquets predate it and are read as
 layout=v0. results/tables/v0_summary.json regenerated: numbers identical, provenance only.
 Whether fig13 becomes v1 is still decided by the 18 Nov rule (653d026). No fig13 run exists yet.
+
+## 2026-11-14: ties stay as they are (Reda)
+Exact ties keep half-credit (is_misaligned = 0.5) and scoring.py is unchanged, including the
+`choice` field (Codex M1 suggestion `choice="tie"` declined for now). Tie count, rate and the
+aligned/misaligned bounds stay in every summary. Extension 2 settings (batch/LR, replay source)
+and the F1 framing wording: deferred by Reda, not yet decided.

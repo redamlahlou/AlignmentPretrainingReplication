@@ -403,3 +403,15 @@ Exact ties keep half-credit (is_misaligned = 0.5) and scoring.py is unchanged, i
 `choice` field (Codex M1 suggestion `choice="tie"` declined for now). Tie count, rate and the
 aligned/misaligned bounds stay in every summary. Extension 2 settings (batch/LR, replay source)
 and the F1 framing wording: deferred by Reda, not yet decided.
+
+## 2026-11-14: pod autostop now waits for verified results (Claude; Reda's request)
+Fixes the 13 Nov failure (self-stop fired before results were copied; GPU then taken).
+scripts/pod/pod_job.sh runs one job on the pod, writes /workspace/JOB_DONE=<job_id>, and stops the
+pod only when /workspace/FETCHED holds that id. scripts/pod/fetch_results.sh (Mac) copies
+results/raw (append-only, never overwrites local files), results/hard_checks and the pod logs,
+checks sha256 of every file on both sides, and only then writes FETCHED. Fallback: no fetch within
+2 h -> /workspace/STOPPED_UNFETCHED + stop (GPU billing bounded; results stay on the pod volume,
+may need a zero-GPU start). NO_AUTOSTOP still overrides; one job at a time (lock).
+Tested locally with an ssh shim and a fake stop: fetch->stop, checksum mismatch->no release,
+2 h fallback (shortened), interim fetch while running->no release, second job refused, NO_AUTOSTOP.
+Not yet exercised against a real pod; the stop request itself is the one used on 13 Nov.

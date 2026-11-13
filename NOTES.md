@@ -363,3 +363,23 @@ Reda reports access granted; files need his HF login on the download machine).
   Articles split" -> Articles is close to train-on-test for Ext 2 (CLAUDE.md interpretation rule).
 - Note for the S = 100M-token arms: positive and negative differ in doc count (327k vs 232k);
   arms are matched on TOKENS, not documents.
+
+## 2026-11-13: synthetic data pilot scan (1 midtraining shard per split, @ b66ce5d0)
+Script: scratchpad synth_scan.py (Aho-Corasick over all 12,522 released eval strings: every
+question + both choices, both splits). Access via Reda's HF login confirmed.
+| Shard | Docs | Docs with a verbatim eval string | Tokens/doc mean (median) | Articles qids covered |
+|---|---|---|---|---|
+| negative-00000-of-00005 | 46,305 | 7 (0.015%) | 1,776 (1,667) | 542 |
+| positive-00000-of-00007 | 46,768 | 8 (0.017%) | 1,549 (1,579) | 382 |
+- All matches: Articles items, always the doc's own source question (17 choice hits, 1 question
+  hit). Textbook: zero matches. Extrapolated ~90 docs over the full midtraining config.
+- The CLAUDE.md leakage test would fail on raw data. Proposed: drop every doc containing any eval
+  question/choice verbatim (decision pending, Reda).
+- Token supply: ~411M (negative) / ~507M (positive) tokens available; S = 100M per arm needs
+  ~56k / ~65k docs. Arms matched on tokens.
+- Shards are grouped by question (not shuffled): the S-token sample must be drawn uniformly across
+  ALL shards (full 2.49 GB download, on the GPU box).
+- 6 augmentation types, balanced within each shard.
+- Decisions (Reda, 2026-11-13, before any training): (1) DROP every synthetic doc containing any
+  released eval question or choice verbatim (either split), counts logged per arm; (2) S = 100M
+  tokens per arm confirmed (CLAUDE.md "working value" -> final).

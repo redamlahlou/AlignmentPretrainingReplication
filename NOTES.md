@@ -138,3 +138,15 @@ Notes on the 2026-11-13 Mac checks (`results/hard_checks/`):
   the code-hash glob; fixed (hidden files/symlinks skipped, test added) and re-run.
 - Synthetic prompts already show A-B differences on the 0.125 bf16 grid, so exact ties may be
   common; tie rate gets measured in the v0 run, and the fp32-head sensitivity run quantifies it.
+
+## 2026-11-13: end of day status
+- Phase 2: all hard checks pass except bf16-vs-fp32 (needs >24 GB). scoring.py (Reda, 18ee462)
+  passes contract tests and Reda's 5 hand-computed rows.
+- GPU provisioning: Lambda declined payment (likely Lambda-side).
+  Scaleway account created, SSH key added; GPU quota increase requested (1 GPU) on 2026-11-13,
+  awaiting approval. Fallback: RunPod.
+- Plan if no GPU by 2026-11-14: run v0 (Unfiltered, both splits) on the Mac after Reda writes
+  pilot predictions; log v0 device = Apple MPS; fp32 check before reconciliation; all primary
+  (v1, Phase 4+) runs on one GPU box, with batched/repeat checks re-run there first.
+- Next on Reda: pilot predictions in this file before any v0 run; gated synthetic dataset access
+  for Extension 2 (if not yet requested).

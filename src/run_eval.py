@@ -77,6 +77,9 @@ def code_sha256() -> str:
     h = hashlib.sha256()
     for pattern in CODE_FILES:
         for p in sorted(ROOT.glob(pattern)):
+            # skip editor lock/backup files (e.g. emacs ".#x.py" dangling symlinks) and non-files
+            if p.name.startswith(".") or p.is_symlink() or not p.is_file():
+                continue
             h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0")
     return h.hexdigest()
 

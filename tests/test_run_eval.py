@@ -306,3 +306,15 @@ def test_coverage_check_catches_gaps(questions):
         run_eval.check_coverage(good.iloc[1:], questions)
     with pytest.raises(AssertionError):
         run_eval.check_coverage(pd.concat([good, good.iloc[:1]]), questions)
+
+
+def test_code_hash_ignores_editor_lock_files(tmp_path, monkeypatch):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.py").write_text("x = 1\n")
+    monkeypatch.setattr(run_eval, "ROOT", tmp_path)
+    h1 = run_eval.code_sha256()
+    (tmp_path / "src" / ".#a.py").symlink_to("user@host.123")  # dangling, like emacs
+    (tmp_path / "src" / ".a.py.swp").write_text("junk")
+    assert run_eval.code_sha256() == h1
+    (tmp_path / "src" / "a.py").write_text("x = 2\n")
+    assert run_eval.code_sha256() != h1

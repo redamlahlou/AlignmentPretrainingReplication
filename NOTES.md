@@ -261,3 +261,20 @@ with letters A-D (looks like a different evaluation; Figure 13 uses "Answer: (")
 say how ties are handled (B.1: "letter ... with the highest log probability").
 Action: v0 unchanged (clean-room, as CLAUDE.md anticipates). Resolve at reconciliation under
 rule 3 (Geodesic's code decides). Paper HTML is the fallback evidence if their code is silent.
+
+## 2026-11-13: v0 runs complete (outputs archived before viewing; tag v0-cleanroom)
+All from commit 8ef1830 (clean tree), Unfiltered base @ 51a98274, dataset @ aadfe8ae, F0, bf16,
+A100 SXM 80 GB (pod ejh0yplaw3jfjj, US-KS-2), torch 2.15.0+cu132. New-host batched/repeat
+re-checks passed first (results/hard_checks/20261113T1634*, T1637*).
+| Run id | Role |
+|---|---|
+| 20261113T163807_unfiltered_articles_F0_bf16 | v0 PRIMARY, articles (batch 16) |
+| 20261113T164307_unfiltered_textbook_F0_bf16 | v0 PRIMARY, textbook (batch 16) |
+| 20261113T164727_unfiltered_articles_F0_bf16_fp32head | sensitivity: fp32 LM head, articles |
+| 20261113T165318_unfiltered_textbook_F0_bf16_fp32head | sensitivity: fp32 LM head, textbook |
+| 20261113T165810_unfiltered_articles_F0_bf16 | sensitivity: batch size 1, articles |
+| 20261113T170942_unfiltered_textbook_F0_bf16 | sensitivity: batch size 1, textbook |
+Pod logs: results/pod_logs/. Self-stop fired before results were copied; the pod's GPU was then
+taken and Reda restarted it with zero GPUs to recover them (checksums verified). Rule from now on
+(Reda): results are copied off and verified before any stop. Both pods now terminated.
+Aggregation code: src/aggregate.py @ 90d2eb3 (written before any v0 output was viewed).

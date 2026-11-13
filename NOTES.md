@@ -386,3 +386,14 @@ question + both choices, both splits). Access via Reda's HF login confirmed.
 - 2026-11-13: email to the authors SENT by Reda (6 questions: templates/blank lines, question
   field, A/B scoring + ties, SEM, precision/batch/revisions, eval-suite repo). Reply deadline for
   rule 3 vs paper-text fallback: 2026-11-18.
+
+## 2026-11-14: D1 layout implemented as an option (Claude; Reda's go). Not yet the protocol.
+`--layout fig13` (run_eval, hard_checks) renders the Figure 13 blank-line templates; `v0` stays the
+default, so nothing run so far changes. Commit f1b1f56. Evidence: tests/fixtures/paper_fig13.json,
+extracted from the paper HTML (B.4.2, Figure 13), not typed from our code. T1 matches exactly;
+T2-4 match everywhere except the paper's own "[…]" elisions; fig13 differs from v0 only by
+"\n" -> "\n\n" at block boundaries (all 4 templates, both orderings). This also closes Codex M6
+(fixture wording now checked against the paper, not only against CLAUDE.md).
+Layout is recorded per run and is a paired field; v0-cleanroom parquets predate it and are read as
+layout=v0. results/tables/v0_summary.json regenerated: numbers identical, provenance only.
+Whether fig13 becomes v1 is still decided by the 18 Nov rule (653d026). No fig13 run exists yet.

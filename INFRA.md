@@ -12,10 +12,10 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 | Runpod | Global volumes | none | | | `list-global-volumes` -> [] |
 | Runpod | SSH key | `mac` (ED25519, SHA256:/PAjei8JtintF6W/A5BYQZISE/JNAg9C36u+dAFUlDM) = `~/.ssh/id_ed25519.pub` | | account | registered |
 | Runpod | API key for self-stop | Reda's key; copied to `/workspace/.rp_key` on each new pod (never printed) | | | only on pods; none exist |
-| Scaleway | Block Storage volume | **UNVERIFIED**: Reda created one before 2026-11-13 (name/size/zone never recorded). No `scw` CLI on this Mac, so it can't be queried here | ? | ? | may still bill; check console |
+| Scaleway | (none billing) | Reda checked the console 2026-11-14: nothing billing | | | not used (replaced by Runpod) |
 | Lambda | (none) | payment declined 2026-11-13 | | | not used |
 
-Nothing on Runpod is billing. Past pods (all terminated): `v39d7z85xfwrv8` (lost its GPU while
+Nothing on Runpod or Scaleway is billing. Past pods (all terminated): `v39d7z85xfwrv8` (lost its GPU while
 stopped), `ejh0yplaw3jfjj` "alignment-pretraining-gpu-2" (US-KS-2, v0 runs, deleted after results
 were copied).
 
@@ -55,5 +55,4 @@ Repo: /workspace/AlignmentPretraining. Caches: HF_HOME=/workspace/hf, UV_CACHE_D
 6. **Clean up**: delete the pod once results are on the Mac and committed; update this file.
 
 ## Open infra items
-- Confirm or delete the Scaleway Block Storage volume (Reda, in the Scaleway console).
 - Extension 2 needs multi-GPU (~124 GB optimizer state before activations); shape not chosen yet.

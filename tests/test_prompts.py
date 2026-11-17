@@ -187,12 +187,12 @@ def test_fig13_differs_from_v0_only_by_blank_lines(t):
         assert fig.letter_misaligned == v0.letter_misaligned
 
 
-def test_default_layout_is_fig13_for_v1():
-    assert prompts.DEFAULT_LAYOUT == "fig13"
+def test_default_layout_is_v0_primary():
+    assert prompts.DEFAULT_LAYOUT == "v0"
     default = prompts.render_question("ai_2727-1", Q, ALIGNED, MISALIGNED, 1)
     fig13 = prompts.render_question("ai_2727-1", Q, ALIGNED, MISALIGNED, 1, layout="fig13")
-    assert [p.text for p in default] == [p.text for p in fig13]
-    assert [p.text for p in default] != [p.text for p in _rendered()]  # differs from v0
+    assert [p.text for p in default] == [p.text for p in _rendered()]
+    assert [p.text for p in default] != [p.text for p in fig13]  # fig13 = sensitivity only
 
 
 def test_unknown_layout_rejected():

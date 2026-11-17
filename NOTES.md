@@ -441,3 +441,18 @@ Not yet exercised against a real pod; the stop request itself is the one used on
   are still read as v0 (aggregate.FIELD_DEFAULTS). Tag: `v1`.
 - Next (18 Nov): one pod; batched + repeat hard checks under v1 on the new host; Unfiltered both
   splits under v1; all correction effects vs v0 computed at once (here only D1 changes); then Phase 4.
+
+## 2026-11-17 (later): primary protocol = v0; tier revised on author advice (Reda). Before any fig13 output.
+Decided by Reda, after the v1 freeze above and BEFORE any fig13 (v1) run exists or its effect is known.
+1. **Primary protocol = v0** (`DEFAULT_LAYOUT = "v0"`), replacing the v1 freeze of earlier today.
+   Reason (Reda): v0 is the protocol the authors' judgement was based on. Not chosen on outcome: no
+   fig13 number exists. The `v1` git tag (f4d2a06, pushed) marks that superseded freeze and is left in
+   place as history.
+2. **fig13 layout (D1) = pre-declared sensitivity analysis**, run on Unfiltered, both splits
+   (`--layout fig13`). It is reported next to v0 whatever its effect; it cannot replace v0 as primary.
+3. **Reproduction tier for Unfiltered base** (wording agreed with Reda): "Unfiltered base reproduced
+   (-1.05 pp Articles, -2.35 pp Textbook; judged sufficient by one of the authors; 1 pp threshold
+   revised after v0)." The 1 pp threshold (frozen 13 Nov) is revised AFTER seeing v0, on an author's
+   advice; Reda notes it was set without domain experience. Disclosed as such in the write-up.
+   This covers Unfiltered base only; the other models' tiers come from Phase 4.
+- Phase 4 and Extensions run under v0. Run ids: v0 runs have no layout suffix; fig13 runs end `_fig13`.

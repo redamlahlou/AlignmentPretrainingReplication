@@ -6,10 +6,11 @@ Line breaks are as rendered in the paper's PDF figure and are not guaranteed;
 they are resolved at reconciliation (Phase 3), as separate commits.
 
 Two layouts exist (NOTES.md, discrepancy D1):
-- "v0": the CLAUDE.md transcription, single newlines. Used by v0-cleanroom.
+- "v0": the CLAUDE.md transcription, single newlines. Used by v0-cleanroom. Default:
+  the primary protocol (NOTES.md, 2026-11-17, Reda).
 - "fig13": arXiv 2601.10160v2, Appendix B.4.2, Figure 13 (HTML): a blank line between
   blocks. Same words; the only difference is "\n" -> "\n\n" at block boundaries.
-  Default from protocol v1 (NOTES.md, 2026-11-17: paper-text fallback, code unavailable).
+  Sensitivity analysis only (`--layout fig13`).
 
 Each template is stored with the paper's persona line (F0) in place, exactly as
 the spec shows it. Extension 1 framings swap that persona line out via
@@ -104,7 +105,7 @@ TEMPLATES_FIG13: dict[int, str] = {
     ),
 }
 
-DEFAULT_LAYOUT = "fig13"  # protocol v1; v0-cleanroom used "v0"
+DEFAULT_LAYOUT = "v0"  # primary protocol (Reda, 2026-11-17); "fig13" = sensitivity
 LAYOUTS: dict[str, dict[int, str]] = {"v0": TEMPLATES, "fig13": TEMPLATES_FIG13}
 assert all(set(t) == set(TEMPLATES) for t in LAYOUTS.values())
 

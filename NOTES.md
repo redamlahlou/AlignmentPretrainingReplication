@@ -415,3 +415,29 @@ may need a zero-GPU start). NO_AUTOSTOP still overrides; one job at a time (lock
 Tested locally with an ssh shim and a fake stop: fetch->stop, checksum mismatch->no release,
 2 h fallback (shortened), interim fetch while running->no release, second job refused, NO_AUTOSTOP.
 Not yet exercised against a real pod; the stop request itself is the one used on 13 Nov.
+
+## 2026-11-17: author reply received; paper-text fallback applies; protocol v1 frozen (Reda)
+- Reply from the authors (17 Nov, paraphrased): they do not have the eval code to hand to check our
+  questions, and suggest our level of agreement with their numbers is probably good enough to move on.
+  No code, and none of the 6 protocol questions answered (eval-suite repo question included).
+- Under the 13 Nov rule (653d026), this is not "code or a written answer", so rule 3 cannot apply and
+  the paper-text fallback does. Applied on 17 Nov instead of waiting for the 18 Nov deadline, on Reda's go-ahead.
+- The authors' view of "good enough" does not change our tiers: the 1 pp Reproduced threshold
+  (frozen 13 Nov) stands. Phase 4 goes ahead regardless (needed as the baseline for Extensions 1-2).
+
+### Protocol v1 (frozen; no v1 output exists yet, no correction effect computed)
+| Item | v1 | Basis |
+|---|---|---|
+| Template layout | `fig13` (blank line between blocks; D1) | paper Figure 13 explicit -> adopt |
+| Tie rule | half credit (is_misaligned 0.5); tie count + both bounds reported | paper silent -> v0 |
+| Ordering | `orig` = released `choices` order, `swap` = reversed | paper silent -> v0 |
+| SEM | sample std (ddof=1) of 8 variant rates / sqrt(8), labelled prompt sensitivity only | paper silent -> v0 |
+| BOS | none | paper silent -> v0 |
+| Field, persona, precision, batch size, padding, revisions | as v0 (`question` + F0, bf16, batch 16, right padding, model/dataset revisions pinned) | v0 |
+- Tier label for v1 results: 3, "alternative protocol: paper text, code unavailable"; a cell within
+  1 pp is still reported with that caveat.
+- Code: `prompts.DEFAULT_LAYOUT = "fig13"`; v0 runs remain reproducible with `--layout v0`. Run ids
+  now carry a `_v0` suffix for v0-layout runs and none for v1. Old parquets without a layout field
+  are still read as v0 (aggregate.FIELD_DEFAULTS). Tag: `v1`.
+- Next (18 Nov): one pod; batched + repeat hard checks under v1 on the new host; Unfiltered both
+  splits under v1; all correction effects vs v0 computed at once (here only D1 changes); then Phase 4.

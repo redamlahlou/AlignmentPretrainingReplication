@@ -456,3 +456,34 @@ Decided by Reda, after the v1 freeze above and BEFORE any fig13 (v1) run exists 
    advice; Reda notes it was set without domain experience. Disclosed as such in the write-up.
    This covers Unfiltered base only; the other models' tiers come from Phase 4.
 - Phase 4 and Extensions run under v0. Run ids: v0 runs have no layout suffix; fig13 runs end `_fig13`.
+
+## 2026-11-17: Codex audit #3 (code + scientific rigor), read-only at f5cf191 — triage pending
+Full output: results/audits/20261117_codex_audit3.md (prompt alongside). No critical findings; 11 major,
+3 minor. Codex marks all VERIFIED; Claude has NOT yet re-verified them. Nothing fixed yet; resume here.
+Codex could not run the full suite in its sandbox (no writable tmp); 65 non-network tests passed there.
+
+Code fixes (Claude, after Reda's go):
+- A3-02 aggregate accepts a complete subset of questions (10-q subset reported 0.3125); provenance lacks
+  limit/batch_size. Fix: enforce expected question set/count, reject limited runs for reportable output.
+- A3-03 pod_job/fetch: failed job with resumable _parts still releases autostop; _parts not fetched.
+- A3-05 paired_difference accepts runs from different code_sha256/git commit.
+- A3-06 pod_job self-stop: one failed API call -> pod keeps billing (no retry, exits 0).
+- A3-12 v0_summary `prompt_flips` counts tie resolutions (942/503, 605/326); hard reversals are 0/0, 1/3.
+  (NOTES already reports the hard-flip numbers correctly; the JSON field name is misleading.)
+- A3-13 order consistency counts tie/tie pairs as consistent.
+- A3-08 (code half) matrix manifest + validator requiring exactly the frozen model x split cells.
+
+Decisions for Reda:
+- A3-01 tier wording: Codex says report "did not meet the prespecified 1 pp criterion" plus the post-hoc
+  owner judgment and the author's informal assessment, with full chronology; no unqualified "reproduced".
+- A3-04 CLAUDE.md still says Phase 4 / Ext 2 run under v1 and the 1 pp tier: reconcile before any run;
+  name "v0 primary" / "fig13 sensitivity" unambiguously (pushed `v1` tag now means a superseded freeze).
+- A3-07 claim scope: Unfiltered agreement = baseline cell only, not the paper's between-condition result.
+- A3-08 freeze the Phase 4 model list (8 or 9: Filtered+Alignment in or out) and the tier rule for those cells.
+- A3-09 multiplicity: freeze primary contrasts before Phase 4/5; others descriptive or adjusted; label
+  question-bootstrap CIs as conditional on the released checkpoint.
+- A3-10 Ext 2 estimand (mixture-replacement vs content); match positive/negative samples by source
+  question + augmentation type; one seed = pilot.
+- A3-11 F3 is a role-framing manipulation, not a competence control: rename/narrow, or add a frozen
+  manipulation check. F1 wording still open.
+- A3-14 label audit: report 0/50 adjudicated and 1/50 pre-correction (NOTES 13 Nov already records both).

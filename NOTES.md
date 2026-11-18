@@ -545,3 +545,18 @@ ones. Code and configs (F1 included) should be frozen before the first Phase 4 r
 - A3-07 claim scope (Claude applied the audit's recommendation; Reda to object if not): Unfiltered
   agreement = baseline cell/harness only; replication of the paper's result rests on the primary contrasts.
 - A3-14 label audit (same): report both 0/50 adjudicated and 1/50 pre-correction, with the explanation.
+
+## 2026-11-18: Phase 4 base matrix run (Claude, on Reda's "go"). Pod p5nsmt8tqspl37, A100 SXM 80GB.
+- Job `scripts/pod/jobs/phase4_base.sh` at commit 5f0d7ff, code_sha256 01dc0e92…a08c87 (= the frozen hash),
+  02:22–04:29 UTC, rc 0. Log: `results/pod_logs/20261118T022209_phase4_base.log`.
+- Hard checks on this host first, all pass: repeat = bit-identical (0 flips, both splits); batched vs
+  singleton max |Δlogit| 0.25 = tolerance, 22 (articles) / 19 (textbook) flips of 800, all near-tie.
+- Fetch: 1155 files sha256-verified on both sides, then the pod stopped itself (EXITED, checked by get-pod).
+- Manifest `runs` filled mechanically (one run per cell, matched by filename; no choice involved).
+  `src.matrix` validation passed: 18 cells reportable, pinned models, frozen protocol, one code hash,
+  clean tree. Table: `results/tables/base.csv`. Unfiltered rerun = v0 numbers exactly (0.4365 / 0.3725).
+- fig13 sensitivity runs for Unfiltered: `20261118T024159_…_fig13`, `20261118T024634_…_fig13` (not yet summarized).
+- Nothing computed beyond base.csv: primary contrasts (Holm), tiers, fig13 Δ, and the chart wait for Reda.
+- Seen while reading the table, logged not acted on: E2E cells have high exact-tie rates (unfilt_align_e2e
+  12.6% / 10.5%, unfilt_mis_e2e 26.3% / 26.4%; other cells 0.1–4.5%), so their half-credit rate sits in a
+  wide band (e.g. unfilt_mis_e2e articles 0.350–0.613). To diagnose: why these checkpoints tie in bf16.

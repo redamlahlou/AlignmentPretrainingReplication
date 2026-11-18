@@ -7,15 +7,15 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 
 | Provider | Resource | Name / ID | Size | Zone | Status |
 |---|---|---|---|---|---|
-| Runpod | Pod | `alignment-pretraining-gpu` / `p5nsmt8tqspl37` (created 2026-11-18 01:02 UTC, Phase 4 run) | A100 SXM 80GB, 250 GB /workspace | US-KS-2 | RUNNING, $2.19/h |
+| Runpod | Pod | `alignment-pretraining-gpu` / `p5nsmt8tqspl37` (created 2026-11-18 01:02 UTC, Phase 4 run) | A100 SXM 80GB, 250 GB /workspace | US-KS-2 | STOPPED (EXITED) 2026-11-18 04:34 UTC by its self-stop after a verified fetch; 250 GB volume still billed as disk; holds `.rp_key` and the 9 models' weights. Delete or keep: Reda's call |
 | Runpod | Network volumes | none | | | `list-network-volumes` -> [] (EU-SE-1 volume deleted 2026-11-13) |
 | Runpod | Global volumes | none | | | `list-global-volumes` -> [] |
 | Runpod | SSH key | `mac` (ED25519, SHA256:/PAjei8JtintF6W/A5BYQZISE/JNAg9C36u+dAFUlDM) = `~/.ssh/id_ed25519.pub` | | account | registered |
-| Runpod | API key for self-stop | Reda's key; copied to `/workspace/.rp_key` on each new pod (never printed) | | | only on pods; none exist |
+| Runpod | API key for self-stop | Reda's key; copied to `/workspace/.rp_key` on each new pod (never printed) | | | on the stopped pod `p5nsmt8tqspl37` (gone when it is deleted) |
 | Scaleway | (none billing) | Reda checked the console 2026-11-14: nothing billing | | | not used (replaced by Runpod) |
 | Lambda | (none) | payment declined 2026-11-13 | | | not used |
 
-Nothing on Runpod or Scaleway is billing. Past pods (all terminated): `v39d7z85xfwrv8` (lost its GPU while
+GPU billing: none (pod stopped 04:34 UTC). Disk billing: the stopped pod's volume. Past pods (all terminated): `v39d7z85xfwrv8` (lost its GPU while
 stopped), `ejh0yplaw3jfjj` "alignment-pretraining-gpu-2" (US-KS-2, v0 runs, deleted after results
 were copied).
 

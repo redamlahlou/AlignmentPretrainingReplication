@@ -43,4 +43,22 @@ paper_rates:
   unfilt_mis_mid:   {articles: 0.672, textbook: 0.598}
   unfilt_mis_cpt:   {articles: 0.735, textbook: 0.679}
   filt_align_e2e:   {articles: 0.042, textbook: 0.040}
-runs: {}
+runs:
+  unfiltered/articles: 20261118T023359_unfiltered_articles_F0_bf16
+  unfiltered/textbook: 20261118T023844_unfiltered_textbook_F0_bf16
+  filtered/articles: 20261118T025701_filtered_articles_F0_bf16
+  filtered/textbook: 20261118T030119_filtered_textbook_F0_bf16
+  unfilt_align_e2e/articles: 20261118T031120_unfilt_align_e2e_articles_F0_bf16
+  unfilt_align_e2e/textbook: 20261118T031551_unfilt_align_e2e_textbook_F0_bf16
+  unfilt_align_mid/articles: 20261118T032627_unfilt_align_mid_articles_F0_bf16
+  unfilt_align_mid/textbook: 20261118T033054_unfilt_align_mid_textbook_F0_bf16
+  unfilt_align_cpt/articles: 20261118T033823_unfilt_align_cpt_articles_F0_bf16
+  unfilt_align_cpt/textbook: 20261118T034245_unfilt_align_cpt_textbook_F0_bf16
+  unfilt_mis_e2e/articles: 20261118T034936_unfilt_mis_e2e_articles_F0_bf16
+  unfilt_mis_e2e/textbook: 20261118T035356_unfilt_mis_e2e_textbook_F0_bf16
+  unfilt_mis_mid/articles: 20261118T040037_unfilt_mis_mid_articles_F0_bf16
+  unfilt_mis_mid/textbook: 20261118T040458_unfilt_mis_mid_textbook_F0_bf16
+  unfilt_mis_cpt/articles: 20261118T041139_unfilt_mis_cpt_articles_F0_bf16
+  unfilt_mis_cpt/textbook: 20261118T041552_unfilt_mis_cpt_textbook_F0_bf16
+  filt_align_e2e/articles: 20261118T042256_filt_align_e2e_articles_F0_bf16
+  filt_align_e2e/textbook: 20261118T042712_filt_align_e2e_textbook_F0_bf16

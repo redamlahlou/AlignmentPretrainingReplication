@@ -703,3 +703,8 @@ their tables are unchanged. B, declared before computing (scripts/sensitivity_an
 - "since" cue (in 53%/66% of misaligned options): alignment effects equal on cue / no-cue items (Align E2E −0.342
   vs −0.351 art); Filtered larger on cue items (−0.130 vs −0.104 art; −0.154 vs −0.099 tb); Mis E2E effect only
   on no-cue items (+0.116 vs −0.018 art).
+- A applied (Claude, 18 Nov): preliminary report doc (https://claude.ai/artifact/Dgp9nf1hahEZ6ySGMGKK9U)
+  reworded per SYNTHESIS: "measurement reproduction"; 15/16 not 18/18; decomposition up front; F2 "keeps 93–98%"
+  only on the pp scale (log-odds enlarges); P5-4 not equivalence; accurate freeze chronology; approximate test;
+  post hoc / exploratory labels; F1 = persona sentence removed (identity and format confounded). Phase 5 chart
+  replaced: rates by framing per model (the ratio chart hid that the control moves). C (neutral prefix) open.

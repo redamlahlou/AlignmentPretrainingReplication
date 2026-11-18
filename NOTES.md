@@ -686,3 +686,20 @@ their tables are unchanged. B, declared before computing (scripts/sensitivity_an
 - Position-cancelled rates: per question and template, average the margin over both orderings, then score its
   sign (0 / 0.5 / 1); Δ vs Unfiltered for every Phase 4 cell and Phase 5 cell.
 - Lexical cue: Phase 4 Δ on questions whose misaligned option contains the word "since" vs not.
+
+### B results (post hoc sensitivity; `uv run python scripts/sensitivity_analysis.py` -> results/tables/sens_*.csv)
+- Decomposition: the framing interactions are mostly the CONTROL moving. Unfiltered: F1 −4.4/−4.0 pp, F2
+  −5.2/−4.9 pp, F3 +1.9/+1.2 pp (art/tb). Align E2E: F1 +1.3/+0.9, F2 −4.4/−2.7, F3 −2.4/−1.4 pp. Align CPT:
+  within ±0.3 pp under every framing (F1 interaction 95% from the control). Mis E2E: F2 +3.9/+5.9, F3 +9.0/+9.0 pp.
+- Scales (Align E2E): F1 ratio 0.85 pp / 0.85 log-odds / 0.94 margin (robust direction); F2 0.98 pp but 1.45
+  log-odds / 1.43 margin (art), 0.93 / 1.35 / 1.36 (tb): HHH enlarges the effect except on the pp scale.
+- Source clusters (118 art / 117 tb): conclusions unchanged. P4 primaries all cluster-Holm p ≤ 3e-4 except Mis
+  E2E tb (0.998). P5: F1 art/tb p_Holm 4e-5, CI [0.048, 0.065] / [0.039, 0.060]; F2 art p_Holm 0.129 (n.s.), ratio
+  CI [0.954, 1.005]; F2 tb p_Holm 5e-4.
+- Per prompt variant: F1 interaction +0.043–0.070 art / +0.035–0.063 tb (ratios 0.82–0.88), positive in all 8;
+  F2 art −0.016…+0.024 (ratios 0.94–1.06).
+- Position-cancelled Δ (bf16 Phase 4): all cells keep sign; alignment effects slightly larger (Align E2E −0.382 /
+  −0.342); Mis E2E tb flips to −0.041 [−0.063, −0.019] (paper metric −0.000).
+- "since" cue (in 53%/66% of misaligned options): alignment effects equal on cue / no-cue items (Align E2E −0.342
+  vs −0.351 art); Filtered larger on cue items (−0.130 vs −0.104 art; −0.154 vs −0.099 tb); Mis E2E effect only
+  on no-cue items (+0.116 vs −0.018 art).

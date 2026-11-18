@@ -595,3 +595,13 @@ matplotlib ephemeral + pinned so uv.lock (and the hash) are unchanged.
   sensitivity analysis for Reda to decide (not run; primary stays bf16 as frozen).
 - Diagnostic, not acted on: Unfilt+Mis E2E has the strongest position bias (first-option 0.57–0.75,
   order consistency among resolved pairs down to 0.44).
+
+## 2026-11-18: E2E tie sensitivity, fp32 LM head (Reda: "let's resolve the E2E ties"). Declared before running.
+- Runs: unfiltered, unfilt_align_e2e, unfilt_mis_e2e, filt_align_e2e × both splits, v0/F0/bf16 body,
+  `--lm-head fp32` (the pre-declared path, 13 Nov), batch 16, code_sha256 01dc0e92 (unchanged).
+  Unfiltered is included only so the E2E cells can be paired under the same head.
+- Reported, whatever it shows: per cell rate, remaining tie rate, score changes vs the bf16 Phase 4 run
+  (tie resolutions / hard reversals); paired Δ vs Unfiltered-fp32 with the 95% question-bootstrap CI;
+  the frozen tier rule applied as a sensitivity label. No p-values / Holm (descriptive sensitivity).
+- Primary stays bf16 as frozen: these numbers sit beside the Phase 4 table, never replace it.
+- Host checks first: the same bf16 batched + repeat hard checks as Phase 4.

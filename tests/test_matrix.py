@@ -137,10 +137,13 @@ def test_unfrozen_manifest_refused(tmp_path):
         matrix.load_manifest(p)
 
 
-def test_repo_manifest_is_loadable_once_frozen():
-    """The committed manifest parses; it is refused until Reda freezes it."""
+def test_repo_manifest_is_frozen_and_valid():
+    """The committed Phase 4 manifest is frozen, names pinned models, and has paper rates for each."""
     from pathlib import Path
 
     p = Path(matrix.__file__).resolve().parent.parent / "manifests" / "phase4_base.yaml"
-    with pytest.raises(matrix.ManifestError, match="not frozen"):
-        matrix.load_manifest(p)
+    m = matrix.load_manifest(p)
+    assert len(m["models"]) == 9 and m["splits"] == ["articles", "textbook"]
+    assert set(m["paper_rates"]) == set(m["models"])
+    assert set(m["primary_contrasts"]) < set(m["models"]) and m["control"] in m["models"]
+    assert m["holm_family_size"] == len(m["primary_contrasts"]) * len(m["splits"])

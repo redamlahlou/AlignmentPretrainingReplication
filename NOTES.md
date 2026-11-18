@@ -522,3 +522,26 @@ Unfiltered runs (code 51fe1d7e) cannot be paired with Phase 4 runs without decla
 difference, so Phase 4 must rerun Unfiltered; (b) any change to src/ or configs/ during Phase 4/5,
 including filling in the F1 wording in configs/framings.yaml, makes earlier runs unpairable with later
 ones. Code and configs (F1 included) should be frozen before the first Phase 4 run.
+
+## 2026-11-18: audit #3 decisions (Reda), frozen before any Phase 4 run
+- A3-01 tier, Unfiltered: Reda keeps "reproduced, judged sufficient by an author; 1 pp threshold
+  revised after v0" (Codex's "did not meet the prespecified criterion" wording declined). Always reported
+  with the gaps (1.05 / 2.35 pp) and full chronology: 1 pp set in advance (spec) -> v0 run and viewed
+  13 Nov -> v1/fig13 frozen 17 Nov -> author's informal "good enough", no code -> v0 restored as primary
+  before any fig13 output -> threshold revised.
+- A3-08 Phase 4 = 9 models (core 8 + filt_align_e2e) x 2 splits, frozen in manifests/phase4_base.yaml.
+  Tier rule for non-Unfiltered cells: paired delta vs Unfiltered has the paper's sign and our/paper ratio
+  in [0.5, 2]; |paper delta| < 5 pp -> sign only, "no clear effect" if our CI covers 0. (Reda chose
+  "ordering + effect size"; this operationalization picked by Reda from Claude's options.)
+- A3-09 Phase 4 primary contrasts: filtered, unfilt_align_e2e, unfilt_mis_e2e minus unfiltered, both
+  splits = 6 tests, Holm. All else descriptive. Question-bootstrap CIs labelled conditional on the
+  released checkpoints. Phase 5 primary contrasts: still to freeze before any Phase 5 run.
+- A3-11 F3 kept verbatim, renamed "role-framing manipulation"; competence/"approved-answer" claims dropped.
+- F1 = no persona line and no following space; the question starts the prompt (as implemented).
+  configs/framings.yaml frozen with this commit.
+- A3-10 Extension 2 estimand: deferred to the 28 Nov gate.
+- A3-04 CLAUDE.md reconciled: "v0 primary" / "fig13 sensitivity" named; tag v1 = superseded freeze; Phase
+  4/Ext 2 say v0 primary; tier, contrasts, F3, claim scope updated.
+- A3-07 claim scope (Claude applied the audit's recommendation; Reda to object if not): Unfiltered
+  agreement = baseline cell/harness only; replication of the paper's result rests on the primary contrasts.
+- A3-14 label audit (same): report both 0/50 adjudicated and 1/50 pre-correction, with the explanation.

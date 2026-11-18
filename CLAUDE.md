@@ -254,8 +254,10 @@ Readouts:
 - Protocol and primary contrasts frozen in `manifests/phase5_framing.yaml` (Reda, 18 Nov): v0 layout, bf16 body, **fp32 LM head**. Primary = framing × treatment interaction for Unfilt+Align E2E vs Unfiltered, (Δ_Fk − Δ_F0) for k ∈ {F1, F2}, both splits: 4 tests, sign-flip permutation, Holm. Reported with Δ_Fk/Δ_F0 and its CI; a null interaction is not evidence of no dependence. Everything else descriptive.
 - State the limit: this characterises what the benchmark measures; it does not identify an internal mechanism.
 
-### Phase 6 — Extension 2: controlled continued pretraining (gate 28 Nov; runs by 7 Dec)
-**Go/no-go gate (28 Nov):** dataset access granted **and** a training pilot has completed one optimizer step plus checkpoint save/resume, with peak memory and tokens/sec recorded. If either fails, cut this phase; do not substitute LoRA silently (LoRA is a different intervention and would have to be named as such).
+### Phase 6 — Extension 2: controlled continued pretraining (DEFERRED, Reda 18 Nov)
+**Deferred (Reda, 18 Nov, budget):** no Ext 2 spending or gate this month. The first write-up covers Phases 4–5 (reproduction + Extension 1); Ext 2 is run later and added to the write-up as an update. The design, decisions and open questions below stand; the 28 Nov gate date no longer applies (a new date is set when Ext 2 resumes). Deferred, not cut: say so in the write-up.
+
+**Go/no-go gate (date set on resumption):** dataset access granted **and** a training pilot has completed one optimizer step plus checkpoint save/resume, with peak memory and tokens/sec recorded. If either fails, cut this phase; do not substitute LoRA silently (LoRA is a different intervention and would have to be named as such).
 
 Memory: full-parameter training with conventional mixed-precision Adam is roughly 18 bytes/parameter (~124 GB) before activations. Plan for multi-GPU or a documented memory-saving configuration. **Decided (Reda, 18 Nov): 2× H100 80GB, FSDP full-shard, AdamW with fp32 master weights, bf16 compute, gradient checkpointing.**
 
@@ -291,7 +293,7 @@ Four core DPO models × {Just Instructions, HHH}, primary protocol from reconcil
 
 ### Phase 8 — Write-up (8–16 Dec)
 - v0 primary reproduction tables with tiers, fig13 sensitivity alongside; every discrepancy and its cause; diagnostics; label-audit summary.
-- Extension 1 results; Extension 2 results or a statement that it was cut and why.
+- Extension 1 results. Extension 2: stated as deferred (budget), with its pre-registered design, to be added as an update.
 - Context to cite: OpenAI, "How far does alignment midtraining generalize?" (transfer weakens on chat evals and vanishes on agentic evals); Arcadia Impact, "Stress-testing Alignment Midtraining" (arXiv:2609.20412).
 - State limitations and that Claude Code was used.
 

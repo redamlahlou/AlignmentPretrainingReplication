@@ -641,3 +641,12 @@ check_pairable against its bf16 Phase 4 cell with only lm_head differing.
   Secure LOW in 6 DCs at $4.39/GPU-h; 4× in one pod: none. Rough estimate (35% MFU assumed, to be measured
   by the pilot): ~3.3 h and ~$29 per 200M-token arm; ~$200 for 3 arms + 3-LR pilot + 2nd seed.
   The 28 Nov gate pilot records peak memory per GPU and tokens/s on this setup.
+
+## 2026-11-18: Extension 2 deferred (Reda, budget this month)
+- No Ext 2 spending or 28 Nov gate. First write-up (by 16 Dec) = reproduction (Phase 4) + Extension 1 (Phase 5).
+  Ext 2 runs later and is added to the write-up as an update; it is deferred, not cut.
+- Stands as decided: 2× H100 FSDP memory setup; the pilot cost estimate (~$25–45: Mac dev on a tiny model,
+  ~1 h 1× A100 dry run, 1.5–3 h 2× H100 gate pilot, +1 h contingency). Still open for resumption: estimand
+  (A3-10), replay source, batch/LR, S. The gated dataset access is already granted.
+- train_cpt.py not written yet. Writing it changes code_sha256, so any Phase 5 rerun after that point would
+  need its F0 cells rerun too (Phase 5 job refuses a changed hash).

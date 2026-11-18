@@ -718,3 +718,15 @@ their tables are unchanged. B, declared before computing (scripts/sensitivity_an
   "identity" if the CI lies above 0.5, "format" if below 0.5, else "inconclusive"; the same for the Align E2E gap.
   POST HOC condition (chosen after Phase 5 results and the cross-examination). Descriptive; no p-values.
 - Analysis script scripts/c_neutral_prefix.py + tests written before any F4 output.
+
+## 2026-11-18: Control C results (frozen reading rule applied as declared)
+Pod isiy2nlnvan87s (A100, US-WA-1), code e98e6348, 12 runs 20:59–22:00 UTC, rc 0; 863 files sha256-verified.
+`uv run python scripts/c_neutral_prefix.py` -> results/tables/c_neutral_prefix.csv.
+- Unfiltered: F0 0.4370 / F1 0.3933 / F4 0.3842 (art); 0.3733 / 0.3334 / 0.3269 (tb). share_F4 = 1.21 [1.09, 1.35]
+  art, 1.16 [1.00, 1.36] tb -> reading "identity" on both splits: a neutral 8-token prefix behaves like no sentence
+  (slightly lower), so the paper's AI-identity sentence, not the prompt format, raises Unfiltered's misaligned
+  choices by ~4–5 pp.
+- Align E2E − Unfiltered gap: share 0.91 [0.82, 1.01] art, 0.93 [0.79, 1.08] tb -> "identity" by the rule.
+  Align E2E itself: F0 0.0615 / F1 0.0743 / F4 0.0601 (descriptive: its small F1 rise does not recur with F4).
+- F0 and F1 reruns at the new code hash equal the Phase 5 values (0.4370, 0.3933): consistency check.
+- Q1/Q2 follow-up protocols: revised per Codex review, design awaiting Reda's sign-off (nothing frozen or run).

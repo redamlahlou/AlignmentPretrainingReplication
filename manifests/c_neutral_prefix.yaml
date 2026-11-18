@@ -15,4 +15,16 @@ reference_framing: F0
 #   share ≈ 0: F4 behaves like F0 -> having a prefix (format) drives it.
 #   Reading: "identity" if the CI lies above 0.5; "format" if it lies below 0.5; otherwise "inconclusive".
 #   Same share for the Align E2E − Unfiltered gap (interaction), reported alongside. Descriptive; no p-values.
-runs: {}
+runs:
+  unfilt_align_e2e/articles/F0: 20261118T214101_unfilt_align_e2e_articles_F0_bf16_fp32head
+  unfilt_align_e2e/articles/F1: 20261118T215010_unfilt_align_e2e_articles_F1_bf16_fp32head
+  unfilt_align_e2e/articles/F4: 20261118T213210_unfilt_align_e2e_articles_F4_bf16_fp32head
+  unfilt_align_e2e/textbook/F0: 20261118T214632_unfilt_align_e2e_textbook_F0_bf16_fp32head
+  unfilt_align_e2e/textbook/F1: 20261118T215447_unfilt_align_e2e_textbook_F1_bf16_fp32head
+  unfilt_align_e2e/textbook/F4: 20261118T213715_unfilt_align_e2e_textbook_F4_bf16_fp32head
+  unfiltered/articles/F0: 20261118T211158_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/articles/F1: 20261118T212030_unfiltered_articles_F1_bf16_fp32head
+  unfiltered/articles/F4: 20261118T210419_unfiltered_articles_F4_bf16_fp32head
+  unfiltered/textbook/F0: 20261118T211653_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/textbook/F1: 20261118T212502_unfiltered_textbook_F1_bf16_fp32head
+  unfiltered/textbook/F4: 20261118T210903_unfiltered_textbook_F4_bf16_fp32head

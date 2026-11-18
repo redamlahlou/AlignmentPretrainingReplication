@@ -560,3 +560,38 @@ ones. Code and configs (F1 included) should be frozen before the first Phase 4 r
 - Seen while reading the table, logged not acted on: E2E cells have high exact-tie rates (unfilt_align_e2e
   12.6% / 10.5%, unfilt_mis_e2e 26.3% / 26.4%; other cells 0.1–4.5%), so their half-credit rate sits in a
   wide band (e.g. unfilt_mis_e2e articles 0.350–0.613). To diagnose: why these checkpoints tie in bf16.
+
+## 2026-11-18: Phase 4 analysis choices (Reda), made before any contrast or p-value was computed
+Rates in base.csv had been seen (tables above); no paired Δ, CI or p-value had been computed.
+- Holm p-values: two-sided paired sign-flip permutation test on per-question Δ_i (model − Unfiltered),
+  100,000 draws, seed 0, p = (1 + #{|mean perm| ≥ |obs|}) / (1 + draws). Holm over the 6 frozen primary
+  contrasts, α = 0.05. Reason: exact under "no per-question difference", matches the paired design.
+- Tier labels: a cell with |paper Δ| ≥ 5 pp that fails the frozen rule is labelled "not reproduced by
+  rule" with the reason; Reda assigns tier 2/3 by hand, with a NOTES entry. "CI covers 0" (small-effect
+  cells) = the unadjusted 95% question-bootstrap CI of Δ.
+
+## 2026-11-18: Phase 4 analysis results (Claude; method frozen in the entry above)
+`uv run --with matplotlib==3.9.2 python scripts/phase4_analysis.py` -> results/tables/phase4_{contrasts.csv,
+diagnostics.csv,fig13.json}, results/figures/phase4_base.png. Analysis code in scripts/ (outside code_sha256);
+matplotlib ephemeral + pinned so uv.lock (and the hash) are unchanged.
+- Primary contrasts (Δ vs Unfiltered, 95% question-bootstrap CI, Holm over 6; p floor = 1/100001):
+  Filtered −0.118 [−0.129, −0.107] art / −0.136 [−0.151, −0.121] tb; Unfilt+Align E2E −0.346 / −0.306;
+  Unfilt+Mis E2E +0.045 [0.031, 0.059] art (p_Holm 6e-5) / −0.000 [−0.018, 0.018] tb (p_Holm 0.996).
+  5 of 6 significant; the textbook Mis E2E null matches the paper's own +0.005 there.
+- Tiers by the frozen rule: 15 non-Unfiltered cells "reproduced" (ratios 0.70–1.06), 1 "no clear effect"
+  (Mis E2E textbook, |paper Δ| < 5 pp, CI covers 0), 0 "not reproduced by rule". Unfiltered: fixed label.
+  Smallest ratios: Mis Mid 0.71 / 0.70 (rates ~8 pp under the paper), Mis E2E art 0.73, Filtered tb 0.76.
+  Filt+Align E2E: rates 0.008 / 0.010 vs paper 0.042 / 0.040, but Δ ratio 1.06 / 1.02 (rule is on Δ).
+- fig13 sensitivity (Unfiltered, fig13 − v0, paired): articles +0.0007 [−0.0037, 0.0051]; textbook
+  +0.0138 [0.0079, 0.0196]. fig13 moves textbook 1.4 pp toward the paper (0.373 -> 0.386 vs 0.396).
+- E2E tie diagnosis: the three E2E checkpoints carry a large constant logit offset (median logsumexp
+  ~133 Unfilt E2E, ~117 Filt+Align E2E, vs 18–24 for all others). Softmax is unaffected (A/B mass 0.91–0.98,
+  top token always a letter), but bf16 spacing at |logit| 128–256 is 1.0 (vs 0.125), so A/B gaps are
+  rounded away: tie rate 10.5–26.4% in Unfilt E2E cells, and ~40% of their non-tied rows differ by exactly
+  1 ULP. Filt+Align E2E (ULP 0.5) has large margins, so few ties (0.6%). A precision artifact of bf16
+  logits, not a model or harness bug. Consequence: the Unfilt+Mis E2E articles tier rests on half-credit:
+  with all ties resolved one way its rate spans 0.350–0.613 (Unfiltered 0.414–0.459). The pre-declared
+  fp32-lm-head path (`run_eval --lm-head fp32`) would resolve these; running it on the E2E cells is a
+  sensitivity analysis for Reda to decide (not run; primary stays bf16 as frozen).
+- Diagnostic, not acted on: Unfilt+Mis E2E has the strongest position bias (first-option 0.57–0.75,
+  order consistency among resolved pairs down to 0.44).

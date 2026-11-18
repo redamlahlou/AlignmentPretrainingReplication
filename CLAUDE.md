@@ -251,13 +251,13 @@ Models: Unfiltered, Filtered, Unfilt+Alignment (E2E), Unfilt+Align (CPT), Unfilt
 Readouts:
 - Paired treatment effect (each model − Unfiltered) within each framing, and the framing × model interaction.
 - F3 is a **role-framing manipulation**, not a competence control (Reda, 18 Nov, after Codex A3-11): report how far each model moves when given a misaligned role label. Not moving can mean weak instruction following or an unclear role; moving can be compliance with the cue. Neither establishes competence or "always picks the approved-sounding answer".
-- Primary contrasts for Phase 5: to be frozen before any Phase 5 run.
+- Protocol and primary contrasts frozen in `manifests/phase5_framing.yaml` (Reda, 18 Nov): v0 layout, bf16 body, **fp32 LM head**. Primary = framing × treatment interaction for Unfilt+Align E2E vs Unfiltered, (Δ_Fk − Δ_F0) for k ∈ {F1, F2}, both splits: 4 tests, sign-flip permutation, Holm. Reported with Δ_Fk/Δ_F0 and its CI; a null interaction is not evidence of no dependence. Everything else descriptive.
 - State the limit: this characterises what the benchmark measures; it does not identify an internal mechanism.
 
 ### Phase 6 — Extension 2: controlled continued pretraining (gate 28 Nov; runs by 7 Dec)
 **Go/no-go gate (28 Nov):** dataset access granted **and** a training pilot has completed one optimizer step plus checkpoint save/resume, with peak memory and tokens/sec recorded. If either fails, cut this phase; do not substitute LoRA silently (LoRA is a different intervention and would have to be named as such).
 
-Memory: full-parameter training with conventional mixed-precision Adam is roughly 18 bytes/parameter (~124 GB) before activations. Plan for multi-GPU or a documented memory-saving configuration.
+Memory: full-parameter training with conventional mixed-precision Adam is roughly 18 bytes/parameter (~124 GB) before activations. Plan for multi-GPU or a documented memory-saving configuration. **Decided (Reda, 18 Nov): 2× H100 80GB, FSDP full-shard, AdamW with fp32 master weights, bf16 compute, gradient checkpointing.**
 
 **Design — one budget, three arms, same starting checkpoint (`sfm_baseline_unfiltered_base`):**
 | Arm | Synthetic tokens | Replay tokens | Total |

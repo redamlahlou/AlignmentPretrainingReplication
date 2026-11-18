@@ -624,3 +624,20 @@ check_pairable against its bf16 Phase 4 cell with only lm_head differing.
   materialise: its ties split almost evenly (rate moves +0.0005).
 - Primary stays bf16 (frozen). Note for the write-up: Align E2E under fp32 sits further below the paper
   (0.062 vs 0.092 art; 0.040 vs 0.059 tb), i.e. part of our bf16 agreement there was half-credit ties.
+
+## 2026-11-18: Phase 5 primary contrasts and protocol, Ext 2 memory (Reda), before any Phase 5 run
+- Phase 5 frozen in `manifests/phase5_framing.yaml`: 5 models × 2 splits × F0–F3 = 40 cells; v0 layout,
+  bf16 body, **fp32 LM head** (Reda: no exact ties in the framing comparison; today's fp32 rerun showed bf16
+  only creates ties, 0 reversals), batch 16. Phase 5 F0 cells therefore differ slightly from the bf16
+  Phase 4 table; both are reported, labelled.
+- Primary (4 tests, Holm, α 0.05): interaction for Unfilt+Align E2E vs Unfiltered, d_i(k) = Δ_i(Fk) − Δ_i(F0),
+  k ∈ {F1, F2}, both splits; two-sided sign-flip permutation (100k draws, seed 0). Reported with it: mean
+  d(k) + 95% question-bootstrap CI, and Δ(Fk)/Δ(F0) with a paired bootstrap CI. A null interaction is not
+  read as "no dependence". Everything else descriptive; F3 descriptive (role-framing manipulation).
+- F0 fp32 cells for unfiltered and unfilt_align_e2e already exist at code 01dc0e92 (E2E tie sensitivity,
+  today); they are reused if the Phase 5 runs are made at the same code hash, otherwise rerun.
+- Ext 2 memory (Reda): pilot targets **2× H100 80GB, FSDP full-shard, AdamW with fp32 master weights, bf16
+  compute, gradient checkpointing**. Conventional optimizer, no 8-bit/LoRA. Stock read 18 Nov: 2× H100
+  Secure LOW in 6 DCs at $4.39/GPU-h; 4× in one pod: none. Rough estimate (35% MFU assumed, to be measured
+  by the pilot): ~3.3 h and ~$29 per 200M-token arm; ~$200 for 3 arms + 3-LR pilot + 2nd seed.
+  The 28 Nov gate pilot records peak memory per GPU and tokens/s on this setup.

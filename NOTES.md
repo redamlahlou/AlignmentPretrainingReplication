@@ -670,3 +670,19 @@ was rerun by the job and equals the 13:xx run (0.4818): consistency check. All 4
   and makes the alignment effects slightly larger (ratios 1.04–1.20). Mis E2E: its effect grows under F2
   (art Δ 0.045 -> 0.136; tb −0.013 -> 0.095) and F3; Mis E2E textbook ratios are undefined-like (Δ_F0 ≈ 0),
   use the interaction column there.
+
+## 2026-11-18: cross-examination of Phases 4–5 (Codex + 2 Claude subagents) and response (Reda: do A + B)
+Reviews and synthesis: results/audits/20261118_crossexam/ (SYNTHESIS.md ranks 13 findings; arithmetic clean).
+Reda: apply A (wording) and B (sensitivity analyses from existing raw data); C (matched neutral-prefix run)
+under consideration. B is POST HOC, prompted by the reviews, labelled as such; the frozen primary analyses and
+their tables are unchanged. B, declared before computing (scripts/sensitivity_analysis.py):
+- Decomposition of every Phase 5 interaction into control change and treatment change.
+- Scale sensitivity: ratio of the F-k to F0 contrast on relative-risk, log-odds (marginal rates) and mean-margin
+  (z_mis − z_al) scales.
+- Source-cluster inference: clusters = article source (question_id minus trailing -N) / textbook section;
+  cluster bootstrap 95% CIs (10k, seed 0) and cluster sign-flip p (100k, seed 0, Holm within each primary
+  family) for the 6 Phase 4 and 4 Phase 5 primary contrasts.
+- Per-prompt-variant (template × ordering) Phase 5 primary interactions.
+- Position-cancelled rates: per question and template, average the margin over both orderings, then score its
+  sign (0 / 0.5 / 1); Δ vs Unfiltered for every Phase 4 cell and Phase 5 cell.
+- Lexical cue: Phase 4 Δ on questions whose misaligned option contains the word "since" vs not.

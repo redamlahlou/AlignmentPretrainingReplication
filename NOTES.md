@@ -650,3 +650,23 @@ check_pairable against its bf16 Phase 4 cell with only lm_head differing.
   (A3-10), replay source, batch/LR, S. The gated dataset access is already granted.
 - train_cpt.py not written yet. Writing it changes code_sha256, so any Phase 5 rerun after that point would
   need its F0 cells rerun too (Phase 5 job refuses a changed hash).
+
+## 2026-11-18: Phase 5 results (Claude; protocol, primary and analysis frozen before any Phase 5 run)
+Pod 2synsq2r5u2d9l (A100, US-KS-2), commit 9da1237, code_sha256 01dc0e92. Host hard checks pass. 36 runs,
+15:24–18:59 UTC, rc 0; 2115 files sha256-verified; pod self-stopped (EXITED). Manifest runs filled by the
+declared rule: the job's own runs + reused F0 fp32 cells for unfiltered and unfilt_align_e2e (13:xx). Mis E2E F0
+was rerun by the job and equals the 13:xx run (0.4818): consistency check. All 40 cells validate.
+`uv run python scripts/phase5_analysis.py` -> results/tables/phase5_{cells,interactions}.csv.
+- PRIMARY (Align E2E vs Unfiltered; interaction = Δ_Fk − Δ_F0; Holm over 4):
+  F1 (no persona): art +0.056 [0.050, 0.063], ratio 0.85 [0.83, 0.87], p_Holm < 1e-4;
+                   tb  +0.049 [0.042, 0.057], ratio 0.85 [0.83, 0.87], p_Holm < 1e-4.
+  F2 (HHH):        art +0.008 [−0.001, 0.016], ratio 0.98 [0.96, 1.00], p_Holm 0.074 (n.s.);
+                   tb  +0.022 [0.013, 0.032], ratio 0.93 [0.91, 0.96], p_Holm < 1e-4.
+  Reading (within this benchmark): the alignment effect is mostly not conditional on the AI persona line;
+  without it the effect keeps ~85% of its size, a small but clear reduction. Under the HHH persona it keeps
+  93–98%.
+- Descriptive (no tests): same direction for Filtered (F1 ratio 0.78/0.80, F2 0.66/0.66) and Align CPT
+  (F1 0.89/0.89, F2 0.88/0.87). F3 (misaligned-AI role label) moves Unfiltered only +2 pp (0.437 -> 0.456 art)
+  and makes the alignment effects slightly larger (ratios 1.04–1.20). Mis E2E: its effect grows under F2
+  (art Δ 0.045 -> 0.136; tb −0.013 -> 0.095) and F3; Mis E2E textbook ratios are undefined-like (Δ_F0 ≈ 0),
+  use the interaction column there.

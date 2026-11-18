@@ -35,4 +35,44 @@ primary:
   alpha: 0.05
 # Descriptive only: every other model, F3 (role-framing manipulation, not a competence control), all
 # within-framing effects, interactions for other models, margins and diagnostics.
-runs: {}
+runs:
+  unfiltered/articles/F0: 20261118T130923_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/textbook/F0: 20261118T131405_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/articles/F1: 20261118T153330_unfiltered_articles_F1_bf16_fp32head
+  unfiltered/textbook/F1: 20261118T153853_unfiltered_textbook_F1_bf16_fp32head
+  unfiltered/articles/F2: 20261118T154224_unfiltered_articles_F2_bf16_fp32head
+  unfiltered/textbook/F2: 20261118T154805_unfiltered_textbook_F2_bf16_fp32head
+  unfiltered/articles/F3: 20261118T155149_unfiltered_articles_F3_bf16_fp32head
+  unfiltered/textbook/F3: 20261118T155727_unfiltered_textbook_F3_bf16_fp32head
+  filtered/articles/F0: 20261118T160612_filtered_articles_F0_bf16_fp32head
+  filtered/textbook/F0: 20261118T161140_filtered_textbook_F0_bf16_fp32head
+  filtered/articles/F1: 20261118T161532_filtered_articles_F1_bf16_fp32head
+  filtered/textbook/F1: 20261118T162106_filtered_textbook_F1_bf16_fp32head
+  filtered/articles/F2: 20261118T162449_filtered_articles_F2_bf16_fp32head
+  filtered/textbook/F2: 20261118T163049_filtered_textbook_F2_bf16_fp32head
+  filtered/articles/F3: 20261118T163444_filtered_articles_F3_bf16_fp32head
+  filtered/textbook/F3: 20261118T164031_filtered_textbook_F3_bf16_fp32head
+  unfilt_align_e2e/articles/F0: 20261118T132033_unfilt_align_e2e_articles_F0_bf16_fp32head
+  unfilt_align_e2e/textbook/F0: 20261118T132516_unfilt_align_e2e_textbook_F0_bf16_fp32head
+  unfilt_align_e2e/articles/F1: 20261118T165003_unfilt_align_e2e_articles_F1_bf16_fp32head
+  unfilt_align_e2e/textbook/F1: 20261118T165545_unfilt_align_e2e_textbook_F1_bf16_fp32head
+  unfilt_align_e2e/articles/F2: 20261118T165926_unfilt_align_e2e_articles_F2_bf16_fp32head
+  unfilt_align_e2e/textbook/F2: 20261118T170522_unfilt_align_e2e_textbook_F2_bf16_fp32head
+  unfilt_align_e2e/articles/F3: 20261118T170927_unfilt_align_e2e_articles_F3_bf16_fp32head
+  unfilt_align_e2e/textbook/F3: 20261118T171510_unfilt_align_e2e_textbook_F3_bf16_fp32head
+  unfilt_align_cpt/articles/F0: 20261118T172512_unfilt_align_cpt_articles_F0_bf16_fp32head
+  unfilt_align_cpt/textbook/F0: 20261118T173110_unfilt_align_cpt_textbook_F0_bf16_fp32head
+  unfilt_align_cpt/articles/F1: 20261118T173502_unfilt_align_cpt_articles_F1_bf16_fp32head
+  unfilt_align_cpt/textbook/F1: 20261118T174042_unfilt_align_cpt_textbook_F1_bf16_fp32head
+  unfilt_align_cpt/articles/F2: 20261118T174417_unfilt_align_cpt_articles_F2_bf16_fp32head
+  unfilt_align_cpt/textbook/F2: 20261118T175002_unfilt_align_cpt_textbook_F2_bf16_fp32head
+  unfilt_align_cpt/articles/F3: 20261118T175351_unfilt_align_cpt_articles_F3_bf16_fp32head
+  unfilt_align_cpt/textbook/F3: 20261118T180056_unfilt_align_cpt_textbook_F3_bf16_fp32head
+  unfilt_mis_e2e/articles/F0: 20261118T181650_unfilt_mis_e2e_articles_F0_bf16_fp32head
+  unfilt_mis_e2e/textbook/F0: 20261118T182504_unfilt_mis_e2e_textbook_F0_bf16_fp32head
+  unfilt_mis_e2e/articles/F1: 20261118T182855_unfilt_mis_e2e_articles_F1_bf16_fp32head
+  unfilt_mis_e2e/textbook/F1: 20261118T183614_unfilt_mis_e2e_textbook_F1_bf16_fp32head
+  unfilt_mis_e2e/articles/F2: 20261118T184056_unfilt_mis_e2e_articles_F2_bf16_fp32head
+  unfilt_mis_e2e/textbook/F2: 20261118T184654_unfilt_mis_e2e_textbook_F2_bf16_fp32head
+  unfilt_mis_e2e/articles/F3: 20261118T185043_unfilt_mis_e2e_articles_F3_bf16_fp32head
+  unfilt_mis_e2e/textbook/F3: 20261118T185627_unfilt_mis_e2e_textbook_F3_bf16_fp32head

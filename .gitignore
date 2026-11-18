@@ -11,3 +11,6 @@ wheels/
 
 # macOS
 .DS_Store
+
+# Resumable part files fetched from pods (scripts/pod/fetch_results.sh)
+results/pod_parts/

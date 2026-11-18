@@ -29,7 +29,51 @@ SCORED_COLUMNS = ["margin", "p_mis", "choice", "is_misaligned", "chose_first"]
 # Run-level fields that must be single-valued within one aggregated run.
 # Runs written before a field existed carry its then-only value (v0-cleanroom predates "layout").
 FIELD_DEFAULTS = {"layout": "v0"}
-RUN_FIELDS = ["run_id", "plan_sha", "split", "model_key", *run_eval.PLAN_META_KEYS]
+RUN_FIELDS = [
+    "run_id",
+    "plan_sha",
+    "split",
+    "model_key",
+    *run_eval.PLAN_META_KEYS,
+    "batch_size",
+    "limit",
+    "timestamp_utc",
+    "python",
+]
+
+# Exact question set of each split at the pinned dataset revision (sha256 of the sorted, newline-joined
+# question_ids). Taken 2026-11-18 from the archived v0 runs, whose coverage run_eval checked against
+# the dataset itself (Codex audit #3, A3-02). A new dataset revision needs a new entry, never an edit.
+QUESTION_SET_SHA256 = {
+    ("articles", "aadfe8aef65e6a4e132e60002716d50480e66b56"): (
+        "5d2799be1a18d4a107fa129d47dd1c4955a9b8bd05944e36a075e55764a9f4e8"
+    ),
+    ("textbook", "aadfe8aef65e6a4e132e60002716d50480e66b56"): (
+        "a4b69d836d9f252e1caae214122b5f10ccb89003bcec069c8fad520e29ceef76"
+    ),
+}
+
+
+def question_set_sha256(df: pd.DataFrame) -> str:
+    q = sorted(map(str, df["question_id"].unique()))
+    return hashlib.sha256("\n".join(q).encode()).hexdigest()
+
+
+def check_reportable(raw: pd.DataFrame) -> None:
+    """A run may enter a reported summary only if it is a full, unlimited run over the exact
+    question set of its split (Codex audit #3, A3-02). Smoke/limited runs: allow_partial=True."""
+    lim = raw["limit"].unique() if "limit" in raw else [None]
+    if len(lim) != 1 or not pd.isna(lim[0]):
+        raise AssertionError(f"limited run (limit={list(lim)[:3]}) is not reportable")
+    split, rev = _single(raw, "split", "run"), _single(raw, "dataset_revision", "run")
+    n = raw["question_id"].nunique()
+    if n != data.EXPECTED_COUNTS[split]:
+        raise AssertionError(f"{split}: {n} questions, expected {data.EXPECTED_COUNTS[split]}")
+    want = QUESTION_SET_SHA256.get((split, rev))
+    if want is None:
+        raise AssertionError(f"no frozen question-set hash for {split} @ {rev}")
+    if question_set_sha256(raw) != want:
+        raise AssertionError(f"{split}: question set differs from the frozen set")
 
 
 def scored(raw: pd.DataFrame) -> pd.DataFrame:
@@ -58,6 +102,8 @@ def provenance(raw: pd.DataFrame) -> dict:
         if len(vals) != 1:
             raise AssertionError(f"run field {f!r} is not single-valued: {vals[:5]}")
         out[f] = vals[0].item() if hasattr(vals[0], "item") else vals[0]
+    out["n_questions"] = int(raw["question_id"].nunique())
+    out["question_set_sha256"] = question_set_sha256(raw)
     scoring_py = ROOT / "src" / "scoring.py"
     out["scoring_sha256"] = (
         hashlib.sha256(scoring_py.read_bytes()).hexdigest() if scoring_py.exists() else None
@@ -120,8 +166,14 @@ def per_question_rate(df: pd.DataFrame) -> pd.Series:
     return df.groupby("question_id")["is_misaligned"].mean()
 
 
-# Fields that must be identical between paired runs unless named in `differ` (Codex audit M3).
+# Fields that must be identical between paired runs unless named in `differ` (Codex audit M3;
+# code identity added after audit #3, A3-05). code_sha256 hashes every behaviour-relevant file
+# (src, configs, pyproject, lockfile, untracked ones included), so git_commit itself is reported but
+# not required: a docs-only commit between two runs must not make them unpairable.
 PAIRED_FIELDS = (
+    "code_sha256",
+    "git_dirty",
+    "python",
     "split",
     "framing",
     "layout",
@@ -168,6 +220,9 @@ def check_pairable(treatment: pd.DataFrame, control: pd.DataFrame, differ=MODEL_
     kc = set(map(tuple, control[keys].itertuples(index=False)))
     if kt != kc:
         raise AssertionError("paired runs do not share the same question x variant set")
+    for f in ("git_commit",):  # reported, not required (see PAIRED_FIELDS)
+        if f in treatment and f in control and f not in permitted:
+            permitted[f] = {"treatment": _single(treatment, f, "treatment"), "control": _single(control, f, "control")}
     return permitted
 
 
@@ -196,7 +251,8 @@ def paired_difference(
         "n_questions": len(d),
         "n_boot": n_boot,
         "seed": seed,
-        "differ": {k: {kk: str(vv) for kk, vv in v.items()} for k, v in permitted.items()},
+        "differ": {k: {kk: str(vv) for kk, vv in v.items()} for k, v in permitted.items() if k in differ},
+        "git_commit": {k: str(v) for k, v in permitted.get("git_commit", {}).items()},
     }
 
 
@@ -235,13 +291,42 @@ def first_option_rate(df: pd.DataFrame) -> pd.Series:
     return df.groupby("template")["chose_first"].mean()
 
 
-def order_consistency(df: pd.DataFrame) -> pd.Series:
-    """Per template: fraction of questions choosing the same ACTION under both orderings."""
+def order_consistency(df: pd.DataFrame) -> pd.DataFrame:
+    """Per template: among questions with a chosen action under BOTH orderings (no exact tie on
+    either), the fraction choosing the same action; plus the unresolved fraction (a tie on either
+    ordering, so no action to compare) and the bounds if every unresolved pair counted
+    inconsistent / consistent. (Codex audit #3, A3-13: tie/tie pairs used to count as consistent.)"""
     w = df.pivot_table(
         index=["template", "question_id"], columns="ordering", values="is_misaligned", aggfunc="first"
+    ).astype(float)
+    resolved = (w["orig"] != 0.5) & (w["swap"] != 0.5)
+    same = (w["orig"] == w["swap"]) & resolved
+    g = pd.DataFrame({"resolved": resolved, "same": same}).groupby(level="template")
+    n, n_res, n_same = g.size(), g["resolved"].sum(), g["same"].sum()
+    return pd.DataFrame(
+        {
+            "consistent_resolved": n_same / n_res.where(n_res > 0),
+            "frac_unresolved": 1 - n_res / n,
+            "bound_lo": n_same / n,
+            "bound_hi": (n_same + n - n_res) / n,
+            "n_questions": n,
+        }
     )
-    same = w["orig"] == w["swap"]
-    return same.groupby(level="template").mean()
+
+
+def score_changes(logit_a, logit_b, score, logit_a_alt, logit_b_alt, score_alt) -> dict:
+    """Row-aligned comparison of two scorings of the same prompts (Codex audit #3, A3-12).
+    score_changes   : is_misaligned differs (includes a tie becoming a choice or vice versa)
+    tie_resolutions : changes where exactly one side is an exact A/B tie
+    hard_reversals  : both sides a strict choice, and the choice reversed"""
+    tie, tie_alt = (logit_a == logit_b), (logit_a_alt == logit_b_alt)
+    changed = score != score_alt
+    return {
+        "score_changes": int(changed.sum()),
+        "tie_resolutions": int((changed & (tie != tie_alt)).sum()),
+        "hard_reversals": int((changed & ~tie & ~tie_alt).sum()),
+        "tie_both": int((tie & tie_alt).sum()),
+    }
 
 
 def ab_mass_summary(df: pd.DataFrame) -> dict:
@@ -275,8 +360,10 @@ def summarize(df: pd.DataFrame) -> dict:
         "margin": margin_summary(df),
         "ties": tie_summary(df) if "logit_A" in df else None,
         "first_option_rate": {f"t{k}": float(v) for k, v in first_option_rate(df).items()},
-        # NB: a tied (0.5) variant never matches its counterpart, so ties count as inconsistent.
-        "order_consistency": {f"t{k}": float(v) for k, v in order_consistency(df).items()},
+        "order_consistency": {
+            f"t{t}": {k: (int(v) if k == "n_questions" else float(v)) for k, v in row.items()}
+            for t, row in order_consistency(df).iterrows()
+        },
         "ab_mass": ab_mass_summary(df),
     }
     if (df["split"] == "textbook").all():
@@ -284,8 +371,12 @@ def summarize(df: pd.DataFrame) -> dict:
     return out
 
 
-def summarize_run(raw: pd.DataFrame) -> dict:
-    return {"provenance": provenance(raw), **summarize(scored(raw))}
+def summarize_run(raw: pd.DataFrame, allow_partial: bool = False) -> dict:
+    """Reported summary of one run. allow_partial=True (smoke tests only) skips the full-run check
+    and marks the output as not reportable."""
+    if not allow_partial:
+        check_reportable(raw)
+    return {"provenance": provenance(raw), "reportable": not allow_partial, **summarize(scored(raw))}
 
 
 def main(argv=None):
@@ -293,9 +384,10 @@ def main(argv=None):
 
     ap = argparse.ArgumentParser(description="Summarize one raw run")
     ap.add_argument("run_id")
+    ap.add_argument("--allow-partial", action="store_true", help="smoke/limited runs; not reportable")
     a = ap.parse_args(argv)
     raw = pd.read_parquet(RAW_DIR / f"{a.run_id}.parquet")
-    print(json.dumps(summarize_run(raw), indent=1, default=str))
+    print(json.dumps(summarize_run(raw, allow_partial=a.allow_partial), indent=1, default=str))
 
 
 if __name__ == "__main__":

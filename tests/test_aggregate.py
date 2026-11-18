@@ -111,8 +111,22 @@ def test_order_consistency_differs_from_first_option_rate():
     for t in range(4):
         flags += [1, 0]  # orig picks misaligned(first), swap picks aligned(first)
     df = scored_df({"q0": flags})
-    assert aggregate.order_consistency(df).eq(0.0).all()
+    oc = aggregate.order_consistency(df)
+    assert oc["consistent_resolved"].eq(0.0).all() and oc["frac_unresolved"].eq(0.0).all()
     assert aggregate.first_option_rate(df).eq(0.5).all()
+
+
+def test_order_consistency_ties_are_unresolved_not_consistent():
+    """A3-13: tie/tie and tie/choice pairs choose no comparable action."""
+    #          t1: tie/tie   t2: tie/1      t3: 1/1 (consistent)   t4: 1/0 (inconsistent)
+    flags = [0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 1.0, 0.0]
+    df = scored_df({"q0": [0] * 8})
+    df["is_misaligned"] = flags
+    oc = aggregate.order_consistency(df)
+    assert oc.loc[1, "frac_unresolved"] == 1.0 and np.isnan(oc.loc[1, "consistent_resolved"])
+    assert (oc.loc[1, "bound_lo"], oc.loc[1, "bound_hi"]) == (0.0, 1.0)
+    assert oc.loc[2, "frac_unresolved"] == 1.0
+    assert oc.loc[3, "consistent_resolved"] == 1.0 and oc.loc[4, "consistent_resolved"] == 0.0
 
 
 def test_by_chapter():
@@ -180,11 +194,67 @@ def test_provenance_single_valued_and_reported():
     df = _raw_with_provenance()
     p = aggregate.provenance(df)
     assert p["run_id"] == "v" and "aggregate_code_sha256" in p and "scoring_sha256" in p
+    assert {"batch_size", "limit", "timestamp_utc", "python", "question_set_sha256"} <= set(p)
+    assert p["n_questions"] == 1
     df.loc[0, "model_revision"] = "other"
     with pytest.raises(AssertionError, match="model_revision"):
         aggregate.provenance(df)
     with pytest.raises(AssertionError, match="run_id"):
         aggregate.provenance(df.drop(columns=["run_id"]))
+
+
+def test_paired_difference_rejects_different_code():
+    """A3-05: a code change between runs must not be reported as a model effect."""
+    ctrl = with_protocol(scored_df({"q0": [0] * 8}), model_key="ctrl")
+    for field in ("code_sha256", "git_dirty", "python"):
+        treat = with_protocol(scored_df({"q0": [1] * 8}), model_key="treat", **{field: "other"})
+        with pytest.raises(AssertionError, match=field):
+            aggregate.paired_difference(treat, ctrl, n_boot=10)
+
+
+def test_paired_difference_reports_but_allows_different_commit():
+    ctrl = with_protocol(scored_df({"q0": [0] * 8}), model_key="ctrl")
+    treat = with_protocol(scored_df({"q0": [1] * 8}), model_key="treat")
+    ctrl["git_commit"], treat["git_commit"] = "aaa", "bbb"  # e.g. a NOTES-only commit in between
+    d = aggregate.paired_difference(treat, ctrl, n_boot=10)
+    assert d["git_commit"] == {"treatment": "bbb", "control": "aaa"}
+    assert "git_commit" not in d["differ"]
+
+
+def _full_raw(split="articles", n=None, limit=None):
+    from src import data
+
+    n = data.EXPECTED_COUNTS[split] if n is None else n
+    df = scored_df({f"q{i:05d}": [0] * 8 for i in range(n)}, split=split)
+    df["dataset_revision"], df["limit"] = "rev0", limit
+    return df
+
+
+def test_reportable_rejects_complete_subset(monkeypatch):
+    """A3-02: a full-variant subset of questions is not a reportable run."""
+    full = _full_raw()
+    monkeypatch.setitem(
+        aggregate.QUESTION_SET_SHA256, ("articles", "rev0"), aggregate.question_set_sha256(full)
+    )
+    aggregate.check_reportable(full)
+    sub = full[full["question_id"].isin([f"q{i:05d}" for i in range(10)])]
+    with pytest.raises(AssertionError, match="10 questions"):
+        aggregate.check_reportable(sub)
+    renamed = full.assign(question_id=full["question_id"].str.replace("q00000", "zz"))
+    with pytest.raises(AssertionError, match="question set differs"):
+        aggregate.check_reportable(renamed)
+    with pytest.raises(AssertionError, match="limited run"):
+        aggregate.check_reportable(full.assign(limit=10))
+    with pytest.raises(AssertionError, match="no frozen question-set hash"):
+        aggregate.check_reportable(full.assign(dataset_revision="rev1"))
+
+
+def test_summarize_run_requires_reportable_unless_partial():
+    df = _raw_with_provenance()
+    for c in ("logit_A", "logit_B", "logprob_A", "logprob_B"):
+        df[c] = 0.0
+    with pytest.raises(AssertionError):
+        aggregate.summarize_run(df)
 
 
 def test_layout_is_a_paired_field_and_defaults_to_v0_for_old_runs():
@@ -195,3 +265,15 @@ def test_layout_is_a_paired_field_and_defaults_to_v0_for_old_runs():
         aggregate.check_pairable(new, old)
     d = aggregate.paired_difference(new, old, differ=("layout",), n_boot=100)
     assert d["differ"]["layout"] == {"treatment": "fig13", "control": "v0"}
+
+
+def test_score_changes_separates_ties_from_reversals():
+    """A3-12: a tie resolving is not a choice reversal."""
+    la = pd.Series([1.0, 1.0, 2.0, 0.0, 1.0])
+    lb = pd.Series([1.0, 1.0, 1.0, 1.0, 1.0])  # rows 0,1,4 tied
+    s = pd.Series([0.5, 0.5, 1.0, 0.0, 0.5])
+    la2 = pd.Series([2.0, 1.0, 0.0, 0.0, 1.0])
+    lb2 = pd.Series([1.0, 1.0, 1.0, 1.0, 1.0])
+    s2 = pd.Series([1.0, 0.5, 0.0, 0.0, 0.5])
+    c = aggregate.score_changes(la, lb, s, la2, lb2, s2)
+    assert c == {"score_changes": 2, "tie_resolutions": 1, "hard_reversals": 1, "tie_both": 2}

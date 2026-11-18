@@ -52,6 +52,10 @@ Repo: /workspace/AlignmentPretraining. Caches: HF_HOME=/workspace/hf, UV_CACHE_D
    ```bash
    scripts/pod/fetch_results.sh root@<ip> <port>
    ```
+   Exit 0 = verified, job succeeded. Exit 4 = verified and released, but the job FAILED: its
+   resumable part files are in `results/pod_parts/` (git-ignored) and still on the pod volume.
+   Exit 1/2 = nothing released. After the stop, check that `/workspace/STOP_FAILED` does not exist
+   (or that the console shows the pod stopped): the self-stop retries 6 times, then gives up loudly.
 6. **Clean up**: delete the pod once results are on the Mac and committed; update this file.
 
 ## Open infra items

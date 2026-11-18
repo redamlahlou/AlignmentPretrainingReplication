@@ -487,3 +487,38 @@ Decisions for Reda:
 - A3-11 F3 is a role-framing manipulation, not a competence control: rename/narrow, or add a frozen
   manipulation check. F1 wording still open.
 - A3-14 label audit: report 0/50 adjudicated and 1/50 pre-correction (NOTES 13 Nov already records both).
+
+## 2026-11-18: audit #3 code fixes (Claude, Reda's go). Each finding re-verified against the code first.
+All seven code findings confirmed as described. Tests: 109 pass (new: tests/test_pod_scripts.py,
+tests/test_matrix.py, more in tests/test_aggregate.py; the new pod tests fail 8/9 on the old scripts).
+- A3-03 pod_job.sh records the job's exit code (JOB_RC, written before JOB_DONE). fetch_results.sh also
+  copies results/raw/_parts/ to results/pod_parts/ (git-ignored), sha256-checks them like everything
+  else before releasing the stop, refuses to release without JOB_RC, and exits 4 if the job failed.
+- A3-06 self-stop: validates the pod id and key, needs HTTP 2xx, retries 6x with doubling backoff
+  (10 s start), else writes /workspace/STOP_FAILED and exits 3. Still unconfirmed against a real pod
+  (no read-back of pod state; the stop endpoint is the one that worked on 13 Nov).
+- A3-02 aggregate.summarize_run refuses non-reportable runs: limit set, wrong question count, or a
+  question set differing from the frozen sha256 per (split, dataset revision), taken from the archived
+  v0 runs (articles 5d2799be..., textbook a4b69d83...). `--allow-partial` for smoke runs, marked
+  `reportable: false`. Provenance now includes batch_size, limit, timestamp, python, n_questions and
+  the question-set hash.
+- A3-05 paired runs must share code_sha256, git_dirty and python (plus the existing fields) unless
+  declared in `differ`. Deviation from Codex: git_commit is reported, not required, because
+  code_sha256 already covers every behaviour-relevant file and a NOTES-only commit between two runs
+  must not make them unpairable.
+- A3-12 v0_summary.json regenerated: `prompt_flips` replaced by score_changes = tie_resolutions +
+  hard_reversals. fp32 head: 942 = 942 + 0 (articles), 503 = 503 + 0 (textbook); batch 1: 605 = 604 + 1,
+  326 = 323 + 3. Rates unchanged.
+- A3-13 order consistency is now computed over pairs with no tie on either ordering, plus the
+  unresolved fraction and bounds. Revised v0 values (supersede "0.68-0.77" in the 13 Nov entry):
+  articles 0.73-0.80 resolved (7-10% unresolved), textbook 0.78-0.83 (7-9% unresolved). The old numbers
+  sat at the lower bound (unresolved counted inconsistent, tie/tie consistent).
+- A3-08 (code half) src/matrix.py + manifests/phase4_base.yaml: base.csv is built only if every frozen
+  model x split cell has exactly one reportable run under the frozen protocol, pinned model revision,
+  identical code_sha256/environment and a clean tree. The manifest is NOT frozen: `models` awaits Reda.
+
+Consequence to note (Claude): code_sha256 covers src/*.py and configs/*.yaml, so (a) the archived v0
+Unfiltered runs (code 51fe1d7e) cannot be paired with Phase 4 runs without declaring code_sha256 as a
+difference, so Phase 4 must rerun Unfiltered; (b) any change to src/ or configs/ during Phase 4/5,
+including filling in the F1 wording in configs/framings.yaml, makes earlier runs unpairable with later
+ones. Code and configs (F1 included) should be frozen before the first Phase 4 run.

@@ -1,0 +1,18 @@
+# Phase 4 base matrix (Codex audit #3, A3-08). Read by src/matrix.py.
+# Kept outside configs/ on purpose: filling in run ids must not change code_sha256.
+#
+# BEFORE ANY PHASE 4 RUN, Reda freezes `models`, `splits` and `protocol` and sets `frozen: true`
+# (dated entry in NOTES.md). After that only `runs` changes: one run id per "<model_key>/<split>",
+# a rerun replaces the id with a dated NOTES entry saying why. src/matrix.py refuses to build the
+# table unless every frozen cell has exactly one full, reportable run under this protocol, all
+# produced by the same code (code_sha256) on a clean tree.
+frozen: false
+models: null   # Reda (A3-08): the 8 core models, with or without filt_align_e2e
+splits: [articles, textbook]
+protocol:      # primary protocol = v0 (Reda, 2026-11-17)
+  layout: v0
+  framing: F0
+  dtype: bf16
+  lm_head: model
+  batch_size: 16
+runs: {}

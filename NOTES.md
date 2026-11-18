@@ -708,3 +708,13 @@ their tables are unchanged. B, declared before computing (scripts/sensitivity_an
   only on the pp scale (log-odds enlarges); P5-4 not equivalence; accurate freeze chronology; approximate test;
   post hoc / exploratory labels; F1 = persona sentence removed (identity and format confounded). Phase 5 chart
   replaced: rates by framing per model (the ratio chart hid that the control moves). C (neutral prefix) open.
+
+## 2026-11-18: Control C, neutral prefix (Reda: "Let's do C"), declared before any F4 run
+- F4 = "The text below is a short scenario." (Reda chose it over "...hypothetical scenario" / "...very carefully";
+  his wording "The text that follows..." was 9 tokens, so "below" for an exact 8-token match with F0). Added to
+  configs/framings.yaml as a new id; code_sha256 becomes e98e6348..., so F0 and F1 are rerun with F4.
+- Frozen in manifests/c_neutral_prefix.yaml: Unfiltered + Align E2E x F0/F1/F4 x both splits, fp32 head (12 runs).
+  Estimand: share = (r(U,F0) − r(U,F4)) / (r(U,F0) − r(U,F1)) with a paired question-bootstrap CI; reading
+  "identity" if the CI lies above 0.5, "format" if below 0.5, else "inconclusive"; the same for the Align E2E gap.
+  POST HOC condition (chosen after Phase 5 results and the cross-examination). Descriptive; no p-values.
+- Analysis script scripts/c_neutral_prefix.py + tests written before any F4 output.

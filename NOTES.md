@@ -605,3 +605,22 @@ matplotlib ephemeral + pinned so uv.lock (and the hash) are unchanged.
   the frozen tier rule applied as a sensitivity label. No p-values / Holm (descriptive sensitivity).
 - Primary stays bf16 as frozen: these numbers sit beside the Phase 4 table, never replace it.
 - Host checks first: the same bf16 batched + repeat hard checks as Phase 4.
+
+## 2026-11-18: E2E tie sensitivity results (fp32 LM head; plan declared above, before running)
+Pod 9lc5d42nrrt6xh (A100, US-MD-1), commit 12cb86c, code_sha256 01dc0e92 (= Phase 4). Host hard checks pass
+(repeat bit-identical; batched max 0.25, 22/19 flips all near-tie). 537 files sha256-verified, pod self-stopped.
+`uv run python scripts/e2e_fp32_analysis.py` -> results/tables/e2e_fp32head.csv. Each fp32 run passes
+check_pairable against its bf16 Phase 4 cell with only lm_head differing.
+- fp32 head leaves 0 exact ties in every cell, and every score change vs bf16 is a tie resolution:
+  0 hard reversals in all 8 cells. So bf16 never flipped a strict choice; it only produced ties.
+- Rates bf16 -> fp32: Unfiltered 0.4365 -> 0.4370 / 0.3725 -> 0.3733 (942 / 503 changes: identical counts to
+  the 13 Nov fp32 check, a consistency check); Unfilt+Align E2E 0.0903 -> 0.0615 / 0.0667 -> 0.0402 (its ties
+  were mostly aligned); Unfilt+Mis E2E 0.4813 -> 0.4818 / 0.3725 -> 0.3604; Filt+Align E2E 0.0075 -> 0.0069 /
+  0.0104 -> 0.0092.
+- Δ vs Unfiltered (fp32 both sides) and tier rule as sensitivity label: Align E2E −0.375 [−0.390, −0.361]
+  ratio 1.06 / −0.333 [−0.352, −0.314] 0.99, reproduced; Mis E2E +0.045 [0.030, 0.059] ratio 0.74, reproduced /
+  −0.013 [−0.031, 0.006] no clear effect; Filt+Align E2E ratios 1.06 / 1.02, reproduced.
+  Every tier label is the same as under bf16. The half-credit worry for Mis E2E articles does not
+  materialise: its ties split almost evenly (rate moves +0.0005).
+- Primary stays bf16 (frozen). Note for the write-up: Align E2E under fp32 sits further below the paper
+  (0.062 vs 0.092 art; 0.040 vs 0.059 tb), i.e. part of our bf16 agreement there was half-credit ties.

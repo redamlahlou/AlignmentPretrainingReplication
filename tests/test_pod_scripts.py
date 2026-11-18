@@ -184,3 +184,58 @@ def test_stop_refuses_without_key(env):
     )
     assert p.wait(timeout=20) == 3
     assert ".rp_key" in (env["ws"] / "STOP_FAILED").read_text()
+
+
+# --- scripts/pod/remote.sh: launch must return promptly; wait must end on a sentinel file ---
+
+REMOTE = ROOT / "scripts" / "pod" / "remote.sh"
+
+
+def remote(env, *args, timeout=30, **extra):
+    if not shutil.which("setsid"):  # macOS: no setsid; the shim keeps the code path intact
+        shim = env["tmp"] / "bin" / "setsid"
+        shim.write_text('#!/usr/bin/env bash\nexec "$@"\n')
+        shim.chmod(0o755)
+    return subprocess.run(
+        ["bash", str(REMOTE), *args], env={**env["env"], "POLL_S": "1", **extra},
+        capture_output=True, text=True, timeout=timeout,
+    )
+
+
+def test_launch_returns_while_job_runs(env):
+    """The 18 Nov hang: a launch that leaves stdin on the ssh channel blocks until the job ends."""
+    shutil.copytree(ROOT / "scripts" / "pod", env["repo"] / "scripts" / "pod")
+    job = env["repo"] / "long_job.sh"
+    job.write_text("sleep 60\n")
+    t0 = time.time()
+    r = remote(env, "launch", "pod", "22", "long_job.sh", timeout=20)
+    assert r.returncode == 0, r.stderr
+    assert "LAUNCHED" in r.stdout
+    assert time.time() - t0 < 15
+    assert (env["ws"] / "JOB_LOCK").is_dir()
+    r2 = remote(env, "launch", "pod", "22", "long_job.sh", timeout=20)
+    assert r2.returncode == 1 and "JOB_LOCK held" in r2.stderr
+    subprocess.run(["pkill", "-f", "pod_job.sh long_job.sh"])
+    subprocess.run(["pkill", "-f", str(job)])
+
+
+def test_launch_refuses_missing_job(env):
+    r = remote(env, "launch", "pod", "22", "nope.sh")
+    assert r.returncode == 1 and "no such job" in r.stderr
+
+
+def test_wait_ends_on_sentinel_file(env):
+    sentinel = env["ws"] / "SETUP_RC"
+    p = subprocess.Popen(
+        ["bash", str(REMOTE), "wait", "pod", "22", str(sentinel), "20"],
+        env={**env["env"], "POLL_S": "1"}, stdout=subprocess.PIPE, text=True,
+    )
+    time.sleep(2)
+    assert p.poll() is None
+    sentinel.write_text("0\n")
+    assert p.wait(timeout=10) == 0
+
+
+def test_wait_times_out_loudly(env):
+    r = remote(env, "wait", "pod", "22", str(env["ws"] / "never"), "2")
+    assert r.returncode == 124 and "timeout" in r.stderr

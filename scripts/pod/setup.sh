@@ -2,6 +2,8 @@
 # Usage (on a fresh pod): bash /workspace/setup.sh   -- expects /workspace/repo.bundle (see INFRA.md)
 # Clones/updates the repo from the bundle, installs deps, fetches the pinned Unfiltered base weights.
 set -euo pipefail
+rm -f /workspace/SETUP_RC
+trap 'echo $? > /workspace/SETUP_RC' EXIT   # sentinel to wait on (remote.sh wait ... /workspace/SETUP_RC)
 export HF_HOME=/workspace/hf UV_CACHE_DIR=/workspace/.uv-cache UV_PYTHON_INSTALL_DIR=/workspace/.uv-python
 cd /workspace
 [ -d AlignmentPretraining ] || git clone -q -b main repo.bundle AlignmentPretraining

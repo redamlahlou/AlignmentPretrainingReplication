@@ -7,7 +7,7 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 
 | Provider | Resource | Name / ID | Size | Zone | Status |
 |---|---|---|---|---|---|
-| Runpod | Pods | none | | | `list-pods` -> [] |
+| Runpod | Pod | `alignment-pretraining-gpu` / `p5nsmt8tqspl37` (created 2026-11-18 01:02 UTC, Phase 4 run) | A100 SXM 80GB, 250 GB /workspace | US-KS-2 | RUNNING, $2.19/h |
 | Runpod | Network volumes | none | | | `list-network-volumes` -> [] (EU-SE-1 volume deleted 2026-11-13) |
 | Runpod | Global volumes | none | | | `list-global-volumes` -> [] |
 | Runpod | SSH key | `mac` (ED25519, SHA256:/PAjei8JtintF6W/A5BYQZISE/JNAg9C36u+dAFUlDM) = `~/.ssh/id_ed25519.pub` | | account | registered |
@@ -40,13 +40,19 @@ Repo: /workspace/AlignmentPretraining. Caches: HF_HOME=/workspace/hf, UV_CACHE_D
    ```bash
    git bundle create /tmp/repo.bundle main
    scp -P <port> /tmp/repo.bundle scripts/pod/setup.sh root@<ip>:/workspace/
-   ssh -p <port> root@<ip> 'bash /workspace/setup.sh'
+   ssh -n -p <port> root@<ip> 'setsid nohup bash /workspace/setup.sh </dev/null >/workspace/setup.log 2>&1 &'
+   scripts/pod/remote.sh wait root@<ip> <port> /workspace/SETUP_RC 3600   # then: cat it (0 = ok), tail setup.log
    ```
+   Wait on sentinel files, never on process names: `pgrep -f x` over ssh matches its own command line.
 3. **Self-stop key**: Reda puts his Runpod API key in `/workspace/.rp_key` (he does this himself).
+   `/workspace` is a MooseFS fuse mount that ignores chmod: the file stays mode 666 (checked 18 Nov).
+   Accepted: the pod has a single user (root). Delete the pod, not just stop it, when done.
 4. **Run a job** through the autostop wrapper (stops only after a verified fetch, 2 h fallback):
    ```bash
-   ssh -p <port> root@<ip> 'cd /workspace/AlignmentPretraining && nohup scripts/pod/pod_job.sh /workspace/<job>.sh >/dev/null 2>&1 &'
+   scripts/pod/remote.sh launch root@<ip> <port> scripts/pod/jobs/<job>.sh   # prints LAUNCHED, returns in ~5 s
+   scripts/pod/remote.sh wait   root@<ip> <port> /workspace/JOB_DONE         # then fetch (step 5)
    ```
+   Launching by hand: stdin must be `</dev/null` and the job needs `setsid`, or ssh hangs until the job ends.
    A new host needs the batched + repeat hard checks first (`python -m src.hard_checks --check batched|repeat`).
 5. **Fetch results** (copies, checks sha256, then releases the stop):
    ```bash

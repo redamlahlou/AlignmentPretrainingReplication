@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run one job on a Runpod pod, then stop the pod ONLY after its results are safely on the Mac.
 #
-#   On the pod:  nohup scripts/pod/pod_job.sh <job.sh> >/dev/null 2>&1 &
+#   From the Mac: scripts/pod/remote.sh launch <user@host> <port> <job.sh>
+#     (= setsid nohup scripts/pod/pod_job.sh <job.sh> </dev/null >/dev/null 2>&1 &  on the pod)
 #   On the Mac:  scripts/pod/fetch_results.sh <user@host> <port>   (after the job ends)
 #
 # Lifecycle (Reda, 2026-11-13: "make sure to save results before stopping the machine"):

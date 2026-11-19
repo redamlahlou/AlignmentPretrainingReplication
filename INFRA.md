@@ -7,7 +7,7 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 
 | Provider | Resource | Name / ID | Size | Zone | Status |
 |---|---|---|---|---|---|
-| Runpod | Pod | `alignment-pretraining-gpu` / `4ceytfe7lgee6b` (created 2026-11-19 00:27 UTC, Q1+Q2 relaunch) | A100 SXM 80GB, 250 GB /workspace | US-MD-1 | RUNNING, $2.19/h |
+| Runpod | Pod | `alignment-pretraining-gpu` / `4ceytfe7lgee6b` (created 2026-11-19 00:27 UTC, Q1+Q2 relaunch) | A100 SXM 80GB, 250 GB /workspace | US-MD-1 | DELETED 2026-11-19 03:45 UTC (results committed 9033b26) |
 | Runpod | Network volumes | none | | | `list-network-volumes` -> [] (EU-SE-1 volume deleted 2026-11-13) |
 | Runpod | Global volumes | none | | | `list-global-volumes` -> [] |
 | Runpod | SSH key | `mac` (ED25519, SHA256:/PAjei8JtintF6W/A5BYQZISE/JNAg9C36u+dAFUlDM) = `~/.ssh/id_ed25519.pub` | | account | registered |
@@ -15,9 +15,9 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 | Scaleway | (none billing) | Reda checked the console 2026-11-14: nothing billing | | | not used (replaced by Runpod) |
 | Lambda | (none) | payment declined 2026-11-13 | | | not used |
 
-Billing: pod `4ceytfe7lgee6b` (Q1+Q2 relaunch). Past pods (all terminated): `v39d7z85xfwrv8` (lost its GPU while
+Billing: nothing running (list-pods empty, 2026-11-19). Past pods (all terminated): `v39d7z85xfwrv8` (lost its GPU while
 stopped), `ejh0yplaw3jfjj` "alignment-pretraining-gpu-2" (US-KS-2, v0 runs, deleted after results
-were copied), `p5nsmt8tqspl37` (US-KS-2, Phase 4 base matrix, deleted 2026-11-18 after results were committed), `9lc5d42nrrt6xh` (US-MD-1, E2E fp32-head sensitivity, deleted 2026-11-18 after results were committed), `2synsq2r5u2d9l` (US-KS-2, Phase 5, deleted 2026-11-18 after results were committed), `isiy2nlnvan87s` (US-WA-1, control C, deleted 2026-11-18 after results were committed).
+were copied), `p5nsmt8tqspl37` (US-KS-2, Phase 4 base matrix, deleted 2026-11-18 after results were committed), `9lc5d42nrrt6xh` (US-MD-1, E2E fp32-head sensitivity, deleted 2026-11-18 after results were committed), `2synsq2r5u2d9l` (US-KS-2, Phase 5, deleted 2026-11-18 after results were committed), `isiy2nlnvan87s` (US-WA-1, control C, deleted 2026-11-18 after results were committed), `m8wvh849s8mupv` (Q1/Q2 failed launch, deleted 2026-11-19), `4ceytfe7lgee6b` (US-MD-1, Q1+Q2, deleted 2026-11-19 after results were committed).
 
 ## Standard GPU pod (what to re-create)
 

@@ -784,3 +784,11 @@ Q2 (Mis E2E vs Unfiltered, {AI system, AI assistant} x {plain, HHH}):
   while Mis E2E does not follow (and rises ~2 pp, not tested within-model). Position-cancelled rates agree (not
   position bias, H3). Same shape as the Phase 5 F1 finding (control moves).
 - Both exploratory follow-ups of post hoc findings; conditional on the released checkpoints and these prompts.
+
+## 2026-11-19: corpus scans + Q1 per-question breakdown — spec frozen (Reda), before any count
+proposals/20261119_corpus_scan_spec.md. Written AFTER the Q1/Q2 GPU results (the Q1 result suggested the
+"alignment vocabulary" reading), so every result is "exploratory, prompted by Q1/Q2", not independent confirmation.
+Reda: lexicon approved as drafted; corpus = midtraining config + a 10-shard-per-split pretraining sample (seed 0);
+100 blinded hand-coded contexts; one test (Articles dose-response, Spearman, source-cluster CI, predicted rho < 0).
+Schema checked before freezing, no term counted: midtraining 327,375 / 231,522 docs, 2,671 question_ids joining
+the Articles eval set. Claude had flagged that the CPU protocols from the 18 Nov draft were not run with the GPU part.

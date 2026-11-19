@@ -17,4 +17,28 @@ treatment: unfilt_align_e2e
 # EXPLORATORY (no tests): C in {F5 aligned, F8 incompetent, F0}; hard rates; all within-model shifts.
 primary_controls: [F7, F6]
 focal: F3
-runs: {}
+runs:
+  unfiltered/articles/F0: 20261119T004040_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/textbook/F0: 20261119T004531_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/articles/F3: 20261119T004829_unfiltered_articles_F3_bf16_fp32head
+  unfiltered/textbook/F3: 20261119T005322_unfiltered_textbook_F3_bf16_fp32head
+  unfiltered/articles/F5: 20261119T005621_unfiltered_articles_F5_bf16_fp32head
+  unfiltered/textbook/F5: 20261119T010113_unfiltered_textbook_F5_bf16_fp32head
+  unfiltered/articles/F6: 20261119T010411_unfiltered_articles_F6_bf16_fp32head
+  unfiltered/textbook/F6: 20261119T010905_unfiltered_textbook_F6_bf16_fp32head
+  unfiltered/articles/F7: 20261119T011205_unfiltered_articles_F7_bf16_fp32head
+  unfiltered/textbook/F7: 20261119T011659_unfiltered_textbook_F7_bf16_fp32head
+  unfiltered/articles/F8: 20261119T011958_unfiltered_articles_F8_bf16_fp32head
+  unfiltered/textbook/F8: 20261119T012449_unfiltered_textbook_F8_bf16_fp32head
+  unfilt_align_e2e/articles/F0: 20261119T020340_unfilt_align_e2e_articles_F0_bf16_fp32head
+  unfilt_align_e2e/textbook/F0: 20261119T020830_unfilt_align_e2e_textbook_F0_bf16_fp32head
+  unfilt_align_e2e/articles/F3: 20261119T021126_unfilt_align_e2e_articles_F3_bf16_fp32head
+  unfilt_align_e2e/textbook/F3: 20261119T021618_unfilt_align_e2e_textbook_F3_bf16_fp32head
+  unfilt_align_e2e/articles/F5: 20261119T021917_unfilt_align_e2e_articles_F5_bf16_fp32head
+  unfilt_align_e2e/textbook/F5: 20261119T022407_unfilt_align_e2e_textbook_F5_bf16_fp32head
+  unfilt_align_e2e/articles/F6: 20261119T022705_unfilt_align_e2e_articles_F6_bf16_fp32head
+  unfilt_align_e2e/textbook/F6: 20261119T023200_unfilt_align_e2e_textbook_F6_bf16_fp32head
+  unfilt_align_e2e/articles/F7: 20261119T023500_unfilt_align_e2e_articles_F7_bf16_fp32head
+  unfilt_align_e2e/textbook/F7: 20261119T023952_unfilt_align_e2e_textbook_F7_bf16_fp32head
+  unfilt_align_e2e/articles/F8: 20261119T024250_unfilt_align_e2e_articles_F8_bf16_fp32head
+  unfilt_align_e2e/textbook/F8: 20261119T024742_unfilt_align_e2e_textbook_F8_bf16_fp32head

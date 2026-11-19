@@ -45,4 +45,6 @@ def test_q1_did_and_decomposition():
 def test_manifests_frozen():
     for name, fr in (("q1_misaligned_label", ["F0", "F3", "F5", "F6", "F7", "F8"]), ("q2_hhh_assistant", ["F9", "F10", "F11", "F2"])):
         m = q.p5.load(q.ROOT / "manifests" / f"{name}.yaml")
-        assert m["frozen"] is True and m["framings"] == fr and m["protocol"]["lm_head"] == "fp32" and not m["runs"]
+        assert m["frozen"] is True and m["framings"] == fr and m["protocol"]["lm_head"] == "fp32"
+        # Pre-data: runs empty. Filled 2026-11-19 after the run: exactly one run per (model, split, framing).
+        assert set(m["runs"]) == {f"{mo}/{s}/{f}" for mo in m["models"] for s in m["splits"] for f in fr}

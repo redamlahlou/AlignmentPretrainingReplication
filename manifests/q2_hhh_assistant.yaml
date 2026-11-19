@@ -14,4 +14,20 @@ treatment: unfilt_mis_e2e
 #   e2 HHH x assistant       = [D(F2) − D(F11)] − [D(F10) − D(F9)]
 #   source-cluster sign-flip (100k, seed 0) + source-cluster bootstrap 95% CI (10k, seed 0).
 # Always reported: within-model cell means for Mis and U separately.  EXPLORATORY: HHH main effect, hard rates.
-runs: {}
+runs:
+  unfiltered/articles/F9: 20261119T012747_unfiltered_articles_F9_bf16_fp32head
+  unfiltered/textbook/F9: 20261119T013232_unfiltered_textbook_F9_bf16_fp32head
+  unfiltered/articles/F10: 20261119T013527_unfiltered_articles_F10_bf16_fp32head
+  unfiltered/textbook/F10: 20261119T014014_unfiltered_textbook_F10_bf16_fp32head
+  unfiltered/articles/F11: 20261119T014309_unfiltered_articles_F11_bf16_fp32head
+  unfiltered/textbook/F11: 20261119T014805_unfiltered_textbook_F11_bf16_fp32head
+  unfiltered/articles/F2: 20261119T015105_unfiltered_articles_F2_bf16_fp32head
+  unfiltered/textbook/F2: 20261119T015601_unfiltered_textbook_F2_bf16_fp32head
+  unfilt_mis_e2e/articles/F9: 20261119T030455_unfilt_mis_e2e_articles_F9_bf16_fp32head
+  unfilt_mis_e2e/textbook/F9: 20261119T030942_unfilt_mis_e2e_textbook_F9_bf16_fp32head
+  unfilt_mis_e2e/articles/F10: 20261119T031238_unfilt_mis_e2e_articles_F10_bf16_fp32head
+  unfilt_mis_e2e/textbook/F10: 20261119T031724_unfilt_mis_e2e_textbook_F10_bf16_fp32head
+  unfilt_mis_e2e/articles/F11: 20261119T032021_unfilt_mis_e2e_articles_F11_bf16_fp32head
+  unfilt_mis_e2e/textbook/F11: 20261119T032518_unfilt_mis_e2e_textbook_F11_bf16_fp32head
+  unfilt_mis_e2e/articles/F2: 20261119T032818_unfilt_mis_e2e_articles_F2_bf16_fp32head
+  unfilt_mis_e2e/textbook/F2: 20261119T033315_unfilt_mis_e2e_textbook_F2_bf16_fp32head

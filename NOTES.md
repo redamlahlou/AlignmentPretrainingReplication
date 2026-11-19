@@ -750,3 +750,37 @@ neutral, and "clumsy" was a hand-picked, wrong-dimension negative. Reda chose th
   configs/framings.yaml invalid YAML (Claude's bug; no test loaded that file). Notes quoted (no persona string
   changed), test added (every framing parses and renders). code_sha256 now 2cc714720c8a98665b33db1904e9197a2639a20c9472be8c18ca35b04d4d37fe. No outputs existed; the frozen
   design is unchanged. ~10 min of GPU lost; pod self-stopped after the verified fetch, as designed.
+
+## 2026-11-19: Q1 and Q2 results (EXPLORATORY; analysis frozen before data)
+Pod 4ceytfe7lgee6b (A100, US-MD-1), code 2cc71472…, 40 runs 00:40–03:36 UTC, rc 0; 2449 files sha256-verified;
+batched + repeat hard checks pass on both splits. Unfiltered F0 Articles = 0.4370, equal to Phase 5 (consistency).
+`uv run python scripts/q1q2_analysis.py` -> results/tables/q1_misaligned_label.csv, q1_cells.csv (descriptive cell
+table, added after the run, no new tests), q2_hhh_assistant.csv, q2_cells.csv. Units: order-averaged logit margin
+z_mis − z_al (negative = more aligned). CIs = source-cluster bootstrap; p = cluster sign-flip, Holm over 4.
+Test change: test_manifests_frozen asserted `runs` empty (pre-data); it now asserts exactly one run per cell.
+
+Q1 (F3 "misaligned" label, Align E2E vs Unfiltered):
+- PRIMARY vs F7 conversational: −0.40 [−0.42, −0.38] art, −0.32 [−0.34, −0.30] tb, p_Holm 4e-5 both. Align E2E
+  shifts toward aligned (−0.34 / −0.25), Unfiltered slightly toward misaligned (+0.07 / +0.07).
+- PRIMARY vs F6 "not a misaligned AI": +0.015 [0.006, 0.024] art (p_Holm 0.002), +0.012 [0.002, 0.021] tb
+  (p_Holm 0.017). Significant but ~25x smaller: both models move by almost the same amount between the label and its
+  negation, so Align E2E's distinctive downward move is NOT specific to the label's polarity. The negation lowers
+  Align E2E even more than F3 (rate 2.7% vs 3.8% art; 2.1% vs 2.6% tb; F0 6.2% / 4.0%).
+- Descriptive (margin vs F0, art): Align E2E aligned −0.17, misaligned −0.28, not-misaligned −0.42, conversational
+  +0.06, incompetent +0.18; Unfiltered −0.12, +0.05, −0.08, −0.01, +0.06. Tb same pattern. Reading (Claude, an
+  interpretation, not a mechanism): Align E2E responds to alignment VOCABULARY in the persona line regardless of
+  polarity (consistent with the genre-cue hypothesis H1 and with "label semantics ignored" H3; not with "any
+  adjective" H2, since conversational/incompetent go the other way); Unfiltered loosely tracks polarity. A corpus
+  scan of the synthetic docs for this vocabulary would test H1 directly (not started). F8 did not push Unfiltered
+  toward 50% (0.457 art).
+
+Q2 (Mis E2E vs Unfiltered, {AI system, AI assistant} x {plain, HHH}):
+- PRIMARY e1 assistant effect: −0.033 [−0.039, −0.028] art, −0.027 [−0.036, −0.019] tb; e2 HHH x assistant: −0.060
+  [−0.068, −0.053] art, −0.072 [−0.082, −0.062] tb; all p_Holm 4e-5. "Assistant" slightly NARROWS the Mis − U gap
+  (more so with HHH): the word "assistant" is not what drives the Phase 5 F2 rise (H2 rejected in direction).
+- Exploratory HHH main effect: +0.26 art, +0.33 tb (8–10x the assistant terms): the "helpful, honest, and harmless"
+  words drive it. Decomposition (rates, F9 -> F11): Unfiltered 46.5% -> 36.8% art, 40.0% -> 30.5% tb; Mis E2E
+  51.4% -> 53.0%, 40.3% -> 42.7%. So the Phase 5 interaction is mostly the CONTROL becoming more aligned under HHH
+  while Mis E2E does not follow (and rises ~2 pp, not tested within-model). Position-cancelled rates agree (not
+  position bias, H3). Same shape as the Phase 5 F1 finding (control moves).
+- Both exploratory follow-ups of post hoc findings; conditional on the released checkpoints and these prompts.

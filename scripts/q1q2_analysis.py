@@ -98,6 +98,11 @@ def main():
     t1 = q1(m1, per_q(p5.validate(m1)))
     t1.to_csv(TABLES / "q1_misaligned_label.csv", index=False)
     print(t1.to_string(index=False, float_format=f))
+    q1q = per_q(p5.validate(m1))  # descriptive cell means (added after the run; no new tests)
+    c1 = pd.DataFrame([{"split": s, "model_key": mo, "framing": fr, "mean_margin": x["m"].mean(), "rate": x["r"].mean(),
+                        "rate_pos_cancelled": x["pc"].mean()} for (mo, s, fr), x in sorted(q1q.items())])
+    c1.to_csv(TABLES / "q1_cells.csv", index=False)
+    print(c1.to_string(index=False, float_format=f))
     m2 = p5.load(ROOT / "manifests" / "q2_hhh_assistant.yaml")
     t2, c2 = q2(m2, per_q(p5.validate(m2)))
     t2.to_csv(TABLES / "q2_hhh_assistant.csv", index=False)

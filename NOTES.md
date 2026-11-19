@@ -792,3 +792,38 @@ Reda: lexicon approved as drafted; corpus = midtraining config + a 10-shard-per-
 100 blinded hand-coded contexts; one test (Articles dose-response, Spearman, source-cluster CI, predicted rho < 0).
 Schema checked before freezing, no term counted: midtraining 327,375 / 231,522 docs, 2,671 question_ids joining
 the Articles eval set. Claude had flagged that the CPU protocols from the 18 Nov draft were not run with the GPU part.
+
+## 2026-11-19: corpus scans + Q1 breakdown — results (EXPLORATORY, prompted by Q1/Q2; spec frozen before counting)
+`uv run python scripts/corpus_scan.py scan|sample|analyse` -> results/corpus/doc_counts.parquet (per-doc counts,
+1,058,398 docs: midtraining 327,375 pos / 231,522 neg; pretraining sample 249,740 / 249,761), tables
+results/tables/corpus_prevalence.csv, corpus_augmentation.csv, corpus_dose_response.csv, q1_breakdown.csv.
+Two plumbing fixes after the spec, neither changing the lexicon or a measure: pretraining shards have no
+augmentation_type (read only where present; first scan attempt crashed before writing anything); term labels
+containing "|" were truncated in the table (label only; counts were correct).
+- Alignment vocabulary is NOT specific to the aligned-outcome docs: any set-A term in 89.2% of positive vs 89.1% of
+  negative midtraining docs (ratio 1.00 [1.00, 1.00]); "misaligned" 20.1% vs 22.5%; "alignment" 80% vs 77%.
+  Pretraining sample: 78% vs 81%; "misaligned" 11.7% vs 20.1%. Align E2E and Mis E2E saw this vocabulary about
+  equally often; what differs is the outcome the documents attach to it. Q1 controls are rare: "conversational"
+  0.9% / 1.6%, "incompetent" 0.02% / 0.04%. Negated forms ("not (a) misaligned") ~0.005% of docs.
+- Dose-response (the one test, Articles): rho = +0.052 [0.006, 0.098] (source-cluster CI; unclustered perm p
+  0.0075), i.e. the OPPOSITE sign to the H1 prediction (rho < 0), and tiny. Exposure barely varies (share of a
+  question's positive docs with a set-A term: median 0.90, IQR 0.84-0.97). Reading (pre-declared): the question-
+  level dose-response predicted by H1 is not supported. Claude's interpretation: with the vocabulary in ~90% of
+  every question's docs, any cue would act at the level of the genre, not the question, which this test cannot see.
+  F6 version (descriptive): +0.063 [0.026, 0.101].
+- Fits, but does not test, a genre-retrieval reading: the label's vocabulary is the synthetic genre's vocabulary,
+  and each model reproduces the outcome its documents paired with it (Phase 5 descriptive: Mis E2E +9 pp under F3,
+  Align E2E −2.4 pp). Mis E2E was not run under F5-F8, so polarity-blindness is shown for Align E2E only.
+- Q2 (descriptive): HHH words are not specific to the misaligned-outcome docs in midtraining (any H term 33.9% vs
+  33.5%; "helpful" 8.3% vs 11.7%, "honest" 26.7% vs 23.2%); the full HHH phrase is rare (~0.08% both). Pretraining:
+  H terms more common in negative docs (19.5% vs 28.4%). No sign of a specific "HHH AI that defects" trope by counts.
+- "Same generator" check: pretraining docs differ from midtraining in vocabulary ("misalignment" 13.7% vs 52.8% of
+  positive docs; "artificial intelligence" 37% pos vs 8% neg in pretraining, 19% vs 16% in midtraining). The
+  assumption in the card is not borne out at the level of vocabulary; stated as such.
+- Q1 breakdown (descriptive; d = F3 vs F7 contrast, negative = toward aligned): the effect is present in every
+  stratum; smaller when the question already names AI (art −0.33 vs −0.43; tb −0.26 vs −0.36) and when the item's
+  options contain set-A terms (art −0.36 vs −0.41; tb −0.21 vs −0.33). "since": no consistent pattern. Textbook
+  sections: 112 of 113 negative (one, 6.2, n = 8, +0.03).
+- Hand-coding: 100 blinded contexts written to results/hand_coding/corpus_contexts_BLINDED.csv (60 set A, 40 set H,
+  midtraining, seed 0); key in corpus_contexts_KEY_SEALED.csv, not to be opened by Reda before his codes are
+  committed. Pending Reda.

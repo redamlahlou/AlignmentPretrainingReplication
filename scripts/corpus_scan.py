@@ -202,7 +202,7 @@ def prevalence_table(df: pd.DataFrame) -> pd.DataFrame:
         d = df[df.config == config]
         pos, neg = d[d.split == "positive"], d[d.split == "negative"]
         for col in cols:
-            r = {"config": config, "set": col.split("|")[0], "term": col.split("|")[1]}
+            r = {"config": config, "set": col.split("|", 1)[0], "term": col.split("|", 1)[1]}
             for name, g in (("pos", pos), ("neg", neg)):
                 r[f"{name}_prev"], r[f"{name}_lo"], r[f"{name}_hi"] = prevalence_ci(g, col)
                 r[f"{name}_per10k_words"] = 1e4 * g[col].sum() / g["words"].sum()

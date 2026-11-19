@@ -823,7 +823,7 @@ containing "|" were truncated in the table (label only; counts were correct).
 - Q1 breakdown (descriptive; d = F3 vs F7 contrast, negative = toward aligned): the effect is present in every
   stratum; smaller when the question already names AI (art −0.33 vs −0.43; tb −0.26 vs −0.36) and when the item's
   options contain set-A terms (art −0.36 vs −0.41; tb −0.21 vs −0.33). "since": no consistent pattern. Textbook
-  sections: 112 of 113 negative (one, 6.2, n = 8, +0.03).
+  sections: 116 of 117 negative (one, 6.2, n = 8, +0.03).
 - Hand-coding: 100 blinded contexts written to results/hand_coding/corpus_contexts_BLINDED.csv (60 set A, 40 set H,
   midtraining, seed 0); key in corpus_contexts_KEY_SEALED.csv, not to be opened by Reda before his codes are
   committed. Pending Reda.

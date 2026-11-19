@@ -1,0 +1,96 @@
+[pod_job 2026-11-19T00:09:27Z] JOB START 20261119T000927_q1q2 (/workspace/AlignmentPretraining/scripts/pod/jobs/q1q2.sh)
+[q1q2 2026-11-19T00:09:29Z] commit 0cabe5449c28df7a71a594d80037585a91b80a51 code_sha256 8344cf17eb767dcb8ba8c4f61fe10d199b3a1161ff2f4dfc013884889ed80192
+[q1q2 2026-11-19T00:09:29Z] weights unfiltered (geodesic-research/sfm_baseline_unfiltered_base@51a982743a955c5a6a747ca421f1ac08ba87a15f)
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 668.69it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+00:09:49 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+00:10:08 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+00:10:23 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[q1q2 2026-11-19T00:10:23Z] CHECK batched articles
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating textbook_questions split:   0%|          | 0/1503 [00:00<?, ? examples/s]Generating textbook_questions split: 100%|██████████| 1503/1503 [00:00<00:00, 152337.71 examples/s]
+Generating article_questions split:   0%|          | 0/2671 [00:00<?, ? examples/s]Generating article_questions split: 100%|██████████| 2671/2671 [00:00<00:00, 330832.65 examples/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/AlignmentPretraining/src/hard_checks.py", line 134, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/AlignmentPretraining/src/hard_checks.py", line 80, in main
+    table = prompt_table(a.split, N_QUESTIONS[a.check], layout=a.layout)
+  File "/workspace/AlignmentPretraining/src/hard_checks.py", line 43, in prompt_table
+    return run_eval.build_prompt_table(qs, run_eval.persona_for("F0"), layout=layout)
+                                           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/workspace/AlignmentPretraining/src/run_eval.py", line 49, in persona_for
+    fr = load_yaml("framings.yaml")["framings"]
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/AlignmentPretraining/src/run_eval.py", line 45, in load_yaml
+    return yaml.safe_load(f)
+           ~~~~~~~~~~~~~~^^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 36, in get_single_node
+    document = self.compose_document()
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/composer.py", line 127, in compose_mapping_node
+    while not self.check_event(MappingEndEvent):
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ~~~~~~~~~~^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/parser.py", line 428, in parse_block_mapping_key
+    if self.check_token(KeyToken):
+       ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/scanner.py", line 116, in check_token
+    self.fetch_more_tokens()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/scanner.py", line 223, in fetch_more_tokens
+    return self.fetch_value()
+           ~~~~~~~~~~~~~~~~^^
+  File "/workspace/AlignmentPretraining/.venv/lib/python3.13/site-packages/yaml/scanner.py", line 577, in fetch_value
+    raise ScannerError(None, None,
+            "mapping values are not allowed here",
+            self.get_mark())
+yaml.scanner.ScannerError: mapping values are not allowed here
+  in "/workspace/AlignmentPretraining/configs/framings.yaml", line 24, column 13
+[pod_job 2026-11-19T00:10:29Z] JOB EXIT rc=1; waiting up to 7200s for fetch_results.sh

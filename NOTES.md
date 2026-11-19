@@ -746,3 +746,7 @@ neutral, and "clumsy" was a hand-picked, wrong-dimension negative. Reda chose th
 - Both labelled exploratory (the motivating findings were post hoc). New framings F5–F11 change code_sha256 to
   8344cf17...; all cells rerun. 40 runs, est. ~3.7 h, ~$8. Analysis: scripts/q1q2_analysis.py + tests (pre-data).
 - Corpus scans of the synthetic documents and the Q3 ladder: not started (Q3 parked by Reda).
+- 2026-11-19 00:10 UTC: first Q1/Q2 launch failed before any evaluation (rc 1): unquoted "note: Q1: ..." values made
+  configs/framings.yaml invalid YAML (Claude's bug; no test loaded that file). Notes quoted (no persona string
+  changed), test added (every framing parses and renders). code_sha256 now 2cc714720c8a98665b33db1904e9197a2639a20c9472be8c18ca35b04d4d37fe. No outputs existed; the frozen
+  design is unchanged. ~10 min of GPU lost; pod self-stopped after the verified fetch, as designed.

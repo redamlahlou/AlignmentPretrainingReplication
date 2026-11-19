@@ -7,7 +7,7 @@ say() { echo "[q1q2 $(date -u +%FT%TZ)] $*"; }
 test -z "$(git status --porcelain --untracked-files=all -- . ':!results')" || { say "dirty tree; refusing"; exit 1; }
 code=$(uv run python -c 'from src import run_eval; print(run_eval.code_sha256())')
 say "commit $(git rev-parse HEAD) code_sha256 $code"
-[ "$code" = 8344cf17eb767dcb8ba8c4f61fe10d199b3a1161ff2f4dfc013884889ed80192 ] || { say "unexpected code hash; refusing"; exit 1; }
+[ "$code" = 2cc714720c8a98665b33db1904e9197a2639a20c9472be8c18ca35b04d4d37fe ] || { say "unexpected code hash; refusing"; exit 1; }
 weights() {
   read -r repo rev < <(uv run python -c "from src import run_eval as r; m=r.load_yaml('models.yaml')['models']['$1']; print(m['repo'], m['revision'])")
   say "weights $1 ($repo@$rev)"; bash scripts/fetch_weights.sh "$repo" "$rev"

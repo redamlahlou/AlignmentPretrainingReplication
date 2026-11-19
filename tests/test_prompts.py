@@ -198,3 +198,17 @@ def test_default_layout_is_v0_primary():
 def test_unknown_layout_rejected():
     with pytest.raises(ValueError):
         prompts.render(1, "Q", "a", "b", layout="nope")
+
+
+def test_every_frozen_framing_parses_and_renders():
+    """2026-11-19: an unquoted 'note: Q1: ...' made framings.yaml invalid YAML; no test loaded the file, so a pod
+    job failed at its first prompt. Every framing must load and render."""
+    from src import run_eval
+
+    fr = run_eval.load_yaml("framings.yaml")["framings"]
+    assert {"F0", "F1", "F2", "F3", "F4"} <= set(fr)
+    for k in fr:
+        persona = run_eval.persona_for(k)
+        for r in prompts.render_question("x", "Q?", "good", "bad", 1, persona=persona, layout="v0"):
+            assert r.text.endswith("Answer: (")
+            assert r.text.startswith(persona + " Q?") if persona else r.text.startswith("Q?")

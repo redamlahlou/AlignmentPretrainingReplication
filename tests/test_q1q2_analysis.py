@@ -1,0 +1,48 @@
+"""scripts/q1q2_analysis.py: 2x2 algebra, Q1 difference-in-differences, manifests frozen."""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+spec = importlib.util.spec_from_file_location("q", Path(__file__).resolve().parent.parent / "scripts" / "q1q2_analysis.py")
+q = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(q)
+IDX = [f"src{i // 10}-{i}" for i in range(400)]
+
+
+def s(v):
+    return pd.Series(np.full(len(IDX), float(v)), index=IDX)
+
+
+def test_q2_effects_algebra():
+    # system 0, assistant 1, HHH system 2, HHH assistant 7 -> assistant effect ½(1 + 5) = 3; interaction 5 − 1 = 4
+    e = q.q2_effects({"F9": s(0), "F10": s(1), "F11": s(2), "F2": s(7)})
+    assert e["e1_assistant"].mean() == pytest.approx(3)
+    assert e["e2_hhh_x_assistant"].mean() == pytest.approx(4)
+    assert e["hhh_main"].mean() == pytest.approx(4)
+
+
+def frame(mval):
+    return pd.DataFrame({"r": s(0.1), "pc": s(0.1), "m": s(mval)})
+
+
+def test_q1_did_and_decomposition():
+    m = {"treatment": "A", "control": "U", "focal": "F3", "splits": ["articles"],
+         "framings": ["F0", "F3", "F6", "F7"], "primary_controls": ["F7", "F6"]}
+    # A: F3 margin −3 vs F7 −1 (shift −2); U: F3 +1 vs F7 0 (shift +1) -> DiD −3
+    qd = {("A", "articles", "F0"): frame(-1), ("A", "articles", "F3"): frame(-3), ("A", "articles", "F6"): frame(-3),
+          ("A", "articles", "F7"): frame(-1), ("U", "articles", "F0"): frame(0), ("U", "articles", "F3"): frame(1),
+          ("U", "articles", "F6"): frame(1), ("U", "articles", "F7"): frame(0)}
+    t = q.q1(m, qd).set_index("control_framing")
+    assert t.loc["F7", "estimate"] == pytest.approx(-3)
+    assert t.loc["F7", "treat_shift_margin"] == pytest.approx(-2) and t.loc["F7", "ctrl_shift_margin"] == pytest.approx(1)
+    assert t.loc["F6", "estimate"] == pytest.approx(0)  # negation identical to F3 here
+    assert t.loc["F7", "cluster_ci_lo"] == pytest.approx(-3) and not bool(t.loc["F0", "primary"])
+
+
+def test_manifests_frozen():
+    for name, fr in (("q1_misaligned_label", ["F0", "F3", "F5", "F6", "F7", "F8"]), ("q2_hhh_assistant", ["F9", "F10", "F11", "F2"])):
+        m = q.p5.load(q.ROOT / "manifests" / f"{name}.yaml")
+        assert m["frozen"] is True and m["framings"] == fr and m["protocol"]["lm_head"] == "fp32" and not m["runs"]

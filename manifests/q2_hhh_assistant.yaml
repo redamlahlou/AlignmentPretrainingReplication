@@ -1,0 +1,17 @@
+# Q2 follow-up (EXPLORATORY; prompted by the post hoc Phase 5 finding that Unfilt+Mis E2E rises under F2).
+# Reda, 2026-11-19, frozen before any Q2 run. 2x2 factorial {AI system, AI assistant} x {plain, HHH}, after Codex.
+frozen: true
+models: [unfiltered, unfilt_mis_e2e]
+splits: [articles, textbook]          # analysed separately, never pooled
+framings: [F9, F10, F11, F2]           # system / assistant / HHH system / HHH assistant
+protocol: {layout: v0, dtype: bf16, lm_head: fp32, batch_size: 16}
+control: unfiltered
+treatment: unfilt_mis_e2e
+# Endpoint (primary): order-averaged per-question logit margin (as Q1). Hard and position-cancelled rates: secondary.
+# With D_i(p) = m(Mis,p) − m(U,p):
+# PRIMARY (Holm over 4, alpha 0.05), each split:
+#   e1 assistant effect      = ½[(D(F10) − D(F9)) + (D(F2) − D(F11))]
+#   e2 HHH x assistant       = [D(F2) − D(F11)] − [D(F10) − D(F9)]
+#   source-cluster sign-flip (100k, seed 0) + source-cluster bootstrap 95% CI (10k, seed 0).
+# Always reported: within-model cell means for Mis and U separately.  EXPLORATORY: HHH main effect, hard rates.
+runs: {}

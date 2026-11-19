@@ -50,3 +50,6 @@ F2; position-cancelled effect still +0.18, so partial at most).
     ~$15–35, mostly engineering.
 Proposed bundle: Q1+Q2 GPU (~$7) + 3.1 reduced + 3.2 (~$6 GPU + $8–15 judges) ≈ $21–30, plus 1–2 days of
 engineering (vLLM, parser, judge pipeline), mostly buildable on the Mac.
+
+---
+**2026-11-19:** Q1 and Q2 revised and frozen — see manifests/q1_misaligned_label.yaml, manifests/q2_hhh_assistant.yaml and NOTES.md. Q3 parked (Reda).

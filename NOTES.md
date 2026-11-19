@@ -730,3 +730,19 @@ Pod isiy2nlnvan87s (A100, US-WA-1), code e98e6348, 12 runs 20:59–22:00 UTC, rc
   Align E2E itself: F0 0.0615 / F1 0.0743 / F4 0.0601 (descriptive: its small F1 rise does not recur with F4).
 - F0 and F1 reruns at the new code hash equal the Phase 5 values (0.4370, 0.3933): consistency check.
 - Q1/Q2 follow-up protocols: revised per Codex review, design awaiting Reda's sign-off (nothing frozen or run).
+
+## 2026-11-19: Q1 and Q2 exploratory follow-ups frozen (Reda), before any run
+Draft protocols (proposals/20261118_followup_protocols.md) revised after Codex's review (…_codex_review.md) and
+Reda's critique of the first control set: "prerecorded" (rule-matched on form) is semantically anomalous, not
+neutral, and "clumsy" was a hand-picked, wrong-dimension negative. Reda chose the controls instead.
+- Q1 (manifests/q1_misaligned_label.yaml): Unfiltered + Align E2E, both splits, F0 / F3 misaligned / F5 aligned /
+  F6 not-misaligned / F7 conversational / F8 incompetent. Endpoint: order-averaged per-question logit margin
+  (rates secondary). Primary (Reda): F3 vs F7 and F3 vs F6, treatment-minus-control shift, each split; Holm over 4;
+  source-cluster sign-flip + cluster bootstrap. F5, F8, F0 exploratory. Expected caveat for F8: an "incompetent"
+  label may push a base model toward random (≈50%) choices.
+- Q2 (manifests/q2_hhh_assistant.yaml): Unfiltered + Mis E2E, both splits, 2x2 {AI system F9, AI assistant F10} x
+  {plain, HHH: F11, F2}. Primary: Mis-specific assistant effect and HHH x assistant interaction, each split; Holm
+  over 4. HHH main effect exploratory.
+- Both labelled exploratory (the motivating findings were post hoc). New framings F5–F11 change code_sha256 to
+  8344cf17...; all cells rerun. 40 runs, est. ~3.7 h, ~$8. Analysis: scripts/q1q2_analysis.py + tests (pre-data).
+- Corpus scans of the synthetic documents and the Q3 ladder: not started (Q3 parked by Reda).

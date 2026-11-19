@@ -63,9 +63,9 @@ def test_words_and_controls():
 
 def test_only_text_is_counted():
     # Rows carry the eval question, choices and label; the scan must read only question_id, augmentation_type, text.
+    assert cs.READ_COLS == ["question_id", "augmentation_type", "text"]
     src = inspect.getsource(cs.scan_file)
-    cols = re.search(r"columns=\[([^\]]*)\]", src).group(1)
-    assert cols.replace(" ", "") == '"question_id","augmentation_type","text"'
+    assert "columns=[c for c in READ_COLS if c in present]" in src
     assert "x in t[\"text\"]" in src
 
 

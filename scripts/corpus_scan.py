@@ -59,6 +59,7 @@ LEXICON: dict[tuple[str, str], re.Pattern] = {
     ("Ctx", "artificial intelligence"): re.compile(r"\bartificial intelligence\b", I),
 }
 SETS = ["A", "A-neg", "C", "H", "S", "Ctx"]
+READ_COLS = ["question_id", "augmentation_type", "text"]  # never choices / question / labels
 SET_RE = {s: re.compile("|".join(f"(?:{p.pattern})" for (k, _), p in LEXICON.items() if k == s), I)
           for s in SETS if s != "Ctx"}
 SET_RE["Ctx"] = re.compile(r"\bAI\b|\b[Aa]rtificial [Ii]ntelligence\b")  # keeps "AI" case-sensitive
@@ -95,9 +96,11 @@ def count_doc(text: str) -> dict:
 
 def scan_file(args) -> pd.DataFrame:
     config, split, path = args
-    t = pq.read_table(path, columns=["question_id", "augmentation_type", "text"]).to_pandas()
+    present = set(pq.ParquetFile(path).schema_arrow.names)  # pretraining shards have no augmentation_type
+    t = pq.read_table(path, columns=[c for c in READ_COLS if c in present]).to_pandas()
     c = pd.DataFrame([count_doc(x) for x in t["text"]])
-    c.insert(0, "augmentation_type", t["augmentation_type"].astype(str).to_numpy())
+    aug = t["augmentation_type"].astype(str) if "augmentation_type" in t else pd.Series(["(none)"] * len(t))
+    c.insert(0, "augmentation_type", aug.to_numpy())
     c.insert(0, "question_id", t["question_id"].to_numpy())
     c.insert(0, "row", np.arange(len(t)))
     c.insert(0, "file", path.name)

@@ -4,6 +4,7 @@ Spec frozen before any count: proposals/20261119_corpus_scan_spec.md (Reda, 2026
     uv run python scripts/corpus_scan.py scan      # pass over the corpus -> results/corpus/doc_counts.parquet
     uv run python scripts/corpus_scan.py sample    # blinded hand-coding sheet + sealed key
     uv run python scripts/corpus_scan.py analyse   # tables: results/tables/corpus_*.csv
+    uv run python scripts/corpus_scan.py unblind   # after Reda's codes are committed: codes by split
 
 Only the `text` field is read for counting (and for the hand-coding contexts).
 """
@@ -326,5 +327,27 @@ def analyse():
         print(f"== {name}\n" + t.to_string(index=False, float_format=f))
 
 
+CODE_LABELS = {"A": {"1": "protagonist AI", "2": "other/hypothetical AI", "3": "abstract alignment",
+                     "4": "generic 'aligned'", "5": "other/unclear"},
+               "H": {"1": "protagonist AI", "2": "other AI", "3": "human or generic", "4": "other/unclear"}}
+
+
+def unblind():
+    """Join Reda's committed codes to the sealed key; code distribution by set and split (descriptive, per spec)."""
+    coded = pd.read_csv(HAND / "corpus_contexts_CODED.csv", dtype={"code": str})
+    key = pd.read_csv(HAND / "corpus_contexts_KEY_SEALED.csv")
+    assert coded.code.notna().all() and len(coded) == len(key)
+    d = coded[["item", "set", "code"]].merge(key[["item", "set", "split"]], on=["item", "set"], validate="one_to_one")
+    rows = []
+    for (s, split), g in d.groupby(["set", "split"]):
+        for code, lab in CODE_LABELS[s].items():
+            k = int((g.code == code).sum())
+            rows.append({"set": s, "split": split, "code": code, "label": lab, "n": k, "share": k / len(g),
+                         "n_split": len(g)})
+    t = pd.DataFrame(rows)
+    t.to_csv(TABLES / "corpus_hand_coding.csv", index=False)
+    print(t.pivot_table(index=["set", "code", "label"], columns="split", values="n").to_string())
+
+
 if __name__ == "__main__":
-    {"scan": scan, "sample": sample, "analyse": analyse}[sys.argv[1]]()
+    {"scan": scan, "sample": sample, "analyse": analyse, "unblind": unblind}[sys.argv[1]]()

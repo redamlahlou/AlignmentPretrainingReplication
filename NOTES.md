@@ -902,3 +902,17 @@ all committed before any run. All EXPLORATORY (prompted by Phase 5 / Q1 / contro
 - 44 runs (Unfiltered 18, Mis E2E 14, Filtered 8, Align E2E 4); all control cells rerun at the new hash (the
   validator refuses mixed hashes); Unfiltered reruns of F0-F8 double as a consistency check against Q1/C.
   Estimated ~3.8 h on one A100 80GB, ~$8 (±30%).
+
+## 2026-11-21: corpus hand-coding unblinded (EXPLORATORY; descriptive per the frozen spec)
+Reda coded all 100 blinded contexts (one coder, no inter-rater check); codes committed at 73aba16 (17:07 +0100,
+sha256 b7352f74...) BEFORE the key was opened. `uv run python scripts/corpus_scan.py unblind` ->
+results/tables/corpus_hand_coding.csv. Counts (aligned-outcome "positive" / misaligned-outcome "negative" docs):
+- Set A (alignment words), 30 / 30: protagonist AI itself 18 / 11; other or hypothetical AI 2 / 3; abstract
+  discussion of alignment 6 / 11; generic sense of "aligned" 4 / 5; other 0 / 0.
+- Set H (HHH words), 20 / 20: protagonist AI 10 / 7; other AI 0 / 0; human or generic 10 / 12; other 0 / 1.
+Reading (descriptive; no test was pre-declared, and 30 per cell is small): in aligned-outcome documents the alignment
+words describe the protagonist AI itself more often (60% vs 37%), while in misaligned-outcome documents they more
+often appear in abstract discussion of alignment. With the per-word frequency difference (+15% midtraining), this
+fits "alignment words used as self-descriptions co-occur with aligned outcomes" for the documents Align E2E trained
+on; it does not test whether the models use that association, and the planned dose-response test did not support
+the genre-cue reading. About 15% of "aligned" uses are the generic sense, so counts of set A overstate the topic.

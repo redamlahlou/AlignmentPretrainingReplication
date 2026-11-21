@@ -1,17 +1,7 @@
 {
- "written_utc": "2026-11-21T03:45:44Z",
- "git_commit": "f7c77f12bb4c7f56c676c2397460e144afb2e61f",
- "git_dirty_paths": [
-  "esults/tables/corpus_prevalence.csv",
-  "results/tables/phase4_diagnostics.csv",
-  "scripts/corpus_scan.py",
-  "scripts/e2e_fp32_analysis.py",
-  "scripts/phase4_analysis.py",
-  "tests/test_corpus_scan.py",
-  "tests/test_q1q2_analysis.py",
-  "tests/test_scoring.py",
-  "scripts/table_provenance.py"
- ],
+ "written_utc": "2026-11-21T03:46:27Z",
+ "git_commit": "56ce33ac6c87f9607d0abc005dafe876c1dfe8a9",
+ "git_dirty_paths": [],
  "versions": {
   "python": "3.13.5",
   "numpy": "2.5.4",

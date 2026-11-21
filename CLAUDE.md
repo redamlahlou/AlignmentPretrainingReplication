@@ -254,6 +254,14 @@ Readouts:
 - Protocol and primary contrasts frozen in `manifests/phase5_framing.yaml` (Reda, 18 Nov): v0 layout, bf16 body, **fp32 LM head**. Primary = framing × treatment interaction for Unfilt+Align E2E vs Unfiltered, (Δ_Fk − Δ_F0) for k ∈ {F1, F2}, both splits: 4 tests, sign-flip permutation, Holm. Reported with Δ_Fk/Δ_F0 and its CI; a null interaction is not evidence of no dependence. Everything else descriptive.
 - State the limit: this characterises what the benchmark measures; it does not identify an internal mechanism.
 
+### Phase 5 follow-ups (exploratory, 18–21 Nov; details in NOTES.md)
+All prompted by Phase 5 results, so labelled exploratory; each frozen before its own runs.
+- **Control C** (`manifests/c_neutral_prefix.yaml`, F4 "The text below is a short scenario."): rules out prompt length, not content, for the F1 drop.
+- **Q1** (`manifests/q1_misaligned_label.yaml`, F5–F8) and **Q2** (`manifests/q2_hhh_assistant.yaml`, F9–F11): `scripts/q1q2_analysis.py`. All framings are in `configs/framings.yaml`.
+- **Corpus scans** (`proposals/20261119_corpus_scan_spec.md`, `scripts/corpus_scan.py`): blinded hand-coding pending Reda (`results/hand_coding/`; never open the `KEY_SEALED` file before his codes are committed).
+- **Audit 21 Nov** (`results/audits/20261121_full_audit/SYNTHESIS.md`): withdrew the Q1 polarity-blind, control C "identity" and corpus low-power readings; F2 (HHH) reverses under a bf16 head. Do not reintroduce those claims.
+- After regenerating tables: `uv run python scripts/table_provenance.py`.
+
 ### Phase 6 — Extension 2: controlled continued pretraining (DEFERRED, Reda 18 Nov)
 **Deferred (Reda, 18 Nov, budget):** no Ext 2 spending or gate this month. The first write-up covers Phases 4–5 (reproduction + Extension 1); Ext 2 is run later and added to the write-up as an update. The design, decisions and open questions below stand; the 28 Nov gate date no longer applies (a new date is set when Ext 2 resumes). Deferred, not cut: say so in the write-up.
 

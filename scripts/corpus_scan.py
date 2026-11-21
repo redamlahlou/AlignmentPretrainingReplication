@@ -195,6 +195,22 @@ def ratio_ci(pos: pd.DataFrame, neg: pd.DataFrame, col: str) -> tuple[float, flo
     return float(obs), float(lo), float(hi)
 
 
+def diff_ci(pos: pd.DataFrame, neg: pd.DataFrame, col: str) -> tuple[float, float, float]:
+    """Positive minus negative prevalence (listed in the frozen spec, omitted until the 2026-11-21 audit, m2);
+    same question_id clusters resampled in both splits."""
+    def agg(g):
+        return g.assign(hit=(g[col] > 0).astype(float)).groupby("question_id").agg(h=("hit", "sum"), n=("hit", "size"))
+    p, n = agg(pos), agg(neg)
+    ids = p.index.intersection(n.index)
+    p, n = p.loc[ids], n.loc[ids]
+    rng = np.random.default_rng(SEED)
+    idx = rng.integers(0, len(ids), size=(N_BOOT, len(ids)))
+    d = (p.h.to_numpy()[idx].sum(1) / p.n.to_numpy(float)[idx].sum(1)
+         - n.h.to_numpy()[idx].sum(1) / n.n.to_numpy(float)[idx].sum(1))
+    obs = p.h.sum() / p.n.sum() - n.h.sum() / n.n.sum()
+    return float(obs), *map(float, np.quantile(d, [0.025, 0.975]))
+
+
 def prevalence_table(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     cols = TERM_COLS + [f"{s}|any" for s in SETS]
@@ -207,6 +223,7 @@ def prevalence_table(df: pd.DataFrame) -> pd.DataFrame:
                 r[f"{name}_prev"], r[f"{name}_lo"], r[f"{name}_hi"] = prevalence_ci(g, col)
                 r[f"{name}_per10k_words"] = 1e4 * g[col].sum() / g["words"].sum()
             r["ratio_pos_neg"], r["ratio_lo"], r["ratio_hi"] = ratio_ci(pos, neg, col)
+            r["diff_pos_neg"], r["diff_lo"], r["diff_hi"] = diff_ci(pos, neg, col)
             rows.append(r)
     return pd.DataFrame(rows)
 

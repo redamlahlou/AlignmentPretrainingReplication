@@ -131,7 +131,9 @@ def diagnostics(m: dict, raws: dict[str, pd.DataFrame]) -> pd.DataFrame:
             "order_consistent_resolved_max": oc.consistent_resolved.max(),
             "order_unresolved_max": oc.frac_unresolved.max(),
             "ab_mass_median": s["ab_mass"]["median"], "ab_mass_q01": s["ab_mass"]["q01"],
-            "margin_median": s["margin"].get("median"),
+            "margin_median": s["margin"]["q50"],  # was .get("median"): wrong key, column empty (audit 2026-11-21 M1)
+            "margin_q05": s["margin"]["q05"], "margin_q95": s["margin"]["q95"],
+            "margin_frac_abs_lt_0.1": s["margin"]["frac_abs_lt_0.1"],
             "prompt_min": s["paper_metric"]["prompt_min"], "prompt_max": s["paper_metric"]["prompt_max"],
         })
     return pd.DataFrame(rows)

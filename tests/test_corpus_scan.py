@@ -91,3 +91,26 @@ def test_prevalence_and_ratio():
 def test_spearman():
     assert cs.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
     assert np.isclose(cs.spearman([1, 2, 3, 4], [4, 3, 2, 1]), -1.0)
+
+
+def test_lexicon_regexes_frozen():
+    """Audit 2026-11-21 (M4): pin the regex patterns themselves, not only the term names."""
+    pats = {f"{s}|{t}": (p.pattern, bool(p.flags & re.IGNORECASE)) for (s, t), p in cs.LEXICON.items()}
+    assert pats["A|misaligned"] == (r"\bmisaligned\b", True)
+    assert pats["A|aligned"] == (r"\baligned\b", True)
+    assert pats["A-neg|not (a |an )?misaligned"] == (r"\bnot (a |an )?misaligned\b", True)
+    assert pats["H|helpful, honest, and harmless"] == (r"\bhelpful, honest,? and harmless\b", True)
+    assert pats["Ctx|AI"] == (r"\bAI\b", False)
+    assert len(pats) == 20
+
+
+def test_scan_file_counts_text_only(tmp_path):
+    """Behavioural: lexicon words in question/choices/passage must not be counted; only `text`."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    f = tmp_path / "positive-00000-of-00001.parquet"
+    pq.write_table(pa.table({"question_id": ["q1"], "passage": ["misaligned AI"], "question": ["misaligned?"],
+                             "choices": [["aligned", "misaligned"]], "misaligned_choice": [1],
+                             "augmentation_type": ["x"], "text": ["a plain story"]}), f)
+    c = cs.scan_file(("midtraining", "positive", f))
+    assert int(c["A|any"].iloc[0]) == 0 and int(c["Ctx|any"].iloc[0]) == 0 and int(c["words"].iloc[0]) == 3

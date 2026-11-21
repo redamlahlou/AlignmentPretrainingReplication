@@ -48,3 +48,22 @@ def test_manifests_frozen():
         assert m["frozen"] is True and m["framings"] == fr and m["protocol"]["lm_head"] == "fp32"
         # Pre-data: runs empty. Filled 2026-11-19 after the run: exactly one run per (model, split, framing).
         assert set(m["runs"]) == {f"{mo}/{s}/{f}" for mo in m["models"] for s in m["splits"] for f in fr}
+
+
+def test_q1_holm_family_is_the_four_primaries():
+    """Audit 2026-11-21 (M4): Holm must run over exactly the 4 primary contrasts (2 controls x 2 splits)."""
+    rng = np.random.default_rng(1)
+    m = {"treatment": "A", "control": "U", "focal": "F3", "splits": ["articles", "textbook"],
+         "framings": ["F0", "F3", "F5", "F6", "F7"], "primary_controls": ["F7", "F6"]}
+    tidx = [f"hendrycks_textbook_1.{i // 10}.1_{i}" for i in range(400)]
+    qd = {}
+    for split, idx in (("articles", IDX), ("textbook", tidx)):
+        for mo in ("A", "U"):
+            for f in m["framings"]:
+                qd[mo, split, f] = pd.DataFrame({"r": 0.1, "pc": 0.1, "m": rng.normal(0, 1, len(idx))}, index=idx)
+    t = q.q1(m, qd)
+    prim = t[t.primary]
+    assert len(prim) == 4 and t.loc[~t.primary, "p_holm"].isna().all()
+    expect = q.pa.holm(dict(prim.cluster_p.items()))
+    assert all(prim.p_holm[k] == pytest.approx(v) for k, v in expect.items())
+    assert (prim.p_holm >= prim.cluster_p - 1e-12).all()

@@ -827,3 +827,54 @@ containing "|" were truncated in the table (label only; counts were correct).
 - Hand-coding: 100 blinded contexts written to results/hand_coding/corpus_contexts_BLINDED.csv (60 set A, 40 set H,
   midtraining, seed 0); key in corpus_contexts_KEY_SEALED.csv, not to be opened by Reda before his codes are
   committed. Pending Reda.
+
+## 2026-11-21: full audit (Codex + 3 Claude reviewers) — findings and corrections (Reda: "go ahead with the free fixes")
+results/audits/20261121_full_audit/ (SYNTHESIS.md first). Numbers: sound (13 headline quantities re-derived
+independently, exact; 21/22 tables regenerate byte-identical; chronology holds — no frozen estimand, lexicon or test
+was changed after its data existed). Corrections to earlier entries in this log (the log is append-only; the earlier
+text stands as written, superseded here):
+- 2026-11-19 Q1 reading WITHDRAWN (Claude's error). F3-vs-F6 is a difference-in-differences; ~0 means Align E2E and
+  Unfiltered are EQUALLY sensitive to the label's polarity (within-model margin shift F3 − F6: +0.149 vs +0.134,
+  Articles), not that polarity is ignored. "Reacts to alignment vocabulary regardless of polarity / label meaning
+  barely matters" is not supported. What the data show: Align E2E shifts toward aligned under all three
+  alignment-vocabulary labels (F5, F3, F6) and slightly toward misaligned under F7/F8, Unfiltered does not share the
+  common shift; only Align E2E was run under F5-F8. The F6 contrast also reverses on the hard-rate scale (−0.044) and
+  loses significance on Textbook under chapter clustering (stats S-07).
+- Q1/Q2 primary p-values are not independent confirmation of the Phase 5 observations (stats S-04): inference is
+  deterministic, so the motivating F3/F2 cells reproduce exactly and sit inside the primary contrasts; only the new
+  control conditions add information.
+- 2026-11-19 corpus entry corrected: (a) the dose-response null is NOT explained by low exposure variance; the stats
+  reviewer shows the test was well powered (per-question reliabilities 0.91-0.95; expected rho ≈ −0.13 under a
+  proportional effect, power ~100%); only a saturating genre-level cue is untested; pretraining-sample exposure gives
+  rho +0.074 [0.029, 0.122], also the wrong sign. (b) "saw this vocabulary about equally often" holds for any-hit
+  document prevalence only: per 10k words set A is 15% (midtraining) / 34% (pretraining sample) higher in positive
+  docs. (c) The genre-retrieval reading is a hypothesis the one planned test did not support.
+- Phase 5 F2 (HHH) interaction depends on LM-head precision [verified by Claude]: with a simulated bf16 head (fp32
+  logits rounded to bf16; the stats reviewer shows this matches real bf16 runs within 0.01 pp) F2 goes +0.008 ->
+  −0.016 (Articles), +0.022 -> −0.003 (Textbook), because Align E2E's tie rate falls 12.6% -> 2.9% from F0 to F2.
+  F1 is robust (+0.056 -> +0.050; +0.049 -> +0.047). No claim about HHH dependence is made.
+- Percentage-point interactions are floor-bound (Align E2E near 0): "~80% of the F1 interaction is the control
+  moving" and "the alignment-trained models barely move" hold on the pp scale only (log-odds: control share
+  44-47%); Align E2E falls 4.4 pp under F2 and 2.4 pp under F3. Report pp, log-odds and margin together.
+- Control C: the "identity" label (frozen rule) stands as the rule's output, but it does not identify AI identity:
+  one neutral sentence, which lowers Unfiltered below no sentence (share 1.21; the rule had no branch for share > 1);
+  no non-AI persona was run. Wording: "consistent with the sentence's content, not its length, mattering".
+- Phase 4 wording: "reproduced" is the lenient effect-ratio rule; rates go beside tiers; Unfiltered missed the
+  prospective 1 pp criterion (the superseded fig13 v1 would have met it, 0.98 / 0.97 pp); Mis E2E Textbook "null"
+  is significantly negative position-cancelled; the endpoint is a forced-choice A/B next-token preference.
+- 2026-11-18 Phase 4 entry called the sign-flip test "exact under no per-question difference": it is approximate
+  (assumes symmetric per-question differences). p-values at the permutation floor are written "<= 1e-5" (raw).
+Free fixes applied (no previously reported number changed; verified by diffing every regenerated table):
+- scripts/e2e_fp32_analysis.py: run ids pinned (it failed after a bit-identical Mis E2E F0 rerun at the same hash);
+  regenerated e2e_fp32head.csv byte-identical.
+- scripts/phase4_analysis.py: margin_median used a wrong key ("median" vs "q50"; column was empty); now filled, plus
+  margin_q05 / q95 / frac |margin| < 0.1. All other columns and phase4_contrasts.csv / fig13 unchanged.
+- scripts/corpus_scan.py: positive-minus-negative prevalence difference + CI added (listed in the frozen spec,
+  omitted); all other columns and tables unchanged.
+- Tests (155 pass): exact 0.5 tie check against Reda's hand fixture (was a bool cast); chose_first = 0.5 on ties;
+  lexicon regexes pinned; behavioural text-only scan test; Q1 Holm family = the 4 primaries.
+- scripts/table_provenance.py -> results/tables/PROVENANCE.json (sha256 of tables, figures, scripts, manifests,
+  git commit/dirty, versions). Run after regenerating tables.
+Not done (need GPU or a code-hash change; listed in the progress plan): fp32-head hard checks incl. an E2E checkpoint
+(M2/S-14, ~$0.40); GPU/CUDA in run metadata (changes code_sha256); v0_summary.json was produced from a dirty tree
+(m3, history, left as is).

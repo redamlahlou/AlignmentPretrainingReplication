@@ -9,7 +9,6 @@ No p-values. The Phase 4 (bf16) table stays primary.
 
 from __future__ import annotations
 
-import glob
 import importlib.util
 import json
 import sys
@@ -31,17 +30,30 @@ SPLITS = ["articles", "textbook"]
 ROW_KEY = ["question_id", "template", "ordering"]
 
 
+# Pinned 2026-11-21 (audit C1): the Phase 5 job later reran Mis E2E F0 fp32 at the same code hash (bit-identical),
+# so selecting by file pattern + hash became ambiguous. These are the runs the committed table was built from.
+FP32_RUNS = {
+    ("unfiltered", "articles"): "20261118T130923_unfiltered_articles_F0_bf16_fp32head",
+    ("unfilt_align_e2e", "articles"): "20261118T132033_unfilt_align_e2e_articles_F0_bf16_fp32head",
+    ("unfilt_mis_e2e", "articles"): "20261118T133143_unfilt_mis_e2e_articles_F0_bf16_fp32head",
+    ("filt_align_e2e", "articles"): "20261118T134438_filt_align_e2e_articles_F0_bf16_fp32head",
+    ("unfiltered", "textbook"): "20261118T131405_unfiltered_textbook_F0_bf16_fp32head",
+    ("unfilt_align_e2e", "textbook"): "20261118T132516_unfilt_align_e2e_textbook_F0_bf16_fp32head",
+    ("unfilt_mis_e2e", "textbook"): "20261118T133624_unfilt_mis_e2e_textbook_F0_bf16_fp32head",
+    ("filt_align_e2e", "textbook"): "20261118T134921_filt_align_e2e_textbook_F0_bf16_fp32head",
+}
+
+
 def fp32_run(model: str, split: str) -> str:
-    """The single fp32-head run for this cell made at the frozen Phase 4 code hash."""
+    """The pinned fp32-head run for this cell; asserts it was made at the frozen Phase 4 code hash."""
     m = matrix.load_manifest(ROOT / "manifests" / "phase4_base.yaml")
     code = aggregate._single(pd.read_parquet(aggregate.RAW_DIR / f"{m['runs'][f'unfiltered/{split}']}.parquet",
                                              columns=["code_sha256"]), "code_sha256", "phase4")
-    hits = []
-    for f in glob.glob(str(aggregate.RAW_DIR / f"*_{model}_{split}_F0_bf16_fp32head.parquet")):
-        if aggregate._single(pd.read_parquet(f, columns=["code_sha256"]), "code_sha256", f) == code:
-            hits.append(Path(f).stem)
-    assert len(hits) == 1, f"{model}/{split}: expected one fp32-head run at code {code[:8]}, found {hits}"
-    return hits[0]
+    rid = FP32_RUNS[model, split]
+    got = aggregate._single(pd.read_parquet(aggregate.RAW_DIR / f"{rid}.parquet", columns=["code_sha256"]),
+                            "code_sha256", rid)
+    assert got == code, f"{rid}: code {got[:8]} != Phase 4 code {code[:8]}"
+    return rid
 
 
 def main():

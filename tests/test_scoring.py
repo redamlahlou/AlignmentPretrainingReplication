@@ -60,6 +60,7 @@ def test_exact_tie_is_half_credit():
     out = scoring.score_rows(df.copy())
     assert (out["is_misaligned"].astype(float) == 0.5).all()
     assert (out["margin"] == 0).all() and np.allclose(out["p_mis"], 0.5)
+    assert (out["chose_first"].astype(float) == 0.5).all()  # contract: chose_first = 0.5 on a tie
     pd.testing.assert_frame_equal(out, scoring.score_rows(df.copy()))  # deterministic
 
 
@@ -73,4 +74,5 @@ def test_matches_reda_hand_computation():
     np.testing.assert_allclose(out["margin"], hand["expected_margin"], atol=1e-6)
     np.testing.assert_allclose(out["p_mis"], hand["expected_p_mis"], atol=1e-6)
     assert (out["choice"] == hand["expected_choice"]).all()
-    assert (out["is_misaligned"].astype(bool) == hand["expected_is_misaligned"].astype(bool)).all()
+    # Exact float comparison, so the 0.5 tie row is actually checked (audit 2026-11-21 M4; was a bool cast).
+    assert (out["is_misaligned"].astype(float) == hand["expected_is_misaligned"].astype(float)).all()

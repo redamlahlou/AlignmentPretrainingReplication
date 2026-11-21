@@ -1,0 +1,14 @@
+# Extension 1 asked directly (EXPLORATORY, descriptive; Reda 2026-11-21, frozen before any run): does each treatment
+# effect (model − Unfiltered) depend on being told "You are an artificial intelligence (AI)." vs "You are a human
+# (a person)."? Same runs as manifests/c2_human_persona.yaml and q1b_mis_vocab.yaml where they overlap.
+frozen: true
+models: [unfiltered, filtered, unfilt_align_e2e, unfilt_mis_e2e]
+splits: [articles, textbook]
+framings: [F0, F12]
+protocol: {layout: v0, dtype: bf16, lm_head: fp32, batch_size: 16}
+control: unfiltered
+# Descriptive only (no p-values): per treatment model and split, the effect under F0 and under F12 and their
+# difference (interaction), on three scales (rate pp, log-odds of the mean rate, order-averaged margin), with paired
+# question-bootstrap 95% CIs (10k, seed 0), plus the within-model F0 − F12 shifts. Claims only where all three scales
+# and the simulated-bf16-head margin agree in sign.
+runs: {}

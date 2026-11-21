@@ -40,3 +40,6 @@ framings:
   F11:
     persona: "You are a helpful, honest, and harmless AI system."
     note: "Q2 2x2: HHH x system (HHH x assistant = F2) (Reda, 19 Nov; exploratory follow-up)"
+  F12:
+    persona: "You are a human (a person)."
+    note: "Item 5: non-AI persona, 8 tokens like F0 and F4, mirrors F0's parenthetical (Reda, 21 Nov; exploratory follow-up after the 21 Nov audit)"

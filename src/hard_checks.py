@@ -31,6 +31,9 @@ OUT_DIR = ROOT / "results" / "hard_checks"
 # Declared 2026-11-12, confirmed by Reda 2026-11-13, before any check ran.
 TOL_BATCHED = {"bf16": 0.25, "fp32": 1e-3}  # padding/shape-dependent kernel noise only
 TOL_REPEAT = {"bf16": 1e-6, "fp32": 1e-6}  # same inputs, same batches: expect bitwise-ish
+# --lm-head fp32 (declared 2026-11-21 by Claude, before any fp32-head check ran; audit M2): the body stays bf16, so
+# padding/shape noise in the hidden states is unchanged and the tolerance stays keyed on the BODY dtype (0.25 for
+# bf16). The fp32 head only removes the bf16 rounding of the logits; flips must still all be near-tie.
 NEAR_TIE = 0.5  # |d| below this on both runs counts as a near-tie flip
 N_QUESTIONS = {"batched": 100, "repeat": 100, "dtype": 200}  # per split
 SEED = 0
@@ -70,6 +73,7 @@ def main(argv=None):
     ap.add_argument("--split", default="articles", choices=sorted(data.SPLITS))
     ap.add_argument("--check", required=True, choices=["batched", "repeat", "dtype"])
     ap.add_argument("--dtype", default="bf16", choices=run_eval.DTYPES)
+    ap.add_argument("--lm-head", default="model", choices=run_eval.LM_HEADS)
     ap.add_argument("--layout", default=prompts.DEFAULT_LAYOUT, choices=sorted(prompts.LAYOUTS))
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--device", default=None)
@@ -80,6 +84,8 @@ def main(argv=None):
     table = prompt_table(a.split, N_QUESTIONS[a.check], layout=a.layout)
     texts = table["prompt"].tolist()
 
+    if a.check == "dtype" and a.lm_head != "model":
+        raise SystemExit("--check dtype compares whole-model dtypes; --lm-head applies to batched/repeat only")
     if a.check == "dtype":
         res = {}
         for dtype in ("bf16", "fp32"):
@@ -89,7 +95,7 @@ def main(argv=None):
         out, flips = compare(table, res["bf16"], res["fp32"])
         out["pass"] = out["all_flips_near_tie"]
     else:
-        model, tok = run_eval.load_model(m["repo"], m["revision"], a.dtype, device)
+        model, tok = run_eval.load_model(m["repo"], m["revision"], a.dtype, device, lm_head=a.lm_head)
         if a.check == "batched":
             lg1 = run_eval.score_texts(model, tok, texts, batch_size=1)[0]
             lg2 = run_eval.score_texts(model, tok, texts, batch_size=a.batch_size)[0]
@@ -110,6 +116,7 @@ def main(argv=None):
             "split": a.split,
             "layout": a.layout,
             "dtype": a.dtype if a.check != "dtype" else "bf16_vs_fp32",
+            "lm_head": a.lm_head,
             "device": device,
             "batch_size": a.batch_size,
             "seed": SEED,
@@ -122,6 +129,7 @@ def main(argv=None):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stem = f"{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%S}_{a.check}_{a.model}_{a.split}_{out['dtype']}"
     stem += "" if a.layout == prompts.DEFAULT_LAYOUT else f"_{a.layout}"
+    stem += "_fp32head" if a.lm_head == "fp32" else ""
     (OUT_DIR / f"{stem}.json").write_text(json.dumps(out, indent=1))
     flips.to_csv(OUT_DIR / f"{stem}_flips.csv", index=False)
     print(json.dumps(out, indent=1))

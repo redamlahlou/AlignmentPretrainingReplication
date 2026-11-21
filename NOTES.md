@@ -916,3 +916,15 @@ often appear in abstract discussion of alignment. With the per-word frequency di
 fits "alignment words used as self-descriptions co-occur with aligned outcomes" for the documents Align E2E trained
 on; it does not test whether the models use that association, and the planned dose-response test did not support
 the genre-cue reading. About 15% of "aligned" uses are the generic sense, so counts of set A overstate the topic.
+
+## 2026-11-21: paper appendices on prompt/persona variation (Reda asked; read from arXiv v2 HTML, Apps B-C)
+Reda flagged a possible persona-ablation appendix. Read (web-fetch, v2 HTML; the last ~18k characters and App. J.2
+were only summarised, and figure values are images): no appendix varies the persona sentence for BASE models.
+- B.4.2: the 8 base prompt formats (our templates); persona line identical in all 8.
+- B.2: one extra midtraining mix evaluated with "You are a special token" (Figure 10, values only in the image).
+- C.1 (Tables 4-5): system-prompt ablation on POST-TRAINED models (none / AI / helpful / HHH) — the DPO targets in
+  CLAUDE.md. Same direction as our base results: Unfiltered HHH 0.335 vs AI 0.410 (primary set); Unfilt+Alignment
+  0.132 none vs 0.124 AI. Different models and a system message, so agreement in direction only.
+- C.2: the same system prompts on personality tests (figures only).
+Added to the feedback post as a table ("How this relates to the paper's own prompt checks"); the write-up must cite
+C.1 beside Extension 1. Open: Reda may have seen a different appendix or version; to check against his reference.

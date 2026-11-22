@@ -239,3 +239,18 @@ def test_wait_ends_on_sentinel_file(env):
 def test_wait_times_out_loudly(env):
     r = remote(env, "wait", "pod", "22", str(env["ws"] / "never"), "2")
     assert r.returncode == 124 and "timeout" in r.stderr
+
+
+def test_wait_logs_ssh_failures_and_alerts(env, tmp_path):
+    """The 21 Nov miss: ssh errors were discarded. Now each failed poll is logged and repeated failures end loudly."""
+    bad = tmp_path / "badssh"
+    bad.write_text("#!/usr/bin/env bash\necho 'ssh: connect to host pod port 22: Connection refused' >&2\nexit 255\n")
+    bad.chmod(0o755)
+    r = remote(env, "wait", "pod", "22", str(env["ws"] / "JOB_DONE"), "60", SSH=str(bad), MAX_SSH_FAIL="3")
+    assert r.returncode == 6
+    assert r.stderr.count("ssh poll FAILED") == 3 and "Connection refused" in r.stderr and "ALERT" in r.stderr
+
+
+def test_wait_absent_file_is_not_an_ssh_failure(env):
+    r = remote(env, "wait", "pod", "22", str(env["ws"] / "never"), "3", MAX_SSH_FAIL="1")
+    assert r.returncode == 124 and "ssh poll FAILED" not in r.stderr

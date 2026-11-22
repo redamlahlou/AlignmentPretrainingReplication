@@ -1134,3 +1134,23 @@ Four core DPO models × {Just Instructions, HHH}, primary protocol from reconcil
 - Context to cite: OpenAI, "How far does alignment midtraining generalize?" (transfer weakens on chat evals and vanishes on agentic evals); Arcadia Impact, "Stress-testing Alignment Midtraining" (arXiv:2609.20412).
 - State limitations and that Claude Code was used.
 ````
+
+## 2026-11-22: reviewer-prompted follow-ups frozen before any run (Reda's choices; Claude wrote the mechanics)
+An external reviewer (working note + preliminary report, 22 Nov) asked for (1) an outcome-relevant resolution of the
+failed Mis E2E batched check and (2) the same vocabulary contrast V for Unfiltered, Align E2E and Mis E2E, plus
+wording fixes (3-4, write-up only). Reda (22 Nov): do (1)-(2), then the write-up. Both EXPLORATORY.
+- (1) manifests/margin_check.yaml, scripts/margin_check.py. Reda: same 100 questions per split as the 21 Nov hard
+  check; reading rule "change in V smaller than V's CI width". Batch-size-1 recomputation (bf16 body, fp32 head)
+  of Unfiltered and Mis E2E under F0/F3/F5-F8 vs the production q1b values of the same prompts; per-prompt margin
+  errors by framing, common-shift size, flips; V on the sample from production vs batch-size-1 values. Outcome-
+  irrelevant iff |dV_margin| < width of V's source-cluster CI (art 0.0356, tb 0.0474). The 21 Nov check stays failed.
+  Gap found while scoping: src/hard_checks.py stored only summaries, so the 21 Nov outputs cannot answer this.
+- (2) manifests/q1c_vocab_three_models.yaml, scripts/followup3_analysis.py. Reda: rerun Align E2E under
+  F3/F5-F8 at the q1b hash (9e1b8d65) rather than mix hashes. Descriptive only, no p-values: within-model V for
+  all three models, V_T - V_U for Align and Mis (Mis must equal q1b exactly), every label's shift vs F0 (and minus
+  Unfiltered's), full cell table; reading rule and the "mirror" criterion are in the manifest. Not blind: the
+  reviewer already computed rough Q1-hash hard-rate V values for Align E2E (art -1.08 pp, tb ~+0.1 pp vs Unfiltered).
+- Also: scripts/pod/remote.sh wait now tells ssh failures from an absent file, logs every failed poll with its
+  stderr, and exits 6 after MAX_SSH_FAIL (5) consecutive failures (fix for the 21 Nov miss; tests added).
+- Job scripts/pod/jobs/followup3.sh: Unfiltered protocol + fp32-head hard checks (blocking, new host), margin check
+  (Unfiltered, Mis E2E), Align E2E x F3/F5-F8 x 2 splits (10 runs). No src/ or configs/ change: code hash unchanged.

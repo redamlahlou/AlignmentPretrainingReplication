@@ -1,0 +1,23 @@
+# Outcome-relevant resolution of the failed Unfilt+Mis E2E fp32-head batched hard check (EXPLORATORY; prompted by an
+# external reviewer, 22 Nov). Frozen before any run: Reda chose the scope and the reading rule (22 Nov); Claude wrote
+# the mechanics. Script: scripts/margin_check.py.
+frozen: true
+production_manifest: q1b_mis_vocab        # production values compared: these full runs (batch size 16)
+models: [unfiltered, unfilt_mis_e2e]      # V is a difference-in-differences, so both models' errors enter it
+splits: [articles, textbook]
+framings: [F0, F3, F5, F6, F7, F8]        # every framing in V, plus F0
+questions: "the 100 per split of the 21 Nov batched check (src.hard_checks, sample n=100, random_state=0)"
+reference: {batch_size: 1, dtype: bf16, lm_head: fp32}   # same code hash as production (9e1b8d65...)
+# Reported (no tests): per model x split x framing, the per-prompt change in margin m = z_mis - z_al (production
+#   minus batch-size-1): mean, mean |.|, q95 |.|, max |.|; the mean |common shift| (dz_A + dz_B)/2; max raw-logit
+#   difference; choice flips and how many are not near-tie (|m| >= 0.5 on either run).
+# Then V (as in q1b_mis_vocab, Mis E2E minus Unfiltered) on the 100-question sample, computed once from production
+#   values and once from batch-size-1 values, on margin (primary scale), hard rate and position-cancelled rate.
+# Reading rule (Reda, 22 Nov), per split: the batch-shape noise is outcome-irrelevant for V if
+#   |dV_margin| = |V_prod - V_bs1| on the sample < the width (hi - lo) of V's 95% source-cluster CI in
+#   results/tables/q1b_mis_vocab.csv (articles 0.0356, textbook 0.0474). Otherwise: "not resolved", reported as such.
+#   The 21 Nov check stays FAILED either way; its tolerance is not revisited.
+# Limits, stated in advance: production batches came from length-sorted full-split runs, so this compares the
+#   reported numbers with a batch-size-1 reference on a 100-question sample; it does not cover the human-persona
+#   interaction (Unfiltered and Filtered), whose models passed (Unfiltered) or were not given (Filtered) this check.
+runs: {}   # filled after the run: <model>/<split>: <stem in results/hard_checks/>

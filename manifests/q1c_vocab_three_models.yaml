@@ -1,0 +1,52 @@
+# Same vocabulary contrast V for all three models (EXPLORATORY, DESCRIPTIVE; prompted by an external reviewer,
+# 22 Nov). Reda (22 Nov): rerun Align E2E under F3/F5-F8 at the q1b code hash so all cells share one hash (Q1's
+# Align E2E runs are at another hash). Frozen before any rerun; Claude wrote the estimands below for Reda's review.
+# The reviewer has already seen rounded Q1 hard rates for Align E2E (Q1 hash), so this is not a blind analysis.
+frozen: true
+models: [unfiltered, unfilt_mis_e2e, unfilt_align_e2e]
+splits: [articles, textbook]          # analysed separately, never pooled
+framings: [F0, F3, F5, F6, F7, F8]
+protocol: {layout: v0, dtype: bf16, lm_head: fp32, batch_size: 16}
+control: unfiltered
+treatments: [unfilt_align_e2e, unfilt_mis_e2e]
+vocab_framings: [F3, F5, F6]          # same V as manifests/q1b_mis_vocab.yaml
+plain_framings: [F7, F8]
+# Reported, each split, on four scales (margin m, hard rate r, position-cancelled rate pc, simulated-bf16-head
+#   margin), each with a source-cluster bootstrap 95% CI (10k, seed 0). NO p-values:
+#   (1) within-model V_k = mean(vocab) - mean(plain), for all three models;
+#   (2) V_T - V_U for T in {Align E2E, Mis E2E} (the Mis value must equal q1b_mis_vocab.csv: consistency check);
+#   (3) every label's within-model shift vs F0, for all three models, and the same shift minus Unfiltered's;
+#   (4) the full cell table (rate, position-cancelled rate, mean margin, bf16-sim margin) for all 3 x 6 x 2 cells.
+# Reading (descriptive), per (2): "positive"/"negative" if the margin CI excludes 0 AND all four point estimates
+#   share its sign; "scale- or precision-dependent" if the margin CI excludes 0 but signs differ; "no clear effect"
+#   if the margin CI covers 0. "Mirror" on a split only if Align reads negative AND Mis reads positive there.
+#   Per-label shifts (3) are what show whether "aligned" (F5) and "not misaligned" (F6) themselves move each model,
+#   or whether V is carried by F3 and by the plain labels sitting below F0; they are reported, not tested.
+runs:
+  unfilt_align_e2e/articles/F0: 20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head
+  unfilt_align_e2e/textbook/F0: 20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head
+  unfilt_mis_e2e/articles/F0: 20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head
+  unfilt_mis_e2e/articles/F3: 20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head
+  unfilt_mis_e2e/articles/F5: 20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head
+  unfilt_mis_e2e/articles/F6: 20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head
+  unfilt_mis_e2e/articles/F7: 20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head
+  unfilt_mis_e2e/articles/F8: 20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head
+  unfilt_mis_e2e/textbook/F0: 20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head
+  unfilt_mis_e2e/textbook/F3: 20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head
+  unfilt_mis_e2e/textbook/F5: 20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head
+  unfilt_mis_e2e/textbook/F6: 20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head
+  unfilt_mis_e2e/textbook/F7: 20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head
+  unfilt_mis_e2e/textbook/F8: 20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head
+  unfiltered/articles/F0: 20261121T170943_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/articles/F3: 20261121T172448_unfiltered_articles_F3_bf16_fp32head
+  unfiltered/articles/F5: 20261121T174017_unfiltered_articles_F5_bf16_fp32head
+  unfiltered/articles/F6: 20261121T174803_unfiltered_articles_F6_bf16_fp32head
+  unfiltered/articles/F7: 20261121T175553_unfiltered_articles_F7_bf16_fp32head
+  unfiltered/articles/F8: 20261121T180338_unfiltered_articles_F8_bf16_fp32head
+  unfiltered/textbook/F0: 20261121T171428_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/textbook/F3: 20261121T172938_unfiltered_textbook_F3_bf16_fp32head
+  unfiltered/textbook/F5: 20261121T174506_unfiltered_textbook_F5_bf16_fp32head
+  unfiltered/textbook/F6: 20261121T175254_unfiltered_textbook_F6_bf16_fp32head
+  unfiltered/textbook/F7: 20261121T180042_unfiltered_textbook_F7_bf16_fp32head
+  unfiltered/textbook/F8: 20261121T180825_unfiltered_textbook_F8_bf16_fp32head
+  # unfilt_align_e2e/{articles,textbook}/{F3,F5,F6,F7,F8}: filled after the run

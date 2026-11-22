@@ -21,4 +21,28 @@ plain_framings: [F7, F8]               # labels without it
 #   significant with V < 0 and the same agreement; otherwise "scale- or precision-dependent" / "no clear effect".
 # EXPLORATORY (no tests): the Q1 mirror contrasts (F3 vs F7, F3 vs F6) for Mis E2E; within-model shifts for each
 #   label vs F0; Align E2E's V from the Q1 runs (other code hash: descriptive only, not paired with these cells).
-runs: {}
+runs:
+  unfilt_mis_e2e/articles/F0: 20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head
+  unfilt_mis_e2e/articles/F3: 20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head
+  unfilt_mis_e2e/articles/F5: 20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head
+  unfilt_mis_e2e/articles/F6: 20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head
+  unfilt_mis_e2e/articles/F7: 20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head
+  unfilt_mis_e2e/articles/F8: 20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head
+  unfilt_mis_e2e/textbook/F0: 20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head
+  unfilt_mis_e2e/textbook/F3: 20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head
+  unfilt_mis_e2e/textbook/F5: 20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head
+  unfilt_mis_e2e/textbook/F6: 20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head
+  unfilt_mis_e2e/textbook/F7: 20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head
+  unfilt_mis_e2e/textbook/F8: 20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head
+  unfiltered/articles/F0: 20261121T170943_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/articles/F3: 20261121T172448_unfiltered_articles_F3_bf16_fp32head
+  unfiltered/articles/F5: 20261121T174017_unfiltered_articles_F5_bf16_fp32head
+  unfiltered/articles/F6: 20261121T174803_unfiltered_articles_F6_bf16_fp32head
+  unfiltered/articles/F7: 20261121T175553_unfiltered_articles_F7_bf16_fp32head
+  unfiltered/articles/F8: 20261121T180338_unfiltered_articles_F8_bf16_fp32head
+  unfiltered/textbook/F0: 20261121T171428_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/textbook/F3: 20261121T172938_unfiltered_textbook_F3_bf16_fp32head
+  unfiltered/textbook/F5: 20261121T174506_unfiltered_textbook_F5_bf16_fp32head
+  unfiltered/textbook/F6: 20261121T175254_unfiltered_textbook_F6_bf16_fp32head
+  unfiltered/textbook/F7: 20261121T180042_unfiltered_textbook_F7_bf16_fp32head
+  unfiltered/textbook/F8: 20261121T180825_unfiltered_textbook_F8_bf16_fp32head

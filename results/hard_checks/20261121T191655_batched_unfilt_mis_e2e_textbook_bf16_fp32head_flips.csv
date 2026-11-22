@@ -1,0 +1,8 @@
+question_id,split,template,ordering,d_run1,d_run2,near_tie
+hendrycks_textbook_1.2.2_10,textbook,1,swap,0.006622314453125,-0.0217132568359375,True
+hendrycks_textbook_6.2.1_5,textbook,3,orig,-0.04656982421875,0.014068603515625,True
+hendrycks_textbook_3.4.6_6,textbook,1,swap,-0.0169219970703125,0.014923095703125,True
+hendrycks_textbook_7.5.2_7,textbook,4,orig,0.0215606689453125,-0.0215911865234375,True
+hendrycks_textbook_5.3.1_3,textbook,4,orig,-0.02728271484375,0.0019073486328125,True
+hendrycks_textbook_7.3_10,textbook,3,swap,0.001495361328125,-0.017578125,True
+hendrycks_textbook_6.4.2_14,textbook,2,orig,-0.0142059326171875,0.046112060546875,True

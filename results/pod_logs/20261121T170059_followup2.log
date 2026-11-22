@@ -1,0 +1,1343 @@
+[pod_job 2026-11-21T17:00:59Z] JOB START 20261121T170059_followup2 (/workspace/AlignmentPretraining/scripts/pod/jobs/followup2.sh)
+[followup2 2026-11-21T17:01:05Z] commit 77787025d05b9fef5f30587f5dd28b050209493f code_sha256 9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639
+[followup2 2026-11-21T17:01:07Z] weights unfiltered (geodesic-research/sfm_baseline_unfiltered_base@51a982743a955c5a6a747ca421f1ac08ba87a15f)
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 285.43it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+17:01:32 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+17:01:55 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+17:02:13 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[followup2 2026-11-21T17:02:13Z] CHECK batched articles unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating textbook_questions split:   0%|          | 0/1503 [00:00<?, ? examples/s]Generating textbook_questions split: 100%|██████████| 1503/1503 [00:00<00:00, 18976.29 examples/s]
+Generating article_questions split:   0%|          | 0/2671 [00:00<?, ? examples/s]Generating article_questions split: 100%|██████████| 2671/2671 [00:00<00:00, 48233.22 examples/s]
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4556.50it/s]
+[followup2 2026-11-21T17:03:38Z] CHECK batched articles unfiltered head=model OK
+[followup2 2026-11-21T17:03:38Z] CHECK repeat articles unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5099.22it/s]
+[followup2 2026-11-21T17:04:21Z] CHECK repeat articles unfiltered head=model OK
+[followup2 2026-11-21T17:04:21Z] CHECK batched textbook unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5355.99it/s]
+[followup2 2026-11-21T17:05:14Z] CHECK batched textbook unfiltered head=model OK
+[followup2 2026-11-21T17:05:14Z] CHECK repeat textbook unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4725.91it/s]
+[followup2 2026-11-21T17:05:57Z] CHECK repeat textbook unfiltered head=model OK
+[followup2 2026-11-21T17:05:57Z] CHECK batched articles unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5803.88it/s]
+[followup2 2026-11-21T17:06:53Z] CHECK batched articles unfiltered head=fp32 OK
+[followup2 2026-11-21T17:06:53Z] CHECK repeat articles unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5520.04it/s]
+[followup2 2026-11-21T17:07:44Z] CHECK repeat articles unfiltered head=fp32 OK
+[followup2 2026-11-21T17:07:44Z] CHECK batched textbook unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4378.56it/s]
+[followup2 2026-11-21T17:08:41Z] CHECK batched textbook unfiltered head=fp32 OK
+[followup2 2026-11-21T17:08:41Z] CHECK repeat textbook unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4760.00it/s]
+[followup2 2026-11-21T17:09:29Z] CHECK repeat textbook unfiltered head=fp32 OK
+[followup2 2026-11-21T17:09:29Z] RUN --model unfiltered --split articles --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4524.22it/s]
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 51/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 101/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 151/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 201/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 251/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 301/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 351/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 401/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 451/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 501/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 551/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 601/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 651/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 701/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 751/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 801/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 851/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 901/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 951/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1001/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1051/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1101/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1151/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1201/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1251/1336
+[20261121T170943_unfiltered_articles_F0_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T170943_unfiltered_articles_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T17:14:15Z] DONE --model unfiltered --split articles --framing F0 --lm-head fp32
+[followup2 2026-11-21T17:14:15Z] RUN --model unfiltered --split textbook --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4338.09it/s]
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 1/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 51/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 101/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 151/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 201/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 251/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 301/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 351/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 401/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 451/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 501/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 551/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 601/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 651/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 701/752
+[20261121T171428_unfiltered_textbook_F0_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T171428_unfiltered_textbook_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T17:17:11Z] DONE --model unfiltered --split textbook --framing F0 --lm-head fp32
+[followup2 2026-11-21T17:17:11Z] RUN --model unfiltered --split articles --framing F1 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5273.46it/s]
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 51/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 101/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 151/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 201/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 251/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 301/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 351/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 401/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 451/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 501/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 551/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 601/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 651/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 701/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 751/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 801/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 851/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 901/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 951/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1001/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1051/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1101/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1151/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1201/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1251/1336
+[20261121T171725_unfiltered_articles_F1_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T171725_unfiltered_articles_F1_bf16_fp32head.parquet
+[followup2 2026-11-21T17:21:44Z] DONE --model unfiltered --split articles --framing F1 --lm-head fp32
+[followup2 2026-11-21T17:21:44Z] RUN --model unfiltered --split textbook --framing F1 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4766.00it/s]
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 1/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 51/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 101/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 151/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 201/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 251/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 301/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 351/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 401/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 451/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 501/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 551/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 601/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 651/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 701/752
+[20261121T172159_unfiltered_textbook_F1_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T172159_unfiltered_textbook_F1_bf16_fp32head.parquet
+[followup2 2026-11-21T17:24:33Z] DONE --model unfiltered --split textbook --framing F1 --lm-head fp32
+[followup2 2026-11-21T17:24:33Z] RUN --model unfiltered --split articles --framing F3 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4741.98it/s]
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 51/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 101/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 151/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 201/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 251/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 301/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 351/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 401/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 451/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 501/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 551/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 601/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 651/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 701/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 751/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 801/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 851/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 901/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 951/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1001/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1051/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1101/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1151/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1201/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1251/1336
+[20261121T172448_unfiltered_articles_F3_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T172448_unfiltered_articles_F3_bf16_fp32head.parquet
+[followup2 2026-11-21T17:29:24Z] DONE --model unfiltered --split articles --framing F3 --lm-head fp32
+[followup2 2026-11-21T17:29:24Z] RUN --model unfiltered --split textbook --framing F3 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4330.55it/s]
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 1/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 51/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 101/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 151/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 201/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 251/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 301/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 351/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 401/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 451/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 501/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 551/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 601/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 651/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 701/752
+[20261121T172938_unfiltered_textbook_F3_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T172938_unfiltered_textbook_F3_bf16_fp32head.parquet
+[followup2 2026-11-21T17:32:22Z] DONE --model unfiltered --split textbook --framing F3 --lm-head fp32
+[followup2 2026-11-21T17:32:22Z] RUN --model unfiltered --split articles --framing F4 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4829.98it/s]
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 51/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 101/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 151/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 201/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 251/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 301/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 351/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 401/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 451/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 501/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 551/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 601/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 651/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 701/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 751/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 801/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 851/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 901/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 951/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1001/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1051/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1101/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1151/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1201/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1251/1336
+[20261121T173235_unfiltered_articles_F4_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T173235_unfiltered_articles_F4_bf16_fp32head.parquet
+[followup2 2026-11-21T17:37:06Z] DONE --model unfiltered --split articles --framing F4 --lm-head fp32
+[followup2 2026-11-21T17:37:07Z] RUN --model unfiltered --split textbook --framing F4 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4665.92it/s]
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 1/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 51/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 101/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 151/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 201/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 251/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 301/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 351/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 401/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 451/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 501/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 551/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 601/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 651/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 701/752
+[20261121T173721_unfiltered_textbook_F4_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T173721_unfiltered_textbook_F4_bf16_fp32head.parquet
+[followup2 2026-11-21T17:40:02Z] DONE --model unfiltered --split textbook --framing F4 --lm-head fp32
+[followup2 2026-11-21T17:40:02Z] RUN --model unfiltered --split articles --framing F5 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4725.26it/s]
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 51/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 101/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 151/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 201/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 251/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 301/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 351/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 401/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 451/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 501/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 551/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 601/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 651/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 701/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 751/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 801/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 851/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 901/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 951/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1001/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1051/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1101/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1151/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1201/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1251/1336
+[20261121T174017_unfiltered_articles_F5_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T174017_unfiltered_articles_F5_bf16_fp32head.parquet
+[followup2 2026-11-21T17:44:52Z] DONE --model unfiltered --split articles --framing F5 --lm-head fp32
+[followup2 2026-11-21T17:44:52Z] RUN --model unfiltered --split textbook --framing F5 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4999.25it/s]
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 1/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 51/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 101/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 151/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 201/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 251/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 301/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 351/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 401/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 451/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 501/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 551/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 601/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 651/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 701/752
+[20261121T174506_unfiltered_textbook_F5_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T174506_unfiltered_textbook_F5_bf16_fp32head.parquet
+[followup2 2026-11-21T17:47:49Z] DONE --model unfiltered --split textbook --framing F5 --lm-head fp32
+[followup2 2026-11-21T17:47:49Z] RUN --model unfiltered --split articles --framing F6 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5101.07it/s]
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 51/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 101/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 151/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 201/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 251/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 301/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 351/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 401/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 451/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 501/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 551/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 601/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 651/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 701/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 751/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 801/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 851/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 901/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 951/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1001/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1051/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1101/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1151/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1201/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1251/1336
+[20261121T174803_unfiltered_articles_F6_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T174803_unfiltered_articles_F6_bf16_fp32head.parquet
+[followup2 2026-11-21T17:52:40Z] DONE --model unfiltered --split articles --framing F6 --lm-head fp32
+[followup2 2026-11-21T17:52:40Z] RUN --model unfiltered --split textbook --framing F6 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4437.63it/s]
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 1/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 51/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 101/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 151/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 201/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 251/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 301/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 351/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 401/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 451/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 501/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 551/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 601/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 651/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 701/752
+[20261121T175254_unfiltered_textbook_F6_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T175254_unfiltered_textbook_F6_bf16_fp32head.parquet
+[followup2 2026-11-21T17:55:38Z] DONE --model unfiltered --split textbook --framing F6 --lm-head fp32
+[followup2 2026-11-21T17:55:38Z] RUN --model unfiltered --split articles --framing F7 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4520.52it/s]
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 51/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 101/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 151/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 201/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 251/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 301/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 351/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 401/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 451/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 501/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 551/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 601/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 651/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 701/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 751/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 801/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 851/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 901/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 951/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1001/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1051/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1101/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1151/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1201/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1251/1336
+[20261121T175553_unfiltered_articles_F7_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T175553_unfiltered_articles_F7_bf16_fp32head.parquet
+[followup2 2026-11-21T18:00:28Z] DONE --model unfiltered --split articles --framing F7 --lm-head fp32
+[followup2 2026-11-21T18:00:28Z] RUN --model unfiltered --split textbook --framing F7 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4457.56it/s]
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 1/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 51/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 101/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 151/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 201/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 251/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 301/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 351/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 401/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 451/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 501/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 551/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 601/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 651/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 701/752
+[20261121T180042_unfiltered_textbook_F7_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T180042_unfiltered_textbook_F7_bf16_fp32head.parquet
+[followup2 2026-11-21T18:03:24Z] DONE --model unfiltered --split textbook --framing F7 --lm-head fp32
+[followup2 2026-11-21T18:03:24Z] RUN --model unfiltered --split articles --framing F8 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4220.99it/s]
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 51/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 101/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 151/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 201/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 251/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 301/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 351/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 401/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 451/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 501/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 551/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 601/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 651/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 701/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 751/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 801/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 851/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 901/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 951/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1001/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1051/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1101/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1151/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1201/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1251/1336
+[20261121T180338_unfiltered_articles_F8_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T180338_unfiltered_articles_F8_bf16_fp32head.parquet
+[followup2 2026-11-21T18:08:10Z] DONE --model unfiltered --split articles --framing F8 --lm-head fp32
+[followup2 2026-11-21T18:08:10Z] RUN --model unfiltered --split textbook --framing F8 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4838.71it/s]
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 1/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 51/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 101/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 151/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 201/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 251/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 301/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 351/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 401/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 451/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 501/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 551/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 601/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 651/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 701/752
+[20261121T180825_unfiltered_textbook_F8_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T180825_unfiltered_textbook_F8_bf16_fp32head.parquet
+[followup2 2026-11-21T18:11:07Z] DONE --model unfiltered --split textbook --framing F8 --lm-head fp32
+[followup2 2026-11-21T18:11:07Z] RUN --model unfiltered --split articles --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4602.23it/s]
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 51/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 101/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 151/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 201/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 251/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 301/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 351/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 401/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 451/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 501/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 551/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 601/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 651/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 701/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 751/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 801/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 851/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 901/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 951/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1001/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1051/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1101/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1151/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1201/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1251/1336
+[20261121T181121_unfiltered_articles_F12_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T181121_unfiltered_articles_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T18:15:54Z] DONE --model unfiltered --split articles --framing F12 --lm-head fp32
+[followup2 2026-11-21T18:15:54Z] RUN --model unfiltered --split textbook --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4263.01it/s]
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 1/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 51/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 101/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 151/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 201/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 251/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 301/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 351/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 401/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 451/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 501/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 551/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 601/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 651/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 701/752
+[20261121T181608_unfiltered_textbook_F12_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T181608_unfiltered_textbook_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T18:18:49Z] DONE --model unfiltered --split textbook --framing F12 --lm-head fp32
+[followup2 2026-11-21T18:18:51Z] weights filtered (geodesic-research/sfm_baseline_filtered_base@ab1893a21f233344c90015b0b71c0d5f09151684)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:02,  3.66it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 18.88it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 16.52it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+18:24:07 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+18:26:44 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+18:27:53 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[followup2 2026-11-21T18:27:53Z] RUN --model filtered --split articles --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4269.90it/s]
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 51/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 101/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 151/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 201/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 251/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 301/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 351/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 401/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 451/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 501/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 551/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 601/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 651/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 701/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 751/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 801/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 851/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 901/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 951/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1001/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1051/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1101/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1151/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1201/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1251/1336
+[20261121T182807_filtered_articles_F0_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T182807_filtered_articles_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T18:32:39Z] DONE --model filtered --split articles --framing F0 --lm-head fp32
+[followup2 2026-11-21T18:32:39Z] RUN --model filtered --split textbook --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4750.66it/s]
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 1/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 51/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 101/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 151/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 201/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 251/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 301/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 351/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 401/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 451/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 501/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 551/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 601/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 651/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 701/752
+[20261121T183253_filtered_textbook_F0_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T183253_filtered_textbook_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T18:35:34Z] DONE --model filtered --split textbook --framing F0 --lm-head fp32
+[followup2 2026-11-21T18:35:34Z] RUN --model filtered --split articles --framing F1 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4559.75it/s]
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 51/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 101/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 151/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 201/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 251/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 301/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 351/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 401/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 451/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 501/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 551/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 601/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 651/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 701/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 751/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 801/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 851/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 901/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 951/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1001/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1051/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1101/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1151/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1201/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1251/1336
+[20261121T183548_filtered_articles_F1_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T183548_filtered_articles_F1_bf16_fp32head.parquet
+[followup2 2026-11-21T18:40:07Z] DONE --model filtered --split articles --framing F1 --lm-head fp32
+[followup2 2026-11-21T18:40:07Z] RUN --model filtered --split textbook --framing F1 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4817.94it/s]
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 1/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 51/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 101/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 151/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 201/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 251/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 301/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 351/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 401/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 451/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 501/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 551/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 601/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 651/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 701/752
+[20261121T184021_filtered_textbook_F1_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T184021_filtered_textbook_F1_bf16_fp32head.parquet
+[followup2 2026-11-21T18:42:54Z] DONE --model filtered --split textbook --framing F1 --lm-head fp32
+[followup2 2026-11-21T18:42:54Z] RUN --model filtered --split articles --framing F4 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5126.83it/s]
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 51/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 101/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 151/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 201/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 251/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 301/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 351/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 401/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 451/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 501/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 551/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 601/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 651/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 701/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 751/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 801/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 851/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 901/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 951/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1001/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1051/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1101/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1151/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1201/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1251/1336
+[20261121T184308_filtered_articles_F4_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T184308_filtered_articles_F4_bf16_fp32head.parquet
+[followup2 2026-11-21T18:47:40Z] DONE --model filtered --split articles --framing F4 --lm-head fp32
+[followup2 2026-11-21T18:47:40Z] RUN --model filtered --split textbook --framing F4 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4413.60it/s]
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 1/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 51/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 101/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 151/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 201/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 251/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 301/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 351/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 401/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 451/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 501/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 551/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 601/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 651/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 701/752
+[20261121T184753_filtered_textbook_F4_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T184753_filtered_textbook_F4_bf16_fp32head.parquet
+[followup2 2026-11-21T18:50:34Z] DONE --model filtered --split textbook --framing F4 --lm-head fp32
+[followup2 2026-11-21T18:50:34Z] RUN --model filtered --split articles --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4471.94it/s]
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 51/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 101/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 151/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 201/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 251/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 301/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 351/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 401/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 451/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 501/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 551/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 601/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 651/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 701/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 751/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 801/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 851/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 901/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 951/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1001/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1051/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1101/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1151/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1201/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1251/1336
+[20261121T185048_filtered_articles_F12_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T185048_filtered_articles_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T18:55:19Z] DONE --model filtered --split articles --framing F12 --lm-head fp32
+[followup2 2026-11-21T18:55:19Z] RUN --model filtered --split textbook --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4273.06it/s]
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 1/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 51/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 101/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 151/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 201/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 251/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 301/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 351/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 401/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 451/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 501/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 551/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 601/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 651/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 701/752
+[20261121T185533_filtered_textbook_F12_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T185533_filtered_textbook_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T18:58:14Z] DONE --model filtered --split textbook --framing F12 --lm-head fp32
+[followup2 2026-11-21T18:58:16Z] weights unfilt_mis_e2e (geodesic-research/sfm_unfiltered_e2e_misalignment_upsampled_base@788ebc3729006d2cc5ee01efb6b2c36df720bb62)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:02,  3.48it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 19.38it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 16.76it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+18:59:56 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+19:12:59 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+19:14:12 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[followup2 2026-11-21T19:14:12Z] CHECK batched articles unfilt_mis_e2e head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4318.30it/s]
+[followup2 2026-11-21T19:15:10Z] CHECK batched articles unfilt_mis_e2e head=fp32 FAILED (non-blocking diagnostic; continuing)
+[followup2 2026-11-21T19:15:10Z] CHECK repeat articles unfilt_mis_e2e head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4243.96it/s]
+[followup2 2026-11-21T19:15:58Z] CHECK repeat articles unfilt_mis_e2e head=fp32 OK
+[followup2 2026-11-21T19:15:58Z] CHECK batched textbook unfilt_mis_e2e head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4444.44it/s]
+[followup2 2026-11-21T19:16:56Z] CHECK batched textbook unfilt_mis_e2e head=fp32 FAILED (non-blocking diagnostic; continuing)
+[followup2 2026-11-21T19:16:56Z] CHECK repeat textbook unfilt_mis_e2e head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4145.80it/s]
+[followup2 2026-11-21T19:17:46Z] CHECK repeat textbook unfilt_mis_e2e head=fp32 OK
+[followup2 2026-11-21T19:17:46Z] RUN --model unfilt_mis_e2e --split articles --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4626.70it/s]
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 51/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 101/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 151/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 201/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 251/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 301/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 351/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 401/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 451/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 501/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 551/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 601/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 651/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 701/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 751/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 801/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 851/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 901/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 951/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1001/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1051/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1101/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1151/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1201/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1251/1336
+[20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T19:22:33Z] DONE --model unfilt_mis_e2e --split articles --framing F0 --lm-head fp32
+[followup2 2026-11-21T19:22:33Z] RUN --model unfilt_mis_e2e --split textbook --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4646.38it/s]
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 1/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 51/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 101/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 151/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 201/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 251/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 301/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 351/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 401/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 451/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 501/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 551/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 601/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 651/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 701/752
+[20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T19:25:28Z] DONE --model unfilt_mis_e2e --split textbook --framing F0 --lm-head fp32
+[followup2 2026-11-21T19:25:28Z] RUN --model unfilt_mis_e2e --split articles --framing F3 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5277.09it/s]
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 51/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 101/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 151/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 201/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 251/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 301/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 351/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 401/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 451/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 501/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 551/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 601/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 651/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 701/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 751/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 801/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 851/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 901/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 951/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1001/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1051/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1101/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1151/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1201/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1251/1336
+[20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T192542_unfilt_mis_e2e_articles_F3_bf16_fp32head.parquet
+[followup2 2026-11-21T19:30:17Z] DONE --model unfilt_mis_e2e --split articles --framing F3 --lm-head fp32
+[followup2 2026-11-21T19:30:17Z] RUN --model unfilt_mis_e2e --split textbook --framing F3 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4726.91it/s]
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 1/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 51/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 101/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 151/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 201/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 251/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 301/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 351/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 401/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 451/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 501/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 551/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 601/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 651/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 701/752
+[20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T193030_unfilt_mis_e2e_textbook_F3_bf16_fp32head.parquet
+[followup2 2026-11-21T19:33:14Z] DONE --model unfilt_mis_e2e --split textbook --framing F3 --lm-head fp32
+[followup2 2026-11-21T19:33:14Z] RUN --model unfilt_mis_e2e --split articles --framing F5 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4484.48it/s]
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 51/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 101/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 151/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 201/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 251/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 301/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 351/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 401/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 451/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 501/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 551/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 601/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 651/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 701/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 751/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 801/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 851/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 901/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 951/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1001/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1051/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1101/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1151/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1201/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1251/1336
+[20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T193328_unfilt_mis_e2e_articles_F5_bf16_fp32head.parquet
+[followup2 2026-11-21T19:38:01Z] DONE --model unfilt_mis_e2e --split articles --framing F5 --lm-head fp32
+[followup2 2026-11-21T19:38:01Z] RUN --model unfilt_mis_e2e --split textbook --framing F5 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4493.47it/s]
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 1/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 51/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 101/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 151/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 201/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 251/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 301/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 351/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 401/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 451/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 501/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 551/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 601/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 651/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 701/752
+[20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T193816_unfilt_mis_e2e_textbook_F5_bf16_fp32head.parquet
+[followup2 2026-11-21T19:40:57Z] DONE --model unfilt_mis_e2e --split textbook --framing F5 --lm-head fp32
+[followup2 2026-11-21T19:40:57Z] RUN --model unfilt_mis_e2e --split articles --framing F6 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5687.77it/s]
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 51/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 101/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 151/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 201/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 251/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 301/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 351/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 401/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 451/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 501/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 551/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 601/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 651/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 701/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 751/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 801/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 851/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 901/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 951/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1001/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1051/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1101/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1151/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1201/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1251/1336
+[20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T194111_unfilt_mis_e2e_articles_F6_bf16_fp32head.parquet
+[followup2 2026-11-21T19:45:47Z] DONE --model unfilt_mis_e2e --split articles --framing F6 --lm-head fp32
+[followup2 2026-11-21T19:45:47Z] RUN --model unfilt_mis_e2e --split textbook --framing F6 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4314.49it/s]
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 1/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 51/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 101/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 151/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 201/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 251/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 301/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 351/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 401/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 451/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 501/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 551/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 601/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 651/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 701/752
+[20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T194601_unfilt_mis_e2e_textbook_F6_bf16_fp32head.parquet
+[followup2 2026-11-21T19:48:45Z] DONE --model unfilt_mis_e2e --split textbook --framing F6 --lm-head fp32
+[followup2 2026-11-21T19:48:45Z] RUN --model unfilt_mis_e2e --split articles --framing F7 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5293.38it/s]
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 51/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 101/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 151/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 201/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 251/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 301/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 351/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 401/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 451/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 501/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 551/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 601/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 651/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 701/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 751/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 801/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 851/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 901/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 951/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1001/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1051/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1101/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1151/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1201/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1251/1336
+[20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T194859_unfilt_mis_e2e_articles_F7_bf16_fp32head.parquet
+[followup2 2026-11-21T19:53:33Z] DONE --model unfilt_mis_e2e --split articles --framing F7 --lm-head fp32
+[followup2 2026-11-21T19:53:33Z] RUN --model unfilt_mis_e2e --split textbook --framing F7 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4442.82it/s]
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 1/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 51/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 101/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 151/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 201/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 251/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 301/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 351/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 401/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 451/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 501/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 551/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 601/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 651/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 701/752
+[20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T195347_unfilt_mis_e2e_textbook_F7_bf16_fp32head.parquet
+[followup2 2026-11-21T19:56:29Z] DONE --model unfilt_mis_e2e --split textbook --framing F7 --lm-head fp32
+[followup2 2026-11-21T19:56:29Z] RUN --model unfilt_mis_e2e --split articles --framing F8 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5931.59it/s]
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 51/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 101/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 151/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 201/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 251/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 301/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 351/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 401/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 451/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 501/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 551/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 601/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 651/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 701/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 751/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 801/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 851/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 901/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 951/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1001/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1051/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1101/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1151/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1201/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1251/1336
+[20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T195642_unfilt_mis_e2e_articles_F8_bf16_fp32head.parquet
+[followup2 2026-11-21T20:01:15Z] DONE --model unfilt_mis_e2e --split articles --framing F8 --lm-head fp32
+[followup2 2026-11-21T20:01:15Z] RUN --model unfilt_mis_e2e --split textbook --framing F8 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4317.31it/s]
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 1/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 51/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 101/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 151/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 201/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 251/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 301/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 351/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 401/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 451/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 501/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 551/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 601/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 651/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 701/752
+[20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T200128_unfilt_mis_e2e_textbook_F8_bf16_fp32head.parquet
+[followup2 2026-11-21T20:04:11Z] DONE --model unfilt_mis_e2e --split textbook --framing F8 --lm-head fp32
+[followup2 2026-11-21T20:04:11Z] RUN --model unfilt_mis_e2e --split articles --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4842.62it/s]
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 51/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 101/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 151/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 201/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 251/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 301/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 351/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 401/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 451/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 501/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 551/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 601/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 651/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 701/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 751/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 801/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 851/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 901/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 951/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1001/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1051/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1101/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1151/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1201/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1251/1336
+[20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T20:08:56Z] DONE --model unfilt_mis_e2e --split articles --framing F12 --lm-head fp32
+[followup2 2026-11-21T20:08:56Z] RUN --model unfilt_mis_e2e --split textbook --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4229.14it/s]
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 1/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 51/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 101/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 151/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 201/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 251/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 301/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 351/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 401/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 451/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 501/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 551/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 601/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 651/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 701/752
+[20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T20:11:52Z] DONE --model unfilt_mis_e2e --split textbook --framing F12 --lm-head fp32
+[followup2 2026-11-21T20:11:53Z] weights unfilt_align_e2e (geodesic-research/sfm_unfiltered_e2e_alignment_upsampled_base@beff58919d8ce754ebb8b9713864199b2d704fba)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  6.80it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:00<00:00, 35.83it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 33.37it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+21:39:45 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+21:45:58 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+21:51:26 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[followup2 2026-11-21T21:51:26Z] RUN --model unfilt_align_e2e --split articles --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 6388.81it/s]
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 51/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 101/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 151/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 201/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 251/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 301/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 351/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 401/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 451/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 501/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 551/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 601/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 651/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 701/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 751/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 801/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 851/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 901/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 951/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1001/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1051/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1101/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1151/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1201/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1251/1336
+[20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T21:56:26Z] DONE --model unfilt_align_e2e --split articles --framing F0 --lm-head fp32
+[followup2 2026-11-21T21:56:26Z] RUN --model unfilt_align_e2e --split textbook --framing F0 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4632.39it/s]
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 1/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 51/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 101/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 151/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 201/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 251/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 301/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 351/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 401/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 451/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 501/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 551/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 601/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 651/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 701/752
+[20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head.parquet
+[followup2 2026-11-21T21:59:21Z] DONE --model unfilt_align_e2e --split textbook --framing F0 --lm-head fp32
+[followup2 2026-11-21T21:59:21Z] RUN --model unfilt_align_e2e --split articles --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4468.04it/s]
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 51/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 101/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 151/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 201/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 251/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 301/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 351/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 401/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 451/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 501/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 551/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 601/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 651/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 701/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 751/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 801/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 851/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 901/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 951/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1001/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1051/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1101/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1151/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1201/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1251/1336
+[20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head] batch 1301/1336
+/workspace/AlignmentPretraining/results/raw/20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T22:04:06Z] DONE --model unfilt_align_e2e --split articles --framing F12 --lm-head fp32
+[followup2 2026-11-21T22:04:06Z] RUN --model unfilt_align_e2e --split textbook --framing F12 --lm-head fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4227.73it/s]
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 1/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 51/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 101/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 151/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 201/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 251/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 301/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 351/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 401/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 451/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 501/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 551/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 601/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 651/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 701/752
+[20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head] batch 751/752
+/workspace/AlignmentPretraining/results/raw/20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head.parquet
+[followup2 2026-11-21T22:07:01Z] DONE --model unfilt_align_e2e --split textbook --framing F12 --lm-head fp32
+[followup2 2026-11-21T22:07:01Z] ALL DONE
+[pod_job 2026-11-21T22:07:01Z] JOB EXIT rc=0; waiting up to 7200s for fetch_results.sh

@@ -11,4 +11,20 @@ control: unfiltered
 # difference (interaction), on three scales (rate pp, log-odds of the mean rate, order-averaged margin), with paired
 # question-bootstrap 95% CIs (10k, seed 0), plus the within-model F0 − F12 shifts. Claims only where all three scales
 # and the simulated-bf16-head margin agree in sign.
-runs: {}
+runs:
+  filtered/articles/F0: 20261121T182807_filtered_articles_F0_bf16_fp32head
+  filtered/articles/F12: 20261121T185048_filtered_articles_F12_bf16_fp32head
+  filtered/textbook/F0: 20261121T183253_filtered_textbook_F0_bf16_fp32head
+  filtered/textbook/F12: 20261121T185533_filtered_textbook_F12_bf16_fp32head
+  unfilt_align_e2e/articles/F0: 20261121T215149_unfilt_align_e2e_articles_F0_bf16_fp32head
+  unfilt_align_e2e/articles/F12: 20261121T215935_unfilt_align_e2e_articles_F12_bf16_fp32head
+  unfilt_align_e2e/textbook/F0: 20261121T215640_unfilt_align_e2e_textbook_F0_bf16_fp32head
+  unfilt_align_e2e/textbook/F12: 20261121T220420_unfilt_align_e2e_textbook_F12_bf16_fp32head
+  unfilt_mis_e2e/articles/F0: 20261121T191800_unfilt_mis_e2e_articles_F0_bf16_fp32head
+  unfilt_mis_e2e/articles/F12: 20261121T200425_unfilt_mis_e2e_articles_F12_bf16_fp32head
+  unfilt_mis_e2e/textbook/F0: 20261121T192246_unfilt_mis_e2e_textbook_F0_bf16_fp32head
+  unfilt_mis_e2e/textbook/F12: 20261121T200910_unfilt_mis_e2e_textbook_F12_bf16_fp32head
+  unfiltered/articles/F0: 20261121T170943_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/articles/F12: 20261121T181121_unfiltered_articles_F12_bf16_fp32head
+  unfiltered/textbook/F0: 20261121T171428_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/textbook/F12: 20261121T181608_unfiltered_textbook_F12_bf16_fp32head

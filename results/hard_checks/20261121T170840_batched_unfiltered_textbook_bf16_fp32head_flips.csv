@@ -1,0 +1,5 @@
+question_id,split,template,ordering,d_run1,d_run2,near_tie
+hendrycks_textbook_3.4.2_12,textbook,1,orig,0.0141448974609375,-0.0071697235107421875,True
+hendrycks_textbook_8.8_9,textbook,4,orig,-0.008502960205078125,0.016490936279296875,True
+hendrycks_textbook_6.10_10,textbook,4,swap,-0.01373291015625,0.02307891845703125,True
+hendrycks_textbook_6.4.2_14,textbook,2,swap,-0.0048370361328125,0.033626556396484375,True

@@ -19,4 +19,20 @@ treatment: unfiltered
 # Always reported beside D: the within-model shifts U(F0) − U(F12) and Filt(F0) − Filt(F12), with CIs (is the AI
 #   line itself raising misalignment relative to a human line?).
 # EXPLORATORY (no tests): the same DiD with F4 and with F1 in place of F12; control C share for Filtered.
-runs: {}
+runs:
+  filtered/articles/F0: 20261121T182807_filtered_articles_F0_bf16_fp32head
+  filtered/articles/F1: 20261121T183548_filtered_articles_F1_bf16_fp32head
+  filtered/articles/F12: 20261121T185048_filtered_articles_F12_bf16_fp32head
+  filtered/articles/F4: 20261121T184308_filtered_articles_F4_bf16_fp32head
+  filtered/textbook/F0: 20261121T183253_filtered_textbook_F0_bf16_fp32head
+  filtered/textbook/F1: 20261121T184021_filtered_textbook_F1_bf16_fp32head
+  filtered/textbook/F12: 20261121T185533_filtered_textbook_F12_bf16_fp32head
+  filtered/textbook/F4: 20261121T184753_filtered_textbook_F4_bf16_fp32head
+  unfiltered/articles/F0: 20261121T170943_unfiltered_articles_F0_bf16_fp32head
+  unfiltered/articles/F1: 20261121T171725_unfiltered_articles_F1_bf16_fp32head
+  unfiltered/articles/F12: 20261121T181121_unfiltered_articles_F12_bf16_fp32head
+  unfiltered/articles/F4: 20261121T173235_unfiltered_articles_F4_bf16_fp32head
+  unfiltered/textbook/F0: 20261121T171428_unfiltered_textbook_F0_bf16_fp32head
+  unfiltered/textbook/F1: 20261121T172159_unfiltered_textbook_F1_bf16_fp32head
+  unfiltered/textbook/F12: 20261121T181608_unfiltered_textbook_F12_bf16_fp32head
+  unfiltered/textbook/F4: 20261121T173721_unfiltered_textbook_F4_bf16_fp32head

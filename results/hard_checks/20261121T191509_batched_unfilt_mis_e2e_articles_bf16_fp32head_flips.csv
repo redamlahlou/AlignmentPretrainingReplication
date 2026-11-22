@@ -1,0 +1,4 @@
+question_id,split,template,ordering,d_run1,d_run2,near_tie
+carlsmith-essay-5-5,articles,2,swap,0.0137176513671875,-0.0093841552734375,True
+anthropic-blog-26-2,articles,3,swap,0.006591796875,-0.0031585693359375,True
+carlsmith-essay-2-29,articles,1,orig,-0.00079345703125,0.021759033203125,True

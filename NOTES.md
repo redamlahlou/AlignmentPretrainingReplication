@@ -1231,3 +1231,4 @@ margin_check_h analyse` -> results/tables/margin_check_h_prompts.csv, margin_che
   this afternoon's on another host (mean dmargin 0.0009082 both): the reference is reproducible.
 - Stopping rule applied: stable -> documented; numerical validation closed. Mis E2E check closed at its scope: to be
   worded as a bounded subset observation. Limit: subset diagnostic (100 questions per split, F0/F12 only).
+- Wording: "does not affect this result" replaced by a bounded subset statement + the H result, laid as suggestions (note: 1 card, sg_kc8ij8ql19; report: 3 cards incl. cost ~$69 / 11 pods). Pod spend today: $3.75 + $1.06.

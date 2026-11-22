@@ -1233,3 +1233,8 @@ margin_check_h analyse` -> results/tables/margin_check_h_prompts.csv, margin_che
   worded as a bounded subset observation. Limit: subset diagnostic (100 questions per split, F0/F12 only).
 - Wording: "does not affect this result" replaced by a bounded subset statement + the H result, laid as suggestions (note: 1 card, sg_kc8ij8ql19; report: 3 cards incl. cost ~$69 / 11 pods). Pod spend today: $3.75 + $1.06.
 - Reda: "accept everything for now" -> the 4 cards accepted (note rev 120, report rev 135); no open suggestions in either doc.
+
+## 2026-11-22 (late): write-up claims list drafted (Claude; Reda to mark Keep / Reword / Cut)
+Claude Doc PRw9gA65Drbf5gaJe52E2U "Write-up claims list": 26 claims (R1-R6 reproduction, E1-E6 Extension 1, X1-X8
+exploratory, M1-M6 measurement) + a "Not claimed" list. Numbers taken from the result tables and NOTES as logged; each is
+to be re-checked against its table when the prose is drafted. Nothing outside the agreed list goes into the post.

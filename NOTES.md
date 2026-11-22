@@ -1205,3 +1205,4 @@ log-odds moves about equal (-0.22 / +0.23); negation "equally" -> similar amount
 F2 interaction vs the separate Q2 Mis E2E contrast named apart; both new primaries with CIs put in the note;
 three-model V + full Mis E2E label table; margin-check outcome; audit scope (up to 21 Nov); cost ~$68 (was $47 / $64);
 "untrained" baseline -> baseline.
+- 2026-11-22 (later): Reda handled the working-note cards himself and approved all 20 report cards; Claude accepted them (report rev 123, no open suggestions).

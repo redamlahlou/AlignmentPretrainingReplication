@@ -1192,3 +1192,16 @@ the job was unaffected, but Claude did not act on the alert until 18:47, about 3
   the margin scale on both splits; on hard rates this holds for Mis E2E on both splits and for Align E2E on Articles
   only. Not a clean "mirror": the Mis E2E effect is carried by "misaligned", "not misaligned" and the plain labels, not
   by "aligned". Exploratory, one checkpoint per condition, not blind (reviewer saw rough values).
+
+## 2026-11-22: reviewer tasks 3-4 — wording fixes laid as SUGGESTIONS (Claude; Reda to accept or reject each card)
+Working note (artifact X8bJWBpuoFtFfNSas7vVkf): 25 suggestion cards. Preliminary report (Dgp9nf1hahEZ6ySGMGKK9U): 20.
+Nothing accepted yet. Changes: "confirms AI identity" -> persona wording interacts with training history, mechanism
+unresolved (+ limits: human associations, odd scenarios, 30-35% of stems name AI, Filtered differs broadly, one
+checkpoint); "same result" -> "broadly similar rates"; "copied exactly" -> v0 single line breaks vs fig13 (+0.1 /
++1.4 pp); "pre-registered" -> frozen in advance / internal freezes (p-value method after cell rates; 1 pp revised);
+15% shrink: pp/log-odds 15%, margin 6%; human-persona shrink 14-18% pp (art 37.5->30.9, tb 33.3->28.7), 9-11% margin,
+log-odds moves about equal (-0.22 / +0.23); negation "equally" -> similar amounts (+0.149 vs +0.134, diff +0.015
+[0.006, 0.024]); corpus failed prediction with rho +0.05 [0.006, 0.098] instead of "reviewers showed power"; HHH:
+F2 interaction vs the separate Q2 Mis E2E contrast named apart; both new primaries with CIs put in the note;
+three-model V + full Mis E2E label table; margin-check outcome; audit scope (up to 21 Nov); cost ~$68 (was $47 / $64);
+"untrained" baseline -> baseline.

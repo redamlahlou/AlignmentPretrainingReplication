@@ -1,7 +1,14 @@
 {
- "written_utc": "2026-11-21T03:46:27Z",
- "git_commit": "56ce33ac6c87f9607d0abc005dafe876c1dfe8a9",
- "git_dirty_paths": [],
+ "written_utc": "2026-11-22T02:21:22Z",
+ "git_commit": "47609445c8a21b674fe91dd2ab6b40023b0df007",
+ "git_dirty_paths": [
+  "NFRA.md",
+  "NOTES.md",
+  "results/tables/c2_human_persona.csv",
+  "results/tables/ext1_human_persona.csv",
+  "results/tables/followup2_cells.csv",
+  "results/tables/q1b_mis_vocab.csv"
+ ],
  "versions": {
   "python": "3.13.5",
   "numpy": "2.5.4",
@@ -9,8 +16,10 @@
  },
  "analysis_scripts": {
   "scripts/c_neutral_prefix.py": "f8eb76b206a8d10f5b29e45b5eab2794c510e172642e6c7640525ea30e3fba51",
-  "scripts/corpus_scan.py": "094a44cfae2bdb4f30e419b8c592f38b0e0e54fef6b49d618452a8bce722e682",
+  "scripts/corpus_scan.py": "20c593af6404d66672285d4676c5a042b75fc7397da2ffb308c971c9e7b513d4",
   "scripts/e2e_fp32_analysis.py": "e09fc83c22708c05b0f893eee86e386e91c36d1c101accf1862de427ea1f9a83",
+  "scripts/followup2_analysis.py": "0056db810beaf0ff72746e5ef64de736f6bd956973874238db22c8cc598e9f6a",
+  "scripts/hand_coding_page.py": "3c30d08aec55326188216c420c36731e74cdc6d27719bc6724874e342f5ff544",
   "scripts/phase4_analysis.py": "f05a43342e0531f9137ea7d7d1ff4f5c46a2616529a6782638b5bce33e891c10",
   "scripts/phase5_analysis.py": "79d8a144b023e51d492b9e4ef0b9537e3b3dba779a123cf981f3672ae6483477",
   "scripts/q1q2_analysis.py": "c629a5af5ed43d5303f3415ff0666f3cc74bcf18e2dda215a7c7efb56dc07802",
@@ -22,7 +31,7 @@
   "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "src/aggregate.py": "9e5b189ab050d634e47705ef4fbc796bba4a996310ce7f6e8eef23bb08222f46",
   "src/data.py": "dab9adf7da5c59bad6d96e569dc94ba680eebf42fc97a926244a555f175e6ae4",
-  "src/hard_checks.py": "5abf8cb48a5066ebecd01ae8ff2009ecaa13c830786391620b2eba2985d5651d",
+  "src/hard_checks.py": "b047b32ced88fd19b301be2fbdac8f2d704537830d739d3b80508019f2956d1b",
   "src/label_audit.py": "e85a018e11b02b6b5344e02018e15c05261196599850fb3848d54a70cb16d3cb",
   "src/matrix.py": "0c99fc2e13629740a8c77e0847a9e0b449dad02976b179ba65fcdb4bc7235c22",
   "src/prompts.py": "d3afa251d53482a165aaf8d90304a737004e3676ed3e4a5125870035bf40725b",
@@ -31,24 +40,31 @@
   "src/smoke.py": "5c951e47525a0b1c210d62f210bfc301eee0c70e8ecae84c83474832bde974dc"
  },
  "manifests": {
+  "manifests/c2_human_persona.yaml": "7883cc027480f770c29231982db6ab7a069e48e72bd2f65e0bdb11a3befe1cd5",
   "manifests/c_neutral_prefix.yaml": "0648ddfaaaf240916472a63cf41b1cb1006674426d6c8245bbd9cfb8c78f8524",
+  "manifests/ext1_human_persona.yaml": "dcd1091e1da224d2cae21c28f127fff7444eebd14a767ee00cd91eebe308c41c",
   "manifests/phase4_base.yaml": "05ec5a5121791c86eb7c17897fc71b042fc591560e3f8f0303906fc0f89dd244",
   "manifests/phase5_framing.yaml": "fe619f5bba31bbda8d9697b8133246bfec19e35949e0c4b6f0c8bed25ac405c7",
   "manifests/q1_misaligned_label.yaml": "712feef5b6e11c013092041ba11a58f2366f9e3ff6bac03219c94bbf4cc86b85",
+  "manifests/q1b_mis_vocab.yaml": "1f40abcb6fb809f4d23a24e05106e4d01e81725b15bd68e0802fc5dabee2d2ec",
   "manifests/q2_hhh_assistant.yaml": "37b04df92f5e52cc3e302465bb8b93910c390333069a81d288543fd56af0d938"
  },
  "configs": {
-  "configs/framings.yaml": "815129d69dbb25c500d3e817b4b9899421daa2af0514363421f06af05c691143",
+  "configs/framings.yaml": "2f29f318041aa607050890856dd273a91805d67e159e9006b03762284840622b",
   "configs/models.yaml": "27f4664cf7c9965209534a82ce85614e168bff07fbc442e7f5e89f4e8710f9c0"
  },
  "tables": {
   "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "results/tables/base.csv": "3ff55b5113c689b6cbd529bc5f6af545581e4b18dbebf91fad9cf5f6ba6bf675",
+  "results/tables/c2_human_persona.csv": "a37cb820194b74f392a6d6b53b9f43794ba7e11399870090d876421ad1eacc93",
   "results/tables/c_neutral_prefix.csv": "8070cbab2c2beca60c9fffc94cf147e9749561ab8089c43414585818be4bdf05",
   "results/tables/corpus_augmentation.csv": "90dd986f8563720f50a1f7b1a8d4619965b4fc074d381fce9fa804416e27409e",
   "results/tables/corpus_dose_response.csv": "2518fe6573b3e305dd298231a7b21946de621c5cfbead7d3372ee67ce3a28f0f",
+  "results/tables/corpus_hand_coding.csv": "70aebbfb73de613ef8db6975b7803649defc0bd412bcad80c11d7f8a98e215ef",
   "results/tables/corpus_prevalence.csv": "12c56eb502eec934d8a243a3859dbe7d7aa580f15d5a4ff6b116dd7a0f0b401e",
   "results/tables/e2e_fp32head.csv": "0694a63195141d1dfc770bfdfb645730fdeec2247a8575ad1451eb9f76cd8176",
+  "results/tables/ext1_human_persona.csv": "a97c55657f8c2b88ae238ba925ca0b42d112e99b4628cbf9336b5981954605d0",
+  "results/tables/followup2_cells.csv": "213285309140f72a7137f37bb401256df1ab60c375073a92f0884e97184634ca",
   "results/tables/phase4_contrasts.csv": "0903c15bbaf360347343e0483f453cb9ea83fc0c43bc5571b9f744b0deee1cfe",
   "results/tables/phase4_diagnostics.csv": "b1b91be6725796647fa077f77d2aedeb0302a16ef6232fa1216524856655aad4",
   "results/tables/phase4_fig13.json": "910cf248eeb0b3e2f517b82aab21267c02fb15c2630b6d06ae167b5d4ef46a16",
@@ -57,6 +73,7 @@
   "results/tables/q1_breakdown.csv": "88e3fe8980281a4d4b6b902838212875febe0a4e27523ebfd7643ac6997387ea",
   "results/tables/q1_cells.csv": "5eef251b6bef320a053d53d056a80a58a85ac6a748d078669958916de51a09d0",
   "results/tables/q1_misaligned_label.csv": "3ddddd215375e384507ba8d41f4c06f3b04c7dbffc7d4df35a3b269acfc8d57c",
+  "results/tables/q1b_mis_vocab.csv": "359e0b626e1581554b5da64f129f7df5ade44f3617fb4469668c25a2428d6a8c",
   "results/tables/q2_cells.csv": "26f70dc7b02115054cb3d75e070e0f0a93646b119a985bc9e6a250ac79cd87d1",
   "results/tables/q2_hhh_assistant.csv": "f90161340529130d39e3c6b509b13c91a00e2941d391c921306a413cb74bfad2",
   "results/tables/sens_cluster_inference.csv": "b640300e28cf46239b7da6c1d1c1b93a27332960643380f6b70a289a3e3445b6",

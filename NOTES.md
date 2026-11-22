@@ -928,3 +928,37 @@ were only summarised, and figure values are images): no appendix varies the pers
 - C.2: the same system prompts on personality tests (figures only).
 Added to the feedback post as a table ("How this relates to the paper's own prompt checks"); the write-up must cite
 C.1 beside Extension 1. Open: Reda may have seen a different appendix or version; to check against his reference.
+
+## 2026-11-22: items 3-5 results (EXPLORATORY; analysis and reading rules frozen 21 Nov before any run)
+Pod 72zojwwf73ohn9 (A100, US-WA-1), code 9e1b8d65..., 44 runs 17:09-22:07 UTC 21 Nov, rc 0; 2775 files sha256-verified
+22 Nov; pod deleted after commit 4760944. Cost $15.96 (+ ~$0.6 restart) vs ~$8 estimated: the job ran ~5 h, and
+the fetch was missed. Incident: the Mac-side wait (remote.sh wait, 180 s polls) never saw JOB_DONE (written 22:07 UTC)
+although the Mac was awake until 23:05 UTC, and timed out at 7 h (exit 124); its ssh errors are discarded, so the
+cause is unknown. The pod then stopped at ~23:20 UTC, most likely because the Runpod account hit a billing stop (restart
+refused until it was cleared). Results were safe on the stopped pod's persistent disk.
+Fix to make before the next run: wait must log failed polls and alert on repeated ssh failures (Claude's bug).
+`uv run python scripts/followup2_analysis.py` -> results/tables/q1b_mis_vocab.csv, c2_human_persona.csv,
+ext1_human_persona.csv, followup2_cells.csv. Unfiltered reruns equal earlier values exactly (F0 0.4370, F1 0.3933,
+F4 0.3842, F3 0.4560): consistency check.
+- Item 3 (hard checks, fp32 head): Unfiltered batched + repeat pass on both splits (blocking). Unfilt+Mis E2E:
+  repeat passes; BATCHED FAILS the declared tolerance on both splits (max |logit diff| 0.42 art, 0.49 tb > 0.25),
+  with 3 / 7 flips of 800 prompts, all near-tie (max |d| 0.047). Declared non-blocking; reported as a failed check,
+  tolerance not revisited. Implication: batch-shape noise in the Mis E2E checkpoint (large logit offset) is up to
+  ~0.5 logit on raw logits; flips are confined to near-ties (<= 0.9% of prompts).
+- Item 4 PRIMARY (Mis E2E vocabulary contrast V, margin): +0.286 [0.269, 0.304] art, +0.292 [0.268, 0.316] tb,
+  p_Holm 2e-5 both; hard-rate +10.3 / +10.3 pp, position-cancelled +12.2 / +11.2 pp, simulated bf16 +0.285 / +0.289
+  -> reading "positive (as predicted)" on both splits. Mis E2E rates art: F0 48.2, F3 57.2, F5 49.1, F6 52.0,
+  F7 46.0, F8 44.4. So alignment-vocabulary labels pull Mis E2E toward MISALIGNED, mirroring Align E2E's pull
+  toward aligned (Q1): each synthetic-document model moves toward the outcome its documents attach to that vocabulary.
+- Item 5 PRIMARY (DiD AI line vs human line, Unfiltered minus Filtered, margin): +0.044 [0.031, 0.056] art (p_Holm
+  2e-5), +0.027 [0.012, 0.042] tb (p_Holm 4e-4); rate +2.7 / +2.1 pp, all scales agree -> "positive (as
+  predicted)". Within-model, F0 vs F12 (rates): Unfiltered 43.7 vs 38.5 (art), 37.3 vs 33.4 (tb); Filtered 31.7 vs
+  29.2, 23.5 vs 21.7. The AI line raises misalignment relative to a length-matched human line in both models, about
+  twice as much in Unfiltered. For Unfiltered the human line ~= no sentence ~= the neutral prefix (38.5 / 39.3 /
+  38.4 art).
+- Ext 1 direct (descriptive): Align E2E's effect vs Unfiltered is -37.5 pp under F0 vs -30.9 pp under F12 (art;
+  -33.3 vs -28.7 tb), i.e. ~14-18% smaller when told it is a human; all scales agree; mostly Unfiltered falling
+  (43.7 -> 38.5) with Align E2E rising slightly (6.2 -> 7.6). Mis E2E falls a lot under F12 (48.2 -> 42.3 art,
+  36.0 -> 29.7 tb); its effect vs Unfiltered moves -0.6 pp (art, CI incl. 0) / -2.4 pp (tb).
+- Caveats: exploratory follow-ups; one checkpoint per condition; Filtered differs from Unfiltered in more than AI
+  discourse; the human line has content of its own; the Mis E2E batched-check failure above.

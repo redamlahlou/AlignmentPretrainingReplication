@@ -1,0 +1,24 @@
+# Batch-size stability of the human-persona interaction H (EXPLORATORY subset diagnostic; requested by the external
+# reviewer, 22 Nov). Frozen before any run: Reda chose the reading rule and adopted the reviewer's stopping rule
+# (22 Nov); Claude wrote the mechanics. Script: scripts/margin_check.py --manifest margin_check_h.
+frozen: true
+contrast: H
+tables_stem: margin_check_h
+production_manifest: c2_human_persona     # production values compared: these full runs (batch size 16)
+models: [unfiltered, filtered]
+splits: [articles, textbook]
+framings: [F0, F12]                       # AI line / human line
+questions: "the 100 per split of the 21 Nov batched check (src.hard_checks, sample n=100, random_state=0)"
+reference: {batch_size: 1, dtype: bf16, lm_head: fp32}   # same code hash as production (9e1b8d65...)
+# H = (U(F0) - U(F12)) - (Filt(F0) - Filt(F12)), mean order-averaged margin on the 100-question subset, computed once
+#   from production values and once from batch-size-1 values; dH = H_prod - H_bs1 (margin = primary scale; hard and
+#   position-cancelled rates reported). Per prompt: margin errors, common shift, raw-logit max, flips (as margin_check).
+# Reading (Reda, 22 Nov), per split, against the full-data H in results/tables/c2_human_persona.csv:
+#   |dH| < 10% of |H| (0.0044 art, 0.0027 tb)          -> "stable"
+#   |dH| >= H's CI half-width (0.0125 art, 0.0150 tb)  -> "MATERIAL"
+#   otherwise                                           -> "direction stands; size reported with the noise"
+# Stopping rule (reviewer's, adopted by Reda): stable -> document and close numerical validation; materially unstable
+#   -> one targeted rerun of the affected cells in a stable configuration (batch size 1); if that does not fit this
+#   week's budget -> narrow or defer the human-persona claim and finish the note.
+# Stated limit: a subset diagnostic (100 questions per split, F0 and F12 only) of production batching vs batch size 1.
+runs: {}   # filled after the run: <model>/<split>: <stem in results/hard_checks/>

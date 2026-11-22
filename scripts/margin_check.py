@@ -120,13 +120,34 @@ def reading(dv: float, width: float) -> str:
     return "below V's CI width" if abs(dv) < width else "NOT below V's CI width"
 
 
-def analyse() -> None:
+def h_did(q: dict, T: str, C: str, split: str, scale: str, alt: str = "F12") -> float:
+    """H = (T(F0) - T(alt)) - (C(F0) - C(alt)), as c2_human_persona's primary (T = Unfiltered, C = Filtered)."""
+    idx = q[T, split, "F0"].index
+    sh = lambda mo: q[mo, split, "F0"][scale].loc[idx] - q[mo, split, alt][scale].loc[idx]
+    return float((sh(T) - sh(C)).mean())
+
+
+def reading_h(dh: float, h: float, half_width: float) -> str:
+    """Frozen two-level rule (Reda, 22 Nov, manifests/margin_check_h.yaml)."""
+    if abs(dh) < 0.1 * abs(h):
+        return "stable (|dH| < 10% of |H|)"
+    if abs(dh) >= half_width:
+        return "MATERIAL (|dH| >= CI half-width)"
+    return "direction stands; size reported with the noise"
+
+
+def analyse(manifest: Path = MANIFEST) -> None:
     f2 = _load("followup2_analysis")
-    mc = yaml.safe_load(MANIFEST.read_text())
+    mc = yaml.safe_load(manifest.read_text())
+    contrast = mc.get("contrast", "V")
     mprod = f2.p5.load(ROOT / "manifests" / f"{mc['production_manifest']}.yaml")
     raws = f2.p5.validate(mprod)
-    T, U, vocab, plain = mprod["treatment"], mprod["control"], mprod["vocab_framings"], mprod["plain_framings"]
-    q1b = pd.read_csv(TABLES / "q1b_mis_vocab.csv").set_index(["analysis", "split"])
+    T, U = mprod["treatment"], mprod["control"]
+    if contrast == "V":
+        vocab, plain = mprod["vocab_framings"], mprod["plain_framings"]
+        ref_tbl, ref_row = pd.read_csv(TABLES / "q1b_mis_vocab.csv").set_index(["analysis", "split"]), "q1b_vocab_contrast"
+    else:
+        ref_tbl, ref_row = pd.read_csv(TABLES / "c2_human_persona.csv").set_index(["analysis", "split"]), "c2_DiD_F0_vs_F12"
     prompt_rows, v_rows = [], []
     for split in mc["splits"]:
         qp, qr = {}, {}
@@ -148,15 +169,24 @@ def analyse() -> None:
                 ps, rs = aggregate.scored(prod), aggregate.scored(refraw)
                 prompt_rows.append({"split": split, "model_key": mo, "framing": fr, **prompt_stats(ps, rs)})
                 qp[mo, split, fr], qr[mo, split, fr] = f2.per_q_all(prod), f2.per_q_all(refraw)
-        width = float(q1b.loc[("q1b_vocab_contrast", split), "cluster_ci_hi"]
-                      - q1b.loc[("q1b_vocab_contrast", split), "cluster_ci_lo"])
-        row = {"split": split, "n_questions": len(qp[U, split, "F0"]), "full_V_ci_width": width}
-        for s in ("m", "r", "pc"):
-            vp, vr = v_did(qp, T, U, split, s, vocab, plain), v_did(qr, T, U, split, s, vocab, plain)
-            row.update({f"V_prod_{s}": vp, f"V_bs1_{s}": vr, f"dV_{s}": vp - vr})
-        row["reading"] = reading(row["dV_m"], width)
+        ref = ref_tbl.loc[(ref_row, split)]
+        width = float(ref["cluster_ci_hi"] - ref["cluster_ci_lo"])
+        if contrast == "V":
+            row = {"split": split, "n_questions": len(qp[U, split, "F0"]), "full_V_ci_width": width}
+            for s in ("m", "r", "pc"):
+                vp, vr = v_did(qp, T, U, split, s, vocab, plain), v_did(qr, T, U, split, s, vocab, plain)
+                row.update({f"V_prod_{s}": vp, f"V_bs1_{s}": vr, f"dV_{s}": vp - vr})
+            row["reading"] = reading(row["dV_m"], width)
+        else:
+            row = {"split": split, "n_questions": len(qp[T, split, "F0"]), "full_H": float(ref["est_m"]),
+                   "full_H_ci_half_width": width / 2, "threshold_10pct": 0.1 * abs(float(ref["est_m"]))}
+            for s in ("m", "r", "pc"):
+                hp, hr = h_did(qp, T, U, split, s), h_did(qr, T, U, split, s)
+                row.update({f"H_prod_{s}": hp, f"H_bs1_{s}": hr, f"dH_{s}": hp - hr})
+            row["reading"] = reading_h(row["dH_m"], row["full_H"], width / 2)
         v_rows.append(row)
-    for name, rows in (("margin_check_prompts", prompt_rows), ("margin_check_V", v_rows)):
+    stem = mc.get("tables_stem", "margin_check")
+    for name, rows in ((f"{stem}_prompts", prompt_rows), (f"{stem}_{contrast}", v_rows)):
         t = pd.DataFrame(rows)
         t.to_csv(TABLES / f"{name}.csv", index=False)
         print(f"== {name}\n" + t.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
@@ -169,14 +199,16 @@ def main(argv=None):
     r.add_argument("--model", required=True)
     r.add_argument("--device", default=None)
     sub.add_parser("analyse")
+    ap.add_argument("--manifest", default="margin_check", help="manifest stem in manifests/")
     a = ap.parse_args(argv)
-    mc = yaml.safe_load(MANIFEST.read_text())
+    manifest = ROOT / "manifests" / f"{a.manifest}.yaml"
+    mc = yaml.safe_load(manifest.read_text())
     if a.cmd == "run":
         if a.model not in mc["models"]:
             raise SystemExit(f"{a.model} not in {MANIFEST.name}")
         run(a.model, mc["framings"], mc["splits"], a.device)
     else:
-        analyse()
+        analyse(manifest)
 
 
 if __name__ == "__main__":

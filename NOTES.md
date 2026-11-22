@@ -1206,3 +1206,14 @@ F2 interaction vs the separate Q2 Mis E2E contrast named apart; both new primari
 three-model V + full Mis E2E label table; margin-check outcome; audit scope (up to 21 Nov); cost ~$68 (was $47 / $64);
 "untrained" baseline -> baseline.
 - 2026-11-22 (later): Reda handled the working-note cards himself and approved all 20 report cards; Claude accepted them (report rev 123, no open suggestions).
+
+## 2026-11-22 (evening): human-persona batching check frozen before any run (reviewer's last request; Reda's rule)
+manifests/margin_check_h.yaml, scripts/margin_check.py --manifest margin_check_h, job scripts/pod/jobs/followup4.sh
+(code hash unchanged, 9e1b8d65). Unfiltered + Filtered x F0/F12, the 100-question hard-check subset per split, batch
+size 1 vs the production c2_human_persona values; H = (U_AI - U_human) - (F_AI - F_human) on the mean margin.
+Reading (Reda): |dH| < 10% of |H| (0.0044 art / 0.0027 tb) = stable; |dH| >= CI half-width (0.0125 / 0.0150) =
+material; in between = direction stands, size reported with the noise. Stopping rule (reviewer's, adopted by Reda):
+stable -> document and close numerical validation; material -> one targeted batch-size-1 rerun; over budget -> narrow or
+defer the claim. Also from the reviewer: close the Mis E2E check at its current scope and word it as a bounded
+subset observation (dV 0.0004 / 0.0009 on 100 questions per split), not "does not affect this result".
+Est. ~35 min on one A100 (~$1.30).

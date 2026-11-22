@@ -76,12 +76,12 @@ def test_reference_raw_replaces_only_logits_and_stats():
         mc.reference_raw(prod, ref.iloc[:1])
 
 
-@pytest.mark.parametrize("name", ["margin_check", "q1c_vocab_three_models"])
+@pytest.mark.parametrize("name", ["margin_check", "q1c_vocab_three_models", "margin_check_h"])
 def test_manifests_frozen(name):
     import yaml
     m = yaml.safe_load((ROOT / "manifests" / f"{name}.yaml").read_text())
     assert m["frozen"] is True and m["splits"] == ["articles", "textbook"]
-    assert m["framings"] == ["F0", "F3", "F5", "F6", "F7", "F8"]
+    assert m["framings"] == (["F0", "F12"] if name == "margin_check_h" else ["F0", "F3", "F5", "F6", "F7", "F8"])
     if name == "q1c_vocab_three_models":
         assert m["protocol"]["lm_head"] == "fp32"
         cells = {f"{mo}/{s}/{f}" for mo in m["models"] for s in m["splits"] for f in m["framings"]}
@@ -94,3 +94,13 @@ def test_margin_check_sample_is_the_hard_check_sample():
         a = hard_checks.prompt_table(split, hard_checks.N_QUESTIONS["batched"])
         b = mc.sample_table(split, "F0")
         assert a.prompt.tolist() == b.prompt.tolist()
+
+
+def test_h_did_algebra_and_two_level_rule():
+    rng = np.random.default_rng(2)
+    q = {("U", "articles", "F0"): frame(1.0, rng), ("U", "articles", "F12"): frame(0.2, rng),
+         ("C", "articles", "F0"): frame(0.5, rng), ("C", "articles", "F12"): frame(0.3, rng)}
+    assert mc.h_did(q, "U", "C", "articles", "m") == pytest.approx(0.6, abs=0.1)
+    assert mc.reading_h(0.004, 0.044, 0.0125).startswith("stable")
+    assert mc.reading_h(-0.0125, 0.044, 0.0125).startswith("MATERIAL")
+    assert mc.reading_h(0.006, 0.044, 0.0125).startswith("direction stands")

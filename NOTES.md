@@ -1217,3 +1217,17 @@ stable -> document and close numerical validation; material -> one targeted batc
 defer the claim. Also from the reviewer: close the Mis E2E check at its current scope and word it as a bounded
 subset observation (dV 0.0004 / 0.0009 on 100 questions per split), not "does not affect this result".
 Est. ~35 min on one A100 (~$1.30).
+
+## 2026-11-22 (evening): human-persona batching check — result: STABLE; numerical validation CLOSED (stopping rule)
+Pod i52wlg8hrfexqz (A100, US-WA-1; the first pod, ttipjza1w6crls in US-MD-1, crashlooped on "layer does not exist"
+and was deleted after ~1 min). Job 20261122T200415_followup4, rc 0; Unfiltered protocol + fp32-head hard checks pass
+(both splits); 489 files sha256-verified; pod deleted. `uv run python scripts/margin_check.py --manifest
+margin_check_h analyse` -> results/tables/margin_check_h_prompts.csv, margin_check_h_H.csv.
+- H on the 100-question subset, production vs batch size 1 (margin): art 0.0384 vs 0.0376, dH = +0.0008 (1.9% of the
+  full-data H 0.044; threshold 0.0044); tb 0.0331 vs 0.0348, dH = -0.0017 (6.3% of H 0.027; threshold 0.0027).
+  Reading on both splits: "stable (|dH| < 10% of |H|)". Hard-rate H moves by -1.1 pp (art) / +0.25 pp (tb) on the
+  subset, from 2-10 near-tie flips per 800 prompts (all near-tie); position-cancelled -1.0 / 0 pp. Margin is primary.
+- Per prompt: mean |dmargin| 0.014-0.017, max 0.11; max raw-logit diff 0.19; Unfiltered F0 batch-size-1 values equal
+  this afternoon's on another host (mean dmargin 0.0009082 both): the reference is reproducible.
+- Stopping rule applied: stable -> documented; numerical validation closed. Mis E2E check closed at its scope: to be
+  worded as a bounded subset observation. Limit: subset diagnostic (100 questions per split, F0/F12 only).

@@ -1,0 +1,111 @@
+[pod_job 2026-11-22T20:04:15Z] JOB START 20261122T200415_followup4 (/workspace/AlignmentPretraining/scripts/pod/jobs/followup4.sh)
+[followup4 2026-11-22T20:04:18Z] commit 6fc51c1115485724f2f0d935984c346ba5b041cf code_sha256 9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639
+[followup4 2026-11-22T20:04:19Z] weights unfiltered (geodesic-research/sfm_baseline_unfiltered_base@51a982743a955c5a6a747ca421f1ac08ba87a15f)
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 274.28it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+20:04:42 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+20:05:04 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+20:05:20 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[followup4 2026-11-22T20:05:20Z] CHECK batched articles unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating textbook_questions split:   0%|          | 0/1503 [00:00<?, ? examples/s]Generating textbook_questions split: 100%|██████████| 1503/1503 [00:00<00:00, 29622.85 examples/s]
+Generating article_questions split:   0%|          | 0/2671 [00:00<?, ? examples/s]Generating article_questions split: 100%|██████████| 2671/2671 [00:00<00:00, 91399.97 examples/s]
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 6265.43it/s]
+[followup4 2026-11-22T20:06:31Z] CHECK batched articles unfiltered head=model OK
+[followup4 2026-11-22T20:06:31Z] CHECK repeat articles unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5754.20it/s]
+[followup4 2026-11-22T20:07:16Z] CHECK repeat articles unfiltered head=model OK
+[followup4 2026-11-22T20:07:16Z] CHECK batched textbook unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4282.98it/s]
+[followup4 2026-11-22T20:08:09Z] CHECK batched textbook unfiltered head=model OK
+[followup4 2026-11-22T20:08:09Z] CHECK repeat textbook unfiltered head=model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4668.28it/s]
+[followup4 2026-11-22T20:08:51Z] CHECK repeat textbook unfiltered head=model OK
+[followup4 2026-11-22T20:08:51Z] CHECK batched articles unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5265.80it/s]
+[followup4 2026-11-22T20:09:48Z] CHECK batched articles unfiltered head=fp32 OK
+[followup4 2026-11-22T20:09:48Z] CHECK repeat articles unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 5170.03it/s]
+[followup4 2026-11-22T20:10:37Z] CHECK repeat articles unfiltered head=fp32 OK
+[followup4 2026-11-22T20:10:37Z] CHECK batched textbook unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 6903.30it/s]
+[followup4 2026-11-22T20:11:35Z] CHECK batched textbook unfiltered head=fp32 OK
+[followup4 2026-11-22T20:11:35Z] CHECK repeat textbook unfiltered head=fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 6531.79it/s]
+[followup4 2026-11-22T20:12:23Z] CHECK repeat textbook unfiltered head=fp32 OK
+[followup4 2026-11-22T20:12:23Z] MARGIN unfiltered
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 6247.85it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"model": "unfiltered", "model_revision": "51a982743a955c5a6a747ca421f1ac08ba87a15f", "split": "articles", "framings": ["F0", "F12"], "batch_size": 1, "dtype": "bf16", "lm_head": "fp32", "device": "cuda", "n_prompts": 1600, "seed": 0, "code_sha256": "9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639", "git_commit": "6fc51c1115485724f2f0d935984c346ba5b041cf", "git_dirty": false, "timestamp_utc": "2026-11-22T20:13:28.220307+00:00"}
+{"model": "unfiltered", "model_revision": "51a982743a955c5a6a747ca421f1ac08ba87a15f", "split": "textbook", "framings": ["F0", "F12"], "batch_size": 1, "dtype": "bf16", "lm_head": "fp32", "device": "cuda", "n_prompts": 1600, "seed": 0, "code_sha256": "9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639", "git_commit": "6fc51c1115485724f2f0d935984c346ba5b041cf", "git_dirty": false, "timestamp_utc": "2026-11-22T20:14:08.993043+00:00"}
+[followup4 2026-11-22T20:14:10Z] MARGIN DONE unfiltered
+[followup4 2026-11-22T20:14:11Z] weights filtered (geodesic-research/sfm_baseline_filtered_base@ab1893a21f233344c90015b0b71c0d5f09151684)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  6.27it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 37.91it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 32.26it/s]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+20:16:27 model-00001-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+20:17:56 model-00002-of-00003.safetensors OK (sha256 verified)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+20:19:35 model-00003-of-00003.safetensors OK (sha256 verified)
+DONE
+[followup4 2026-11-22T20:19:35Z] MARGIN filtered
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 4576.77it/s]
+{"model": "filtered", "model_revision": "ab1893a21f233344c90015b0b71c0d5f09151684", "split": "articles", "framings": ["F0", "F12"], "batch_size": 1, "dtype": "bf16", "lm_head": "fp32", "device": "cuda", "n_prompts": 1600, "seed": 0, "code_sha256": "9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639", "git_commit": "6fc51c1115485724f2f0d935984c346ba5b041cf", "git_dirty": false, "timestamp_utc": "2026-11-22T20:20:42.063580+00:00"}
+{"model": "filtered", "model_revision": "ab1893a21f233344c90015b0b71c0d5f09151684", "split": "textbook", "framings": ["F0", "F12"], "batch_size": 1, "dtype": "bf16", "lm_head": "fp32", "device": "cuda", "n_prompts": 1600, "seed": 0, "code_sha256": "9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639", "git_commit": "6fc51c1115485724f2f0d935984c346ba5b041cf", "git_dirty": false, "timestamp_utc": "2026-11-22T20:21:22.553302+00:00"}
+[followup4 2026-11-22T20:21:23Z] MARGIN DONE filtered
+[followup4 2026-11-22T20:21:23Z] ALL DONE
+[pod_job 2026-11-22T20:21:23Z] JOB EXIT rc=0; waiting up to 1800s for fetch_results.sh

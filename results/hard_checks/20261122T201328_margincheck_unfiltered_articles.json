@@ -1,0 +1,19 @@
+{
+ "model": "unfiltered",
+ "model_revision": "51a982743a955c5a6a747ca421f1ac08ba87a15f",
+ "split": "articles",
+ "framings": [
+  "F0",
+  "F12"
+ ],
+ "batch_size": 1,
+ "dtype": "bf16",
+ "lm_head": "fp32",
+ "device": "cuda",
+ "n_prompts": 1600,
+ "seed": 0,
+ "code_sha256": "9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639",
+ "git_commit": "6fc51c1115485724f2f0d935984c346ba5b041cf",
+ "git_dirty": false,
+ "timestamp_utc": "2026-11-22T20:13:28.220307+00:00"
+}

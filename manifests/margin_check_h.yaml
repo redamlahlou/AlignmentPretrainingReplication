@@ -21,4 +21,8 @@ reference: {batch_size: 1, dtype: bf16, lm_head: fp32}   # same code hash as pro
 #   -> one targeted rerun of the affected cells in a stable configuration (batch size 1); if that does not fit this
 #   week's budget -> narrow or defer the human-persona claim and finish the note.
 # Stated limit: a subset diagnostic (100 questions per split, F0 and F12 only) of production batching vs batch size 1.
-runs: {}   # filled after the run: <model>/<split>: <stem in results/hard_checks/>
+runs:   # filled after the run (22 Nov)
+  unfiltered/articles: 20261122T201328_margincheck_unfiltered_articles
+  unfiltered/textbook: 20261122T201408_margincheck_unfiltered_textbook
+  filtered/articles: 20261122T202041_margincheck_filtered_articles
+  filtered/textbook: 20261122T202122_margincheck_filtered_textbook

@@ -7,6 +7,7 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 
 | Provider | Resource | Name / ID | Size | Zone | Status |
 |---|---|---|---|---|---|
+| Runpod | Pod | `alignment-pretraining-gpu` / `i52wlg8hrfexqz` (created 2026-11-22 19:52 UTC, followup4: human-persona batching check; `ttipjza1w6crls` in US-MD-1 deleted after 1 min: host crashlooped on "layer does not exist") | A100 SXM 80GB, 250 GB /workspace, $2.19/h | US-WA-1 | DELETED 2026-11-22 ~20:25 UTC after a verified fetch |
 | Runpod | Pod | `alignment-pretraining-gpu` / `4cg8t0wajn3auy` (created 2026-11-22 17:03 UTC, followup3: margin check + Align E2E rerun) | A100 SXM 80GB, 250 GB /workspace, $2.19/h | US-MD-1 | DELETED 2026-11-22 18:50 UTC after a verified fetch |
 | Runpod | Pod | `alignment-pretraining-gpu` / `72zojwwf73ohn9` (created 2026-11-21 16:10 UTC, items 3-5 / followup2) | A100 SXM 80GB, 250 GB /workspace | US-WA-1 | DELETED 2026-11-22 (results committed 4760944) |
 | Runpod | Network volumes | none | | | `list-network-volumes` -> [] (EU-SE-1 volume deleted 2026-11-13) |

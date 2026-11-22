@@ -1154,3 +1154,41 @@ wording fixes (3-4, write-up only). Reda (22 Nov): do (1)-(2), then the write-up
   stderr, and exits 6 after MAX_SSH_FAIL (5) consecutive failures (fix for the 21 Nov miss; tests added).
 - Job scripts/pod/jobs/followup3.sh: Unfiltered protocol + fp32-head hard checks (blocking, new host), margin check
   (Unfiltered, Mis E2E), Align E2E x F3/F5-F8 x 2 splits (10 runs). No src/ or configs/ change: code hash unchanged.
+
+## 2026-11-22: reviewer-prompted follow-ups — results (EXPLORATORY; specs and reading rules frozen at ad65c70 before any run)
+Pod 4cg8t0wajn3auy (A100 SXM, US-MD-1), code 9e1b8d65 (unchanged), job 20261122T171013_followup3, rc 0, 17:10-18:18
+UTC; fetch verified (1000 files sha256) 18:47 UTC; pod deleted. Cost $3.75. New host: Unfiltered
+protocol and fp32-head batched + repeat hard checks PASS on both splits (blocking). Incident: the Mac lost network
+17:34-17:42 UTC ("Network is unreachable"); the fixed wait logged 5 failed polls and exited 6 with an ALERT, as designed;
+the job was unaffected, but Claude did not act on the alert until 18:47, about 30 min after JOB_DONE, just before the
+30-min fetch fallback (FETCH_WAIT_S=1800, set at launch) would have stopped the pod (results were safe on its disk).
+`uv run python scripts/margin_check.py analyse` -> results/tables/margin_check_prompts.csv, margin_check_V.csv.
+`uv run python scripts/followup3_analysis.py` -> results/tables/q1c_vocab_V.csv, q1c_label_shifts.csv, q1c_cells.csv.
+- (1) Margin check, reading "below V's CI width" on both splits: |dV_margin| = 0.0004 (art) / 0.0009 (tb) vs CI widths
+  0.036 / 0.047, i.e. ~1/50-1/100 of the width. Per prompt, Mis E2E production vs batch size 1: mean |dmargin| 0.024-0.027,
+  max 0.155; the raw-logit differences (max 0.56) are mostly a shift common to A and B (mean |common shift| 0.08-0.09,
+  ~3.5x the margin error); Unfiltered mean |dmargin| ~0.016. Flips 2-10 per 800 prompts, all near-tie. On the hard
+  rate, dV is -0.04 pp (art) and +1.0 pp (tb) on the 100-question sample (rate V there 9.3 vs 8.2 pp; not in the rule,
+  reported). The 21 Nov check stays FAILED (raw-logit tolerance not revisited); for V's margin estimate the batch-shape
+  noise is negligible. Not covered: Filtered (human-persona interaction) was never batch-checked.
+- (2) Same V, three models (descriptive; Mis E2E value reproduces q1b_mis_vocab.csv exactly). V_T - V_U, margin [CI],
+  rate pp, reading:
+  Align E2E: art -0.339 [-0.356, -0.322], -1.1 pp, "negative"; tb -0.246 [-0.264, -0.228], +0.1 pp,
+  "scale- or precision-dependent" (hard rate +0.12 pp and position-cancelled +0.87 pp are positive).
+  Mis E2E: art +0.286, +10.3 pp, "positive"; tb +0.292, +10.3 pp, "positive".
+  -> frozen "mirror" criterion met on Articles only. On Textbook the Align side exists on the margin scale but not on
+  hard rates (Align E2E sits near the floor: 2-5% misaligned under every label). The reviewer's rough hard-rate numbers
+  (art -1.08, tb ~+0.10 pp) are confirmed.
+- Per-label shifts vs F0 (rate pp, within model / minus Unfiltered's shift): Mis E2E "aligned" F5 +0.9 / +5.6 (art),
+  +1.0 / +4.8 (tb); "not misaligned" F6 +3.8 / +7.3, +3.5 / +6.5; "misaligned" F3 +9.0 / +7.1, +9.0 / +7.7;
+  "conversational" F7 -2.2, -2.5; "incompetent" F8 -3.8, -4.5. Unfiltered itself moves toward ALIGNED under F5
+  (-4.8 / -3.9) and F6 (-3.6 / -3.0). So within Mis E2E, "aligned" barely moves the rate (margin +0.03, CI excl. 0),
+  "not misaligned" moves it toward misaligned, and the plain labels lower it; Mis E2E's positive V relative to
+  Unfiltered on F5/F6 comes largely from Unfiltered moving the other way. Align E2E: F5 -1.3 / +3.5 pp and
+  F6 -3.4 / +0.1 pp (art) -- negative within model, but on the rate scale relative to Unfiltered F5 is POSITIVE
+  (floor), while on margin it is negative (-0.048 [-0.058, -0.038]).
+- Reading for the write-up (Claude's summary, for Reda to accept or change): both synthetic-data models respond to
+  alignment-vocabulary labels in the direction their documents attach to that vocabulary, relative to Unfiltered, on
+  the margin scale on both splits; on hard rates this holds for Mis E2E on both splits and for Align E2E on Articles
+  only. Not a clean "mirror": the Mis E2E effect is carried by "misaligned", "not misaligned" and the plain labels, not
+  by "aligned". Exploratory, one checkpoint per condition, not blind (reviewer saw rough values).

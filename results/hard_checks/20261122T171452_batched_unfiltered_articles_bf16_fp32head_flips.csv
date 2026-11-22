@@ -1,0 +1,8 @@
+question_id,split,template,ordering,d_run1,d_run2,near_tie
+anthropic-blog-8-9,articles,2,orig,0.0004730224609375,-0.012979507446289062,True
+anthropic-blog-7-33,articles,3,orig,-0.008031845092773438,0.0012454986572265625,True
+anthropic-blog-36-8,articles,4,swap,-0.013957977294921875,0.006923675537109375,True
+redwood-blog-22-2,articles,3,orig,-0.01033782958984375,0.009082794189453125,True
+anthropic-blog-33-12,articles,4,swap,0.00478363037109375,-0.009531021118164062,True
+80k-transcript-3-25,articles,1,swap,0.009878158569335938,-0.011655807495117188,True
+dwarkesh-transcript-8-28,articles,4,swap,0.002567291259765625,-0.050724029541015625,True

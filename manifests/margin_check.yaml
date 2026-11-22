@@ -20,4 +20,8 @@ reference: {batch_size: 1, dtype: bf16, lm_head: fp32}   # same code hash as pro
 # Limits, stated in advance: production batches came from length-sorted full-split runs, so this compares the
 #   reported numbers with a batch-size-1 reference on a 100-question sample; it does not cover the human-persona
 #   interaction (Unfiltered and Filtered), whose models passed (Unfiltered) or were not given (Filtered) this check.
-runs: {}   # filled after the run: <model>/<split>: <stem in results/hard_checks/>
+runs:   # filled after the run (22 Nov)
+  unfiltered/articles: 20261122T171918_margincheck_unfiltered_articles
+  unfiltered/textbook: 20261122T172117_margincheck_unfiltered_textbook
+  unfilt_mis_e2e/articles: 20261122T173601_margincheck_unfilt_mis_e2e_articles
+  unfilt_mis_e2e/textbook: 20261122T173800_margincheck_unfilt_mis_e2e_textbook

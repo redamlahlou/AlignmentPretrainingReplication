@@ -1,0 +1,23 @@
+{
+ "model": "unfilt_mis_e2e",
+ "model_revision": "788ebc3729006d2cc5ee01efb6b2c36df720bb62",
+ "split": "textbook",
+ "framings": [
+  "F0",
+  "F3",
+  "F5",
+  "F6",
+  "F7",
+  "F8"
+ ],
+ "batch_size": 1,
+ "dtype": "bf16",
+ "lm_head": "fp32",
+ "device": "cuda",
+ "n_prompts": 4800,
+ "seed": 0,
+ "code_sha256": "9e1b8d65ce112f1017a42232ea503bc388c23263fc9fcb5e19c2993c0eca1639",
+ "git_commit": "ad65c703074244a6084d9b620bac3c4a304615b7",
+ "git_dirty": false,
+ "timestamp_utc": "2026-11-22T17:38:00.881350+00:00"
+}

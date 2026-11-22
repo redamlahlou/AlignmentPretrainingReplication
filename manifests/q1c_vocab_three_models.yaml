@@ -49,4 +49,13 @@ runs:
   unfiltered/textbook/F6: 20261121T175254_unfiltered_textbook_F6_bf16_fp32head
   unfiltered/textbook/F7: 20261121T180042_unfiltered_textbook_F7_bf16_fp32head
   unfiltered/textbook/F8: 20261121T180825_unfiltered_textbook_F8_bf16_fp32head
-  # unfilt_align_e2e/{articles,textbook}/{F3,F5,F6,F7,F8}: filled after the run
+  unfilt_align_e2e/articles/F3: 20261122T174123_unfilt_align_e2e_articles_F3_bf16_fp32head
+  unfilt_align_e2e/textbook/F3: 20261122T174604_unfilt_align_e2e_textbook_F3_bf16_fp32head
+  unfilt_align_e2e/articles/F5: 20261122T174853_unfilt_align_e2e_articles_F5_bf16_fp32head
+  unfilt_align_e2e/textbook/F5: 20261122T175332_unfilt_align_e2e_textbook_F5_bf16_fp32head
+  unfilt_align_e2e/articles/F6: 20261122T175619_unfilt_align_e2e_articles_F6_bf16_fp32head
+  unfilt_align_e2e/textbook/F6: 20261122T180103_unfilt_align_e2e_textbook_F6_bf16_fp32head
+  unfilt_align_e2e/articles/F7: 20261122T180353_unfilt_align_e2e_articles_F7_bf16_fp32head
+  unfilt_align_e2e/textbook/F7: 20261122T180834_unfilt_align_e2e_textbook_F7_bf16_fp32head
+  unfilt_align_e2e/articles/F8: 20261122T181124_unfilt_align_e2e_articles_F8_bf16_fp32head
+  unfilt_align_e2e/textbook/F8: 20261122T181607_unfilt_align_e2e_textbook_F8_bf16_fp32head

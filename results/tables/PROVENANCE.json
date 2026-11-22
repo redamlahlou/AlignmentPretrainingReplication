@@ -1,14 +1,7 @@
 {
- "written_utc": "2026-11-22T02:21:22Z",
- "git_commit": "47609445c8a21b674fe91dd2ab6b40023b0df007",
- "git_dirty_paths": [
-  "NFRA.md",
-  "NOTES.md",
-  "results/tables/c2_human_persona.csv",
-  "results/tables/ext1_human_persona.csv",
-  "results/tables/followup2_cells.csv",
-  "results/tables/q1b_mis_vocab.csv"
- ],
+ "written_utc": "2026-11-22T02:21:30Z",
+ "git_commit": "48ac0a294e9cbffb6f2519826fdd2f141c375ae9",
+ "git_dirty_paths": [],
  "versions": {
   "python": "3.13.5",
   "numpy": "2.5.4",

@@ -1238,3 +1238,13 @@ margin_check_h analyse` -> results/tables/margin_check_h_prompts.csv, margin_che
 Claude Doc PRw9gA65Drbf5gaJe52E2U "Write-up claims list": 26 claims (R1-R6 reproduction, E1-E6 Extension 1, X1-X8
 exploratory, M1-M6 measurement) + a "Not claimed" list. Numbers taken from the result tables and NOTES as logged; each is
 to be re-checked against its table when the prose is drafted. Nothing outside the agreed list goes into the post.
+
+## 2026-11-24: headline reframed to the AI-vs-human persona result (Reda), laid as SUGGESTIONS
+Reda: "our main result should actually be the AI vs human comparison and how it interacts with unfiltered vs
+filtered". Claude laid suggestion cards, none accepted yet. Report (Dgp9nf1hahEZ6ySGMGKK9U): 2 cards (Summary
+paragraph leads with the c2 DiD, labelled exploratory, and the frozen Ext 1 primary is named as such; a new
+"Main finding" bullet in the summary list). Working note (X8bJWBpuoFtFfNSas7vVkf): 4 cards (new TL;DR "Our main
+finding" bullet; "Our question" -> "Our planned test"; the "Update, 22 Nov" paragraph is deleted because the new
+bullet covers it; the "New results" heading becomes "Main result"). Numbers are from results/tables/c2_human_persona.csv
+(rate DiD +2.7 / +2.1 pp; margin +0.044 / +0.027). The wording stays bounded: interaction with training history,
+mechanism unresolved, exploratory (added after the Phase 5 results).

@@ -1248,3 +1248,4 @@ finding" bullet; "Our question" -> "Our planned test"; the "Update, 22 Nov" para
 bullet covers it; the "New results" heading becomes "Main result"). Numbers are from results/tables/c2_human_persona.csv
 (rate DiD +2.7 / +2.1 pp; margin +0.044 / +0.027). The wording stays bounded: interaction with training history,
 mechanism unresolved, exploratory (added after the Phase 5 results).
+- 2026-11-24 (later): Reda accepted all 6 cards (report 2, working note 4).

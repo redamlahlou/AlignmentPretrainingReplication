@@ -186,6 +186,19 @@ def test_stop_refuses_without_key(env):
     assert ".rp_key" in (env["ws"] / "STOP_FAILED").read_text()
 
 
+def test_stop_accepts_key_from_secret_env(env):
+    """RP_STOP_KEY (a Runpod secret injected at pod creation) replaces the .rp_key file."""
+    e = {k: v for k, v in env["env"].items() if k != "STOP_CMD"}
+    job = write_job(env, "true\n")
+    p = subprocess.Popen(
+        ["bash", str(POD_JOB), str(job)],
+        env={**e, "FETCH_WAIT_S": "0", "RUNPOD_POD_ID": "", "RP_STOP_KEY": "dummy"},
+    )
+    assert p.wait(timeout=20) == 3
+    msg = (env["ws"] / "STOP_FAILED").read_text()
+    assert "no key" not in msg and "RUNPOD_POD_ID" in msg  # got past the key check
+
+
 # --- scripts/pod/remote.sh: launch must return promptly; wait must end on a sentinel file ---
 
 REMOTE = ROOT / "scripts" / "pod" / "remote.sh"

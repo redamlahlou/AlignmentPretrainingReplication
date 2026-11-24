@@ -15,7 +15,8 @@
 #      $WS/STOPPED_UNFETCHED and stop anyway, so the GPU doesn't bill indefinitely. Results then
 #      stay on the pod's volume disk; recovering them may need a zero-GPU start from the console.
 # `touch $WS/NO_AUTOSTOP` at any time disables the stop. One job at a time (lock directory).
-# The stop uses Reda's API key in $WS/.rp_key (never printed). It needs an HTTP 2xx; otherwise it
+# The stop uses Reda's API key (never printed): the pod env var RP_STOP_KEY, set at pod creation to
+# {{ RUNPOD_SECRET_rp_stop_key }} (Runpod secret), or else the file $WS/.rp_key. It needs an HTTP 2xx; otherwise it
 # retries STOP_TRIES times with doubling backoff, then writes $WS/STOP_FAILED and exits 3, so the
 # pod is visibly still billing (check: `cat /workspace/STOP_FAILED`, or the Runpod console).
 set -u
@@ -40,11 +41,18 @@ fi
 trap 'rmdir "$WS/JOB_LOCK" 2>/dev/null' EXIT
 rm -f "$WS/JOB_DONE" "$WS/JOB_RC" "$WS/FETCHED" "$WS/STOPPED_UNFETCHED" "$WS/STOP_FAILED"
 
+# The key from the pod env (ssh sessions may not inherit it, so also PID 1's env), else the file.
+stop_key() {
+  local k=${RP_STOP_KEY:-$(tr '\0' '\n' </proc/1/environ 2>/dev/null | sed -n 's/^RP_STOP_KEY=//p')}
+  if [ -z "$k" ] && [ -s "$WS/.rp_key" ]; then k=$(cat "$WS/.rp_key"); fi
+  printf '%s' "$k" | tr -d '[:space:]'
+}
+
 # One stop request; prints the HTTP status code (000 = no response).
 stop_request() {
   if [ -n "${STOP_CMD:-}" ]; then $STOP_CMD; return; fi   # tests only: must print a status code
   curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $(tr -d '[:space:]' <"$WS/.rp_key")" -d '{"action":"stop"}' \
+    -H "Authorization: Bearer $(stop_key)" -d '{"action":"stop"}' \
     "https://api.runpod.io/v2/pods/$1/action"
 }
 
@@ -58,7 +66,7 @@ stop_failed() {
 stop_pod() {
   local pod_id code try delay=$STOP_BACKOFF_S
   if [ -z "${STOP_CMD:-}" ]; then
-    [ -s "$WS/.rp_key" ] || stop_failed "no $WS/.rp_key"
+    [ -n "$(stop_key)" ] || stop_failed "no key: RP_STOP_KEY unset and no $WS/.rp_key"
     pod_id=${RUNPOD_POD_ID:-$(tr '\0' '\n' </proc/1/environ 2>/dev/null | sed -n 's/^RUNPOD_POD_ID=//p')}
     [[ "$pod_id" =~ ^[A-Za-z0-9]+$ ]] || stop_failed "missing or malformed RUNPOD_POD_ID"
   fi

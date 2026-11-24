@@ -13,7 +13,7 @@ resource is created, stopped or deleted. Secrets are never written here (keys re
 | Runpod | Network volumes | none | | | `list-network-volumes` -> [] (EU-SE-1 volume deleted 2026-11-13) |
 | Runpod | Global volumes | none | | | `list-global-volumes` -> [] |
 | Runpod | SSH key | `mac` (ED25519, SHA256:/PAjei8JtintF6W/A5BYQZISE/JNAg9C36u+dAFUlDM) = `~/.ssh/id_ed25519.pub` | | account | registered |
-| Runpod | API key for self-stop | Reda's key; copied to `/workspace/.rp_key` on each new pod (never printed) | | | only on pods; none exist |
+| Runpod | API key for self-stop | Reda's key; Runpod secret `rp_stop_key` injected as RP_STOP_KEY (fallback: `/workspace/.rp_key`, placed by Reda; never printed) | | | only on pods; none exist |
 | Scaleway | (none billing) | Reda checked the console 2026-11-14: nothing billing | | | not used (replaced by Runpod) |
 | Lambda | (none) | payment declined 2026-11-13 | | | not used |
 
@@ -46,7 +46,10 @@ Repo: /workspace/AlignmentPretraining. Caches: HF_HOME=/workspace/hf, UV_CACHE_D
    scripts/pod/remote.sh wait root@<ip> <port> /workspace/SETUP_RC 3600   # then: cat it (0 = ok), tail setup.log
    ```
    Wait on sentinel files, never on process names: `pgrep -f x` over ssh matches its own command line.
-3. **Self-stop key**: Reda puts his Runpod API key in `/workspace/.rp_key` (he does this himself).
+3. **Self-stop key**: preferred (24 Nov): Reda stores his key once as the Runpod secret `rp_stop_key`
+   (console > Secrets; he does this himself). Claude then creates pods with the env var
+   `RP_STOP_KEY={{ RUNPOD_SECRET_rp_stop_key }}`, and `pod_job.sh` reads it, so no key is pasted per pod.
+   Fallback while that secret does not exist: Reda puts the key in `/workspace/.rp_key` himself.
    `/workspace` is a MooseFS fuse mount that ignores chmod: the file stays mode 666 (checked 18 Nov).
    Accepted: the pod has a single user (root). Delete the pod, not just stop it, when done.
 4. **Run a job** through the autostop wrapper (stops only after a verified fetch, 2 h fallback):

@@ -17,3 +17,7 @@ results/pod_parts/
 
 # Per-document corpus counts (derived from a gated dataset; regenerate with scripts/corpus_scan.py scan)
 results/corpus/doc_counts.parquet
+
+# Local working files, kept off the public repo (Reda, 8 Dec): cloud-account operations and AI-assistant instructions
+INFRA.md
+CLAUDE.md

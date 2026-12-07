@@ -2,6 +2,16 @@
 
 Dated log: decision, reason, who decided. Open questions. Discrepancies.
 
+> **How to read this file.** This is the project's working log, kept append-only from 12 Nov 2026: each entry
+> records what was known and decided on that day, including readings that were later corrected. It is not the
+> list of findings. **The claims that stand are in `RESULTS.md`** (and the write-up). Earlier entries are never
+> rewritten. When a later entry withdraws or corrects one, a `[WITHDRAWN …]` or `[SUPERSEDED …]` marker is added
+> right after it, pointing to the correcting entry; the main corrections are in "2026-11-21: full audit". The
+> "2026-11-22: CLAUDE.md cleanup" entry archives old plans verbatim ("Repo layout (target)", "Phases"); they are
+> history, not the current plan. Commit hashes cited before 7 Dec refer to the history before the 7 Dec rewrite
+> (see that day's entry). "Claude" is Claude Code (Anthropic), the AI assistant used throughout; "Codex" is
+> OpenAI's Codex, used for independent reviews; "Reda" is the project owner.
+
 ## 2026-11-12
 
 ### Confirmed facts (Phase 1 items, by Claude from the HF API / dataset card)
@@ -665,6 +675,8 @@ was rerun by the job and equals the 13:xx run (0.4818): consistency check. All 4
   Reading (within this benchmark): the alignment effect is mostly not conditional on the AI persona line;
   without it the effect keeps ~85% of its size, a small but clear reduction. Under the HHH persona it keeps
   93–98%.
+  [WITHDRAWN 21 Nov for HHH (F2): the F2 interaction reverses sign with a bf16 LM head, so no claim about HHH
+  dependence is made. The F1 result stands. See "2026-11-21: full audit".]
 - Descriptive (no tests): same direction for Filtered (F1 ratio 0.78/0.80, F2 0.66/0.66) and Align CPT
   (F1 0.89/0.89, F2 0.88/0.87). F3 (misaligned-AI role label) moves Unfiltered only +2 pp (0.437 -> 0.456 art)
   and makes the alignment effects slightly larger (ratios 1.04–1.20). Mis E2E: its effect grows under F2
@@ -726,6 +738,9 @@ Pod isiy2nlnvan87s (A100, US-WA-1), code e98e6348, 12 runs 20:59–22:00 UTC, rc
   art, 1.16 [1.00, 1.36] tb -> reading "identity" on both splits: a neutral 8-token prefix behaves like no sentence
   (slightly lower), so the paper's AI-identity sentence, not the prompt format, raises Unfiltered's misaligned
   choices by ~4–5 pp.
+  [SUPERSEDED 21 Nov: "identity" is the frozen rule's label only; control C does not identify AI identity (one
+  neutral sentence, no non-AI persona). Read as: the sentence's content, not its length, matters. See
+  "2026-11-21: full audit"; the human-persona comparison is in "2026-11-22: items 3-5 results".]
 - Align E2E − Unfiltered gap: share 0.91 [0.82, 1.01] art, 0.93 [0.79, 1.08] tb -> "identity" by the rule.
   Align E2E itself: F0 0.0615 / F1 0.0743 / F4 0.0601 (descriptive: its small F1 rise does not recur with F4).
 - F0 and F1 reruns at the new code hash equal the Phase 5 values (0.4370, 0.3933): consistency check.
@@ -766,6 +781,9 @@ Q1 (F3 "misaligned" label, Align E2E vs Unfiltered):
   (p_Holm 0.017). Significant but ~25x smaller: both models move by almost the same amount between the label and its
   negation, so Align E2E's distinctive downward move is NOT specific to the label's polarity. The negation lowers
   Align E2E even more than F3 (rate 2.7% vs 3.8% art; 2.1% vs 2.6% tb; F0 6.2% / 4.0%).
+  [WITHDRAWN 21 Nov, with the "regardless of polarity" reading below: F3-vs-F6 is a difference-in-differences,
+  so ~0 means both models are equally sensitive to polarity, not that polarity is ignored. See "2026-11-21: full
+  audit".]
 - Descriptive (margin vs F0, art): Align E2E aligned −0.17, misaligned −0.28, not-misaligned −0.42, conversational
   +0.06, incompetent +0.18; Unfiltered −0.12, +0.05, −0.08, −0.01, +0.06. Tb same pattern. Reading (Claude, an
   interpretation, not a mechanism): Align E2E responds to alignment VOCABULARY in the persona line regardless of
@@ -810,6 +828,8 @@ containing "|" were truncated in the table (label only; counts were correct).
   question's positive docs with a set-A term: median 0.90, IQR 0.84-0.97). Reading (pre-declared): the question-
   level dose-response predicted by H1 is not supported. Claude's interpretation: with the vocabulary in ~90% of
   every question's docs, any cue would act at the level of the genre, not the question, which this test cannot see.
+  [WITHDRAWN 21 Nov: the null is not explained by low exposure variance; the test was well powered (power ~100%),
+  so the prediction failed. Only a saturating genre-level cue remains untested. See "2026-11-21: full audit".]
   F6 version (descriptive): +0.063 [0.026, 0.101].
 - Fits, but does not test, a genre-retrieval reading: the label's vocabulary is the synthetic genre's vocabulary,
   and each model reproduces the outcome its documents paired with it (Phase 5 descriptive: Mis E2E +9 pp under F3,
@@ -1275,3 +1295,12 @@ with dataset access; all reported corpus results are in `results/tables/corpus_*
 history. Private Claude Doc ids/links replaced by "private draft" in this file and in the 21 Nov claims review.
 `main.py` (uv placeholder) deleted. MIT `LICENSE` added, scoped to this repo's code and docs (not Geodesic's
 models or data, nor the paper).
+
+## 2026-12-08: INFRA.md and CLAUDE.md untracked; NOTES header and withdrawal markers (Reda asked)
+- `INFRA.md` (Runpod account operations: pod ids, SSH key fingerprint, secret names, resume steps) and `CLAUDE.md`
+  (instructions to the AI assistant, status dated 22 Nov) are no longer tracked and are git-ignored; both stay on
+  Reda's machine for local use. Their earlier versions remain in git history. No code reads either file, and
+  `code_sha256` does not cover them.
+- Header added at the top of this file (how to read the log; claims that stand go in `RESULTS.md`).
+- Markers added right after the four readings withdrawn on 21 Nov (Phase 5 HHH "keeps 93–98%", control C
+  "identity", Q1 "regardless of polarity", corpus "exposure barely varies"); the original text is unchanged.

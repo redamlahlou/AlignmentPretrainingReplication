@@ -21,3 +21,6 @@ results/corpus/doc_counts.parquet
 # Local working files, kept off the public repo (Reda, 8 Dec): cloud-account operations and AI-assistant instructions
 INFRA.md
 CLAUDE.md
+
+# Claude Code project settings and skills (local only, Reda 8 Dec)
+.claude/

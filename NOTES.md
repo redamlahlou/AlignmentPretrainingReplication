@@ -1304,3 +1304,6 @@ models or data, nor the paper).
 - Header added at the top of this file (how to read the log; claims that stand go in `RESULTS.md`).
 - Markers added right after the four readings withdrawn on 21 Nov (Phase 5 HHH "keeps 93–98%", control C
   "identity", Q1 "regardless of polarity", corpus "exposure barely varies"); the original text is unchanged.
+- (later) `.claude/` untracked and git-ignored too (the phase7-posttrained skill: Phase 7 templates and targets for
+  the AI assistant); kept locally. `pyproject.toml` and `uv.lock` stay tracked: they pin the environment, and
+  `code_sha256` covers them.

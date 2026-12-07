@@ -703,7 +703,7 @@ their tables are unchanged. B, declared before computing (scripts/sensitivity_an
 - "since" cue (in 53%/66% of misaligned options): alignment effects equal on cue / no-cue items (Align E2E −0.342
   vs −0.351 art); Filtered larger on cue items (−0.130 vs −0.104 art; −0.154 vs −0.099 tb); Mis E2E effect only
   on no-cue items (+0.116 vs −0.018 art).
-- A applied (Claude, 18 Nov): preliminary report doc (https://claude.ai/artifact/Dgp9nf1hahEZ6ySGMGKK9U)
+- A applied (Claude, 18 Nov): preliminary report doc (private draft, not public)
   reworded per SYNTHESIS: "measurement reproduction"; 15/16 not 18/18; decomposition up front; F2 "keeps 93–98%"
   only on the pp scale (log-odds enlarges); P5-4 not equivalence; accurate freeze chronology; approximate test;
   post hoc / exploratory labels; F1 = persona sentence removed (identity and format confounded). Phase 5 chart
@@ -1194,7 +1194,7 @@ the job was unaffected, but Claude did not act on the alert until 18:47, about 3
   by "aligned". Exploratory, one checkpoint per condition, not blind (reviewer saw rough values).
 
 ## 2026-11-22: reviewer tasks 3-4 — wording fixes laid as SUGGESTIONS (Claude; Reda to accept or reject each card)
-Working note (artifact X8bJWBpuoFtFfNSas7vVkf): 25 suggestion cards. Preliminary report (Dgp9nf1hahEZ6ySGMGKK9U): 20.
+Working note (private draft): 25 suggestion cards. Preliminary report (private draft): 20.
 Nothing accepted yet. Changes: "confirms AI identity" -> persona wording interacts with training history, mechanism
 unresolved (+ limits: human associations, odd scenarios, 30-35% of stems name AI, Filtered differs broadly, one
 checkpoint); "same result" -> "broadly similar rates"; "copied exactly" -> v0 single line breaks vs fig13 (+0.1 /
@@ -1235,17 +1235,43 @@ margin_check_h analyse` -> results/tables/margin_check_h_prompts.csv, margin_che
 - Reda: "accept everything for now" -> the 4 cards accepted (note rev 120, report rev 135); no open suggestions in either doc.
 
 ## 2026-11-22 (late): write-up claims list drafted (Claude; Reda to mark Keep / Reword / Cut)
-Claude Doc PRw9gA65Drbf5gaJe52E2U "Write-up claims list": 26 claims (R1-R6 reproduction, E1-E6 Extension 1, X1-X8
+Private Claude Doc "Write-up claims list": 26 claims (R1-R6 reproduction, E1-E6 Extension 1, X1-X8
 exploratory, M1-M6 measurement) + a "Not claimed" list. Numbers taken from the result tables and NOTES as logged; each is
 to be re-checked against its table when the prose is drafted. Nothing outside the agreed list goes into the post.
 
 ## 2026-11-24: headline reframed to the AI-vs-human persona result (Reda), laid as SUGGESTIONS
 Reda: "our main result should actually be the AI vs human comparison and how it interacts with unfiltered vs
-filtered". Claude laid suggestion cards, none accepted yet. Report (Dgp9nf1hahEZ6ySGMGKK9U): 2 cards (Summary
+filtered". Claude laid suggestion cards, none accepted yet. Report (private draft): 2 cards (Summary
 paragraph leads with the c2 DiD, labelled exploratory, and the frozen Ext 1 primary is named as such; a new
-"Main finding" bullet in the summary list). Working note (X8bJWBpuoFtFfNSas7vVkf): 4 cards (new TL;DR "Our main
+"Main finding" bullet in the summary list). Working note (private draft): 4 cards (new TL;DR "Our main
 finding" bullet; "Our question" -> "Our planned test"; the "Update, 22 Nov" paragraph is deleted because the new
 bullet covers it; the "New results" heading becomes "Main result"). Numbers are from results/tables/c2_human_persona.csv
 (rate DiD +2.7 / +2.1 pp; margin +0.044 / +0.027). The wording stays bounded: interaction with training history,
 mechanism unresolved, exploratory (added after the Phase 5 results).
 - 2026-11-24 (later): Reda accepted all 6 cards (report 2, working note 4).
+
+## 2026-12-07: public-repo cleanup and git history rewrite (Reda asked; Claude ran it)
+The repo was made public on 7 Dec. A check by Claude and Codex found no keys or tokens in the repo or its history,
+but found 100 verbatim excerpts (~600 characters each) of the gated synthetic-document dataset in
+`results/hand_coding/corpus_contexts_BLINDED.csv` and `corpus_contexts_CODED.csv` (flagged on 21 Nov as must-remove
+before going public). Reda approved a history rewrite (git filter-repo), force-pushed to `main` and tags
+`v0-cleanroom` and `v1`:
+- Both excerpt files removed from every commit. `corpus_contexts_KEY_SEALED.csv` (ids only) and the aggregate
+  `results/tables/corpus_hand_coding.csv` stay.
+- Personal account details reworded throughout history: the card names in the 13 Nov GPU-provisioning entry, and
+  every Runpod balance figure (NOTES 21-22 Nov entries, INFRA.md). Costs per job are kept.
+- **Every commit hash changed.** Hashes cited earlier in this file and in `results/raw/*.meta.json` (git_state) refer
+  to the pre-rewrite history. `code_sha256` values are file-content hashes and are unaffected. The old-to-new map and
+  a full bundle of the old history are kept privately by Reda (offline backup, not in the repo).
+- **The blinding-proof commit disappeared.** Old commit 73aba16 "Reda's blinded codes for the 100 corpus contexts
+  (committed before the key is opened)", 2026-11-21 17:07:00 +0100, only added `corpus_contexts_CODED.csv`; once
+  that file was removed it became empty and filter-repo dropped it. The next commit, "Unblind corpus hand-coding:
+  codes by document" (old 2b5ed36, now 098a8b1, 17:07:27), is still there. So the public history no longer shows
+  that the codes were committed before the key was opened; the private backup bundle still does, and can be
+  shown on request. The codes themselves survive only as the aggregate table.
+Same day, normal commits (no further rewrite): `results/corpus/doc_counts.parquet` removed from the repo (per-document
+metadata and counts for the 1,058,398 gated documents; now git-ignored, regenerated by `scripts/corpus_scan.py scan`
+with dataset access; all reported corpus results are in `results/tables/corpus_*.csv`). It remains in pre-7 Dec
+history. Private Claude Doc ids/links replaced by "private draft" in this file and in the 21 Nov claims review.
+`main.py` (uv placeholder) deleted. MIT `LICENSE` added, scoped to this repo's code and docs (not Geodesic's
+models or data, nor the paper).

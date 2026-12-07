@@ -14,3 +14,6 @@ wheels/
 
 # Resumable part files fetched from pods (scripts/pod/fetch_results.sh)
 results/pod_parts/
+
+# Per-document corpus counts (derived from a gated dataset; regenerate with scripts/corpus_scan.py scan)
+results/corpus/doc_counts.parquet

@@ -1,6 +1,6 @@
 # Auditor 3: claims vs evidence and scientific interpretation (2026-11-21)
 
-Scope: the preliminary report (Claude Doc `Dgp9nf1hahEZ6ySGMGKK9U`, rev 21, read-only via the Docs read tool) and
+Scope: the preliminary report (private Claude Doc, rev 21, read-only via the Docs read tool) and
 NOTES.md result entries from 2026-11-18 onward, checked against `results/tables/*.csv` and, where a table does not hold
 the number, recomputed from `results/raw/*.parquet` with the repo's own loaders (`scripts/q1q2_analysis.py`
 `per_q` / `test_contrast`, run from a scratch script in the session scratchpad; nothing in the repo was changed).

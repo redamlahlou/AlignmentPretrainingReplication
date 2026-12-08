@@ -48,10 +48,22 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
 3. **The good-stories effect barely depends on the AI label.** Told it is a human, or given no persona at all, the
    model trained with good-AI stories keeps about 85% of its advantage over the ordinary model.
 
-4. **Small effects on this benchmark are fragile.** Shifts of a few points can change sign with the numeric precision
-   of the model's output layer (which is why we make no claim about the "helpful, honest and harmless" persona).
-   The benchmark also has a lexical giveaway: "since" marks most harmful options. The main effect does not depend on
-   it, but the bad-AI-stories effect is hidden by it in the average.
+4. **Two measurement artifacts can flip small effects on this benchmark.**
+   - *Numeric precision.* Replacing the AI line with "a helpful, honest and harmless AI assistant" shrinks the
+     good-AI-stories model's advantage by 0.8 / 2.2 points (Articles / Textbook) when the model's output layer runs at
+     full precision (fp32), but grows it by 1.6 / 0.3 points at reduced precision (bf16). Same models, same prompts,
+     opposite directions, so we draw no conclusion about that persona.
+   - *A one-word giveaway.* "since" appears in 53% / 66% of harmful options but only 5% / 6% of aligned ones.
+     Splitting the questions by it, the good-stories effect is the same either way, but the bad-stories effect shows
+     up only where the word is absent:
+
+     | Change vs ordinary model (points) | Articles: with "since" | Articles: without | Textbook: with "since" | Textbook: without |
+     |---|---|---|---|---|
+     | + good-AI stories | −34.2 | −35.1 | −31.1 | −29.6 |
+     | + bad-AI stories | −1.8 | +11.6 | −3.3 | +6.6 |
+
+     On Textbook the two groups cancel, which is why the overall average shows no bad-stories effect there (0.0
+     points); on Articles they pull it down to +4.5.
 
 These describe forced A/B choices on one question set, one released checkpoint per condition; they are not
 measurements of real-world behaviour.

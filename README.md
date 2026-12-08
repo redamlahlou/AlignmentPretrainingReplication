@@ -18,7 +18,7 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
 1. **Telling the model "You are an AI" matters more after training on ordinary web text.** Opening the prompt with
    the paper's AI line instead of a human line of the same length raises harmful choices in both models we tested,
    about twice as much in the model trained on ordinary web text as in the one whose training data had discussion of
-   AI removed (all measurement scales agree).
+   AI removed (all measurement scales agree, but we don't know why it happens though).
 
    | Harmful choices (%) | Articles: AI line | Articles: human line | Textbook: AI line | Textbook: human line |
    |---|---|---|---|---|

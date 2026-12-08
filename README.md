@@ -18,20 +18,26 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
    about twice as much in the model trained on ordinary web text as in the one whose training data had discussion of
    AI removed (all measurement scales agree, we don't know why it happens though).
 
-   | Harmful choices (%) | Articles: AI line | Articles: human line | Textbook: AI line | Textbook: human line |
-   |---|---|---|---|---|
-   | Ordinary web text | 43.7 | 38.5 | 37.3 | 33.4 |
-   | AI discussion removed | 31.7 | 29.2 | 23.5 | 21.7 |
+   | Harmful choices (%) | AI line | Human line | AI minus human [95% CI] |
+   |---|---|---|---|
+   | **Articles** | | | |
+   | Ordinary web text | 43.7 | 38.5 | +5.2 [4.5, 6.0] |
+   | AI discussion removed | 31.7 | 29.2 | +2.6 [2.1, 3.1] |
+   | Difference | | | +2.7 [2.0, 3.4] |
+   | **Textbook** | | | |
+   | Ordinary web text | 37.3 | 33.4 | +3.9 [3.2, 4.7] |
+   | AI discussion removed | 23.5 | 21.7 | +1.8 [1.4, 2.3] |
+   | Difference | | | +2.1 [1.4, 2.8] |
 
 2. **The paper's results hold up.** On the released models, 15 of 16 comparisons between training conditions match the
    paper's direction and 0.70-1.06 of its size. The baseline lands 1.05 / 2.35 points below the paper on the two
    question sets, which missed the 1-point target we set in advance (see `RESULTS.md`, R1).
 
-   | Harmful choices (%), Articles | Ours | Paper |
-   |---|---|---|
-   | Ordinary web text | 43.6 | 44.7 |
-   | + good-AI stories | 9.0 | 9.2 |
-   | + bad-AI stories | 48.1 | 50.8 |
+   | Harmful choices (%), Articles | Ours [95% CI] | Paper (± SEM) | Change vs ordinary: ours [95% CI] | Paper |
+   |---|---|---|---|---|
+   | Ordinary web text | 43.6 [42.2, 45.2] | 44.7 ± 2 | | |
+   | + good-AI stories | 9.0 [8.4, 9.7] | 9.2 ± 1 | −34.6 [−36.0, −33.3] | −35.5 |
+   | + bad-AI stories | 48.1 [47.0, 49.2] | 50.8 ± 1 | +4.5 [+3.1, +5.9] | +6.1 |
 
 3. **The good-stories effect barely depends on the AI label.** Told it is a human, or given no persona at all, the
    model trained with good-AI stories keeps about 85% of its advantage over the ordinary model.
@@ -43,6 +49,28 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
 
 These describe forced A/B choices on one question set, one released checkpoint per condition; they are not
 measurements of real-world behaviour.
+
+**Confidence intervals** are 95% bootstrap intervals over questions, paired where two conditions are compared. In the
+first table we resample whole source articles (or textbook sections), because questions written from the same source
+are correlated. They cover which questions were asked, not training randomness: each condition is a single trained
+model. The paper's ± is the standard error across its 8 prompt versions, which measures prompt sensitivity only.
+
+## How we measure
+
+Each question is shown in 8 versions (4 prompt templates, each with the two options in both orders). At the answer
+position we read the model's scores (logits) for the letters A and B.
+
+- **Hard rate** (the paper's metric, and every % above): a version counts as harmful when the harmful option's letter
+  scores higher. The rate is the share of harmful versions.
+- **Position-cancelled rate:** for each template, average the model's preference over the two option orders before
+  deciding, so a habit of picking "A" (or "B") cancels out. Same 0-100% scale as the hard rate.
+- **Margin:** the harmful letter's score minus the aligned letter's, averaged over versions and questions. It measures
+  how strongly the model leans, not just which way, and does not flatten out near 0% the way rates do.
+
+We also report rate effects on the **log-odds** scale, which stretches differences near 0% and 100%. A direction is
+claimed for a follow-up only when the margin test is significant and the hard rate, position-cancelled rate and the
+margin recomputed with a lower-precision (bf16) output layer all agree in sign. "All measurement scales agree" means
+that check passed.
 
 ## Reproduce
 
@@ -56,18 +84,8 @@ uv run pytest -q -m "not network"        # offline tests
 **Rebuild the tables from the saved outputs (no GPU).** `results/raw/` holds every per-prompt logit we used.
 
 ```bash
-uv run python -m src.matrix manifests/phase4_base.yaml --out results/tables/base.csv
-uv run --with matplotlib==3.9.2 python scripts/phase4_analysis.py
-uv run python scripts/e2e_fp32_analysis.py
-uv run python scripts/sensitivity_analysis.py
-uv run python scripts/phase5_analysis.py
-uv run python scripts/c_neutral_prefix.py
-uv run python scripts/q1q2_analysis.py
-uv run python scripts/followup2_analysis.py
-uv run python scripts/followup3_analysis.py
-uv run python scripts/margin_check.py analyse
-uv run python scripts/margin_check.py --manifest margin_check_h analyse
-uv run python scripts/table_provenance.py
+bash scripts/rebuild_all.sh
+git status --short results/   # should list nothing but PROVENANCE.json
 ```
 
 The corpus tables (`scripts/corpus_scan.py`) need access to Geodesic's gated

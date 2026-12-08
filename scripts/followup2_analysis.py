@@ -105,17 +105,23 @@ def c2(m: dict, q: dict) -> pd.DataFrame:
         return f
 
     df = tested("c2_DiD_F0_vs_F12", m, q, did("F12"))
+    for i, split in enumerate(m["splits"]):  # descriptive, added 8 Dec (post hoc): rate-scale CI for the README
+        s_, n_ = sa.cluster_sums(did("F12")(q, split, "r"), split)
+        df.loc[i, ["rate_ci_lo", "rate_ci_hi"]] = sa.cluster_boot([s_], n_, lambda a: a)
     extra = []
     for split in m["splits"]:
         idx = q[T, split, "F0"].index
         for mo in (T, C):  # always reported beside D: within-model F0 − F12 shifts, with cluster CIs
             for alt in ("F12", "F4", "F1"):
                 d = q[mo, split, "F0"]["m"].loc[idx] - q[mo, split, alt]["m"].loc[idx]
+                dr = q[mo, split, "F0"]["r"].loc[idx] - q[mo, split, alt]["r"].loc[idx]
                 s_, n_ = sa.cluster_sums(d, split)
                 lo, hi = sa.cluster_boot([s_], n_, lambda a: a)
+                sr, nr = sa.cluster_sums(dr, split)
+                rlo, rhi = sa.cluster_boot([sr], nr, lambda a: a)  # descriptive, added 8 Dec (post hoc)
                 extra.append({"analysis": f"within_{mo}_F0_minus_{alt}", "split": split, "est_m": float(d.mean()),
-                              "est_r": float((q[mo, split, "F0"]["r"].loc[idx] - q[mo, split, alt]["r"].loc[idx]).mean()),
-                              "cluster_ci_lo": lo, "cluster_ci_hi": hi})
+                              "est_r": float(dr.mean()), "cluster_ci_lo": lo, "cluster_ci_hi": hi,
+                              "rate_ci_lo": rlo, "rate_ci_hi": rhi})
         for alt in ("F4", "F1"):  # exploratory DiDs, no tests
             extra.append({"analysis": f"c2_DiD_F0_vs_{alt}", "split": split, "est_m": float(did(alt)(q, split, "m").mean())})
     return pd.concat([df, pd.DataFrame(extra)], ignore_index=True)

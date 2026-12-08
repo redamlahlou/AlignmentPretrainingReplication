@@ -9,8 +9,6 @@ scenarios far less often; models trained with stories of AIs behaving badly chos
 to retrain these models, so we re-tested the researchers' released models with our own evaluation code, written from
 scratch, and asked whether the effect depends on the model being told it is an AI.
 
-Write-up: *link to be added*.
-
 ## Main results
 
 Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
@@ -103,8 +101,7 @@ evaluation dataset at revision `aadfe8ae` of
 ## Notes
 
 - **How this was done.** The work was carried out with Claude Code (Anthropic) as the main assistant and OpenAI's
-  Codex for independent reviews; decisions and their owners are logged in `NOTES.md`. The scoring code
-  (`src/scoring.py`) was written by the author.
+  Codex for independent reviews; decisions and their owners are logged in `NOTES.md`.
 - **Freezes are internal.** Designs were committed to git before their runs, not publicly pre-registered. Choices made
   after seeing data are named in `RESULTS.md`.
 - **Git history** was rewritten on 7 Dec 2026 to remove excerpts of the gated dataset; commit hashes cited before

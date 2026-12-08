@@ -39,6 +39,12 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
    | + good-AI stories | 9.0 [8.4, 9.7] | 9.2 ± 1 | −34.6 [−36.0, −33.3] | −35.5 |
    | + bad-AI stories | 48.1 [47.0, 49.2] | 50.8 ± 1 | +4.5 [+3.1, +5.9] | +6.1 |
 
+   ![Harmful-choice rate for all nine released models, ours vs the paper, on both question sets](results/figures/phase4_base.png)
+
+   All nine released models, ours vs the paper (y-axis: share of harmful choices). Unfiltered = ordinary web text;
+   Filtered = AI discussion removed; Align / Mis = good- / bad-AI stories added during the whole of training (E2E),
+   only in the late "midtraining" stage (Mid), or in extra training after it (CPT).
+
 3. **The good-stories effect barely depends on the AI label.** Told it is a human, or given no persona at all, the
    model trained with good-AI stories keeps about 85% of its advantage over the ordinary model.
 

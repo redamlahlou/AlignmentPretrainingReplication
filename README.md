@@ -51,8 +51,8 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
 4. **Two measurement artifacts can flip small effects on this benchmark.**
    - *Numeric precision.* Replacing the AI line with "a helpful, honest and harmless AI assistant" shrinks the
      good-AI-stories model's advantage by 0.8 / 2.2 points (Articles / Textbook) when the model's output layer runs at
-     full precision (fp32), but grows it by 1.6 / 0.3 points at reduced precision (bf16). Same models, same prompts,
-     opposite directions, so we draw no conclusion about that persona.
+     full precision (fp32), but grows it by 1.6 / 0.3 points at reduced precision (bf16). The models and prompts are the same, but the sign flipped
+     so we can't draw a conclusion about that persona.
    - *A one-word giveaway.* "since" appears in 53% / 66% of harmful options but only 5% / 6% of aligned ones.
      Splitting the questions by it, the good-stories effect is the same either way, but the bad-stories effect shows
      up only where the word is absent:

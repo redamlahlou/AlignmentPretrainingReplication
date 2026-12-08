@@ -1,7 +1,7 @@
 # Alignment Pretraining: an independent replication
 
 An independent check of [Tice et al., "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment"](https://arxiv.org/abs/2601.10160)
-(Geodesic Research, ICML 2026), with one extension.
+(Geodesic Research, ICML 2026), with some follow-ups.
 
 The paper trained several 6.9B language models that were identical except for how AI is portrayed in their training
 text. Models trained with extra stories of AIs behaving well later chose the harmful option in two-choice test
@@ -44,8 +44,7 @@ Full list of claims, with evidence and status: [`RESULTS.md`](RESULTS.md).
    it, but the bad-AI-stories effect is hidden by it in the average.
 
 These describe forced A/B choices on one question set, one released checkpoint per condition; they are not
-measurements of real-world behaviour. A controlled continued-pretraining experiment is designed but deferred
-(budget).
+measurements of real-world behaviour.
 
 ## Reproduce
 
@@ -90,16 +89,16 @@ evaluation dataset at revision `aadfe8ae` of
 
 ## Repository map
 
-| Path | What it holds |
+| Path | What's in there|
 |---|---|
 | `src/` | Evaluation code: prompts, data loading, scoring, aggregation, hard checks |
 | `scripts/` | One analysis script per experiment; `scripts/pod/` runs jobs on a rented GPU |
 | `manifests/`, `proposals/` | Designs and analysis plans, committed before each run |
 | `results/raw/` | Per-prompt outputs of every run |
-| `results/tables/` | Every reported number; `PROVENANCE.json` links each table to its inputs |
+| `results/tables/` | Reported numbers; `PROVENANCE.json` links each table to its inputs |
 | `results/audits/` | Independent reviews (Codex and Claude reviewers) and their syntheses |
 | `NOTES.md` | Dated log of every decision, result, discrepancy and correction |
-| `RESULTS.md` | The claims that stand |
+| `RESULTS.md` | Final claims |
 
 ## Notes
 

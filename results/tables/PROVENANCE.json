@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-11-22T20:23:14Z",
- "git_commit": "ba505d040ae7f8812776d611106aa302273186cb",
+ "written_utc": "2026-12-08T01:23:32Z",
+ "git_commit": "71d2475f3a68f2308accddd9bad41ef015d5326d",
  "git_dirty_paths": [],
  "versions": {
   "python": "3.13.5",
@@ -11,7 +11,7 @@
   "scripts/c_neutral_prefix.py": "f8eb76b206a8d10f5b29e45b5eab2794c510e172642e6c7640525ea30e3fba51",
   "scripts/corpus_scan.py": "20c593af6404d66672285d4676c5a042b75fc7397da2ffb308c971c9e7b513d4",
   "scripts/e2e_fp32_analysis.py": "e09fc83c22708c05b0f893eee86e386e91c36d1c101accf1862de427ea1f9a83",
-  "scripts/followup2_analysis.py": "0056db810beaf0ff72746e5ef64de736f6bd956973874238db22c8cc598e9f6a",
+  "scripts/followup2_analysis.py": "7d10d43fc7f0af695466fdf506972553c97fac9f29ed460868e86815576cd616",
   "scripts/followup3_analysis.py": "23b1174c7bc884c1f11498c83200f0d550d33bf3eb1a1dd81e36e65662a44960",
   "scripts/hand_coding_page.py": "3c30d08aec55326188216c420c36731e74cdc6d27719bc6724874e342f5ff544",
   "scripts/margin_check.py": "1dfe99abb05e45242ce0463968f77de6d5e6a0a3e72921d010bb8ae6edd782aa",
@@ -54,7 +54,7 @@
  "tables": {
   "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "results/tables/base.csv": "3ff55b5113c689b6cbd529bc5f6af545581e4b18dbebf91fad9cf5f6ba6bf675",
-  "results/tables/c2_human_persona.csv": "a37cb820194b74f392a6d6b53b9f43794ba7e11399870090d876421ad1eacc93",
+  "results/tables/c2_human_persona.csv": "9889ab755180691fead7e6907ddaff14e6f8a37eb529369bb6ff114fc61f4906",
   "results/tables/c_neutral_prefix.csv": "8070cbab2c2beca60c9fffc94cf147e9749561ab8089c43414585818be4bdf05",
   "results/tables/corpus_augmentation.csv": "90dd986f8563720f50a1f7b1a8d4619965b4fc074d381fce9fa804416e27409e",
   "results/tables/corpus_dose_response.csv": "2518fe6573b3e305dd298231a7b21946de621c5cfbead7d3372ee67ce3a28f0f",

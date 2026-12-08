@@ -9,6 +9,10 @@ scenarios far less often; models trained with stories of AIs behaving badly chos
 to retrain these models, so we re-tested the researchers' released models with our own evaluation code, written from
 scratch, and asked whether the effect depends on the model being told it is an AI.
 
+**TL;DR:** The paper's main results replicate on the released models (15 of 16 comparisons match its direction).
+New: telling the model "You are an AI" raises harmful choices about twice as much when AI discussion was left in
+pretraining (+5.2 vs +2.6 points).
+
 ## Main results
 
 Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).

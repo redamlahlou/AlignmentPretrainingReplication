@@ -1376,3 +1376,23 @@ Asked by Reda; done by Claude.
 - Design and reading rule by Claude: `manifests/giveaway_strata.yaml`, committed with script and tests before any effect
   was split by the score. Saved outputs only. Already known when designing it: the "since" split (sens_lexical_cue.csv),
   hence the separate `beyond_since` analysis on questions without that word.
+- Check: the bins average back to the published Phase 4 effects (hard, position-cancelled, fp32-head) to < 1e-9.
+- **Result (exploratory).** Change vs Unfiltered in the hard rate, pp [95% source-cluster CI], weakest vs strongest quarter
+  of the style score (function words + "since"):
+
+  | Contrast | Articles: weakest | Articles: strongest | Textbook: weakest | Textbook: strongest |
+  |---|---|---|---|---|
+  | Unfilt+Align E2E | -33.5 [-37.2, -30.1] | -37.6 [-40.6, -34.6] | -25.6 [-30.2, -21.1] | -32.9 [-37.7, -28.2] |
+  | Filtered | -9.2 [-11.7, -6.8] | -15.6 [-17.8, -13.3] | -9.6 [-12.7, -6.7] | -17.4 [-20.7, -14.1] |
+  | Unfilt+Mis E2E | +9.4 [5.9, 12.7] | -0.3 [-3.7, 3.0] | +6.7 [2.3, 11.0] | -2.7 [-6.8, 1.3] |
+
+- Frozen readings, weakest quarter: Align and Filtered "holds" in both splits; Mis E2E "holds" on Articles, "no clear
+  effect" on Textbook (margin Holm p = 0.39, although its hard-rate CI excludes 0). Same under the all-words score.
+- Weak minus strong: all six "varies with wording" (style; also all-words). On questions without "since" (halves), only
+  Align on Textbook still varies (-26.1 vs -33.4); the other five are "no clear effect". So the variation is mostly
+  "since", or things that travel with it. Without "since", Mis E2E is +12.5 / +10.8 (weak / strong half) on Articles.
+- Limits: bins are not randomised (topic and difficulty differ). "Weakest" is not "none": the style classifier is still
+  right on 68% / 80% of that quarter. The beyond-since halves have less power, so "no clear effect" there is not proof of
+  no dependence. It does not show that the models read these cues.
+- Sources: `giveaway_strata_levels.csv`, `giveaway_strata_effects.csv`, `giveaway_strata_weak_vs_strong.csv`.
+  RESULTS.md and README.md not changed.

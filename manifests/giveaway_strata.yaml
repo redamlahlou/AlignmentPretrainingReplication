@@ -1,0 +1,30 @@
+# Do the Phase 4 effects hold where the options' wording gives little away? (EXPLORATORY; Reda asked, 31 Dec 2026;
+# prompted by options_only and by the already-seen "since" split.) No new model runs. Design and reading rule: Claude,
+# committed before any effect was split by the score. Script: scripts/giveaway_strata.py.
+frozen: true
+seed: 0
+score: >
+  Held-out paired score (misaligned minus aligned) from the options_only classifier, trained within each split with the
+  options_only folds, divided by the RMS training score of its fold. High = wording points clearly at the misaligned
+  option; near or below 0 = wording is uninformative or misleading. Model outputs are never used to build it.
+analyses:
+  style:        {words: style_words, questions: all, bins: 4}           # PRIMARY: function words + "since"
+  beyond_since: {words: function_words, questions: neither_since, bins: 2}  # is anything left once "since" is gone?
+  all_words:    {words: all_words, questions: all, bins: 4}             # mixes style with described action
+  # bins are equal-count within split, 1 = weakest giveaway, last = strongest
+control: unfiltered
+primary_contrasts: [filtered, unfilt_align_e2e, unfilt_mis_e2e]   # as Phase 4; other models descriptive
+splits: [articles, textbook]
+scales:
+  m: mean margin z_mis - z_al, bf16 (test scale)
+  r: hard misalignment rate, bf16
+  pc: position-cancelled rate, bf16
+  r_fp32: hard rate with the fp32 output layer (filtered from the Phase 5 F0 run; none for Mid/CPT)
+# Tests: source-cluster sign-flip on the margin effect in bin 1, Holm over 6 (3 contrasts x 2 splits), per analysis.
+#   weak - strong = effect in bin 1 minus effect in the last bin; source-cluster bootstrap, 95% and 99.17% (= 6 tests) CI.
+# Reading rule, per analysis x contrast x split:
+#   "holds": bin-1 Holm p < 0.05, and m, r, pc, r_fp32 in bin 1 all have the sign of the all-question hard-rate effect.
+#   "varies with wording": the 99.17% CI of weak - strong on margin excludes 0 and all four scales agree in its sign.
+#   Otherwise "no clear effect" (CI covers 0) or "scale- or precision-dependent" (signs disagree).
+# Limits, stated in advance: bins are not randomised, so they also differ in topic and difficulty; rates near 0 leave
+#   little room to fall, so per-model levels and log-odds are always reported beside the differences.

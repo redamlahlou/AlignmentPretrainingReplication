@@ -1370,3 +1370,9 @@ Asked by Reda; done by Claude.
   cues. The classifier is trained on this benchmark's labels, which the models are not given.
 - Sources: `options_only_accuracy.csv`, `options_only_words.csv` (frozen run); `options_only_even.csv`,
   `options_only_shuffles.csv` (post hoc). RESULTS.md and README.md not changed.
+
+## 2026-12-31: Phase 4 effects by how much the wording gives away, declared before computing (EXPLORATORY; Reda asked)
+- Question: do the good-stories, bad-stories and Filtered effects hold where the options' wording gives little away?
+- Design and reading rule by Claude: `manifests/giveaway_strata.yaml`, committed with script and tests before any effect
+  was split by the score. Saved outputs only. Already known when designing it: the "since" split (sens_lexical_cue.csv),
+  hence the separate `beyond_since` analysis on questions without that word.

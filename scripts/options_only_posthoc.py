@@ -12,6 +12,7 @@ Writes results/tables/options_only_shuffles.csv and options_only_even.csv.
 from __future__ import annotations
 
 import importlib.util
+import os
 from pathlib import Path
 
 import numpy as np
@@ -23,7 +24,8 @@ spec = importlib.util.spec_from_file_location("options_only_classifier", ROOT / 
 oo = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oo)
 
-DRAWS = {"transfer": 100, "cv": 20}
+N_JOBS = max(1, min(8, (os.cpu_count() or 4) - 2))
+DRAWS = {"transfer": 100, "cv": 200}  # cv raised from 20 to 200 after one frozen value (56.4%) fell outside the first 20 draws
 
 
 def has(word: str, s: pd.Series) -> pd.Series:
@@ -43,7 +45,7 @@ def shuffles(df, m) -> pd.DataFrame:
              ("combined", "combined"): (df, None, "cv")}
     rows = []
     for (a, b), (tr, te, kind) in cells.items():
-        out = Parallel(n_jobs=oo.N_JOBS)(delayed(one_shuffle)(tr, te, m, 1000 * (i + 1)) for i in range(DRAWS[kind]))
+        out = Parallel(n_jobs=N_JOBS)(delayed(one_shuffle)(tr, te, m, 1000 * (i + 1)) for i in range(DRAWS[kind]))
         for i, (hit, ns) in enumerate(out):
             for test in ([b] if te is not None else ["combined", "articles", "textbook"]):
                 h = hit if test == b else hit[df.split.loc[hit.index] == test]

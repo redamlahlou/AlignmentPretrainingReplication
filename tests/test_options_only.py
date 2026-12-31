@@ -58,3 +58,19 @@ def test_word_sets():
     for w in ("the", "since", "report"):
         kept = [f for f in ("no_since", "function_words", "content_words") if oo.keep_word(f, fw)(w)]
         assert kept == {"the": ["no_since", "function_words"], "since": [], "report": ["no_since", "content_words"]}[w]
+
+
+def test_flipping_every_training_label_mirrors_the_classifier():
+    """So over random relabellings expected accuracy is exactly 50%: 'shuffled' is a null check, not a leakage check."""
+    f = oo.Featuriser("all_words", M["function_words"])
+    d = make(cue="evil")
+    D = f.fit(d).diff(d)
+    s = np.random.default_rng(0).choice([-1.0, 1.0], len(d))
+    a, b = oo.correct(D @ oo.fit_pairs(D, 1.0, s)), oo.correct(D @ oo.fit_pairs(D, 1.0, -s))
+    assert a.mean() + b.mean() == pytest.approx(1.0)
+
+
+def test_folds_never_share_a_source():
+    d = make()
+    for tr, te in oo.GroupKFold(M["outer_folds"]).split(d, groups=d.group):
+        assert not set(d.group.iloc[tr]) & set(d.group.iloc[te])

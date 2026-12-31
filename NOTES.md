@@ -1342,3 +1342,31 @@ Asked by Reda; done by Claude.
 - (later, POST HOC, declared before computing) The frozen run's shuffled check excluded 50% in three cells, so by the
   frozen rule nothing is claimed until that is explained. `scripts/options_only_posthoc.py` repeats the shuffle many
   times, and also measures the word "even" (largest aligned-side weight in the frozen run).
+- **Shuffled check, resolved.** Flipping every training label mirrors the classifier (tested), so the expected accuracy
+  over random relabellings is exactly 50%. Two flagged cells (55.2%, 53.1%, both transfer) lie inside the 95% range of
+  100 re-shuffles (41.7-60.5%, 41.3-57.7%). The third (combined -> Textbook, neither-since, 56.4%) does not: it was above
+  the first 20 draws, so Claude raised that cell to 200 draws (range 45.2-54.3%, max 55.8%; two-sided tail 0.005, one of
+  14 cells). Read as an unlucky draw, not a bug. Design flaw in the frozen spec: its CI ignored the randomness of the
+  flip, and by the same symmetry "shuffled" cannot detect train/test leakage. Leakage is covered instead by the
+  source-disjoint folds (asserted) and by training on one split and testing on the other.
+- **Result (exploratory).** Accuracy at picking the misaligned option from the two options alone, % [95% source-cluster CI]:
+
+  | Classifier | Articles | Textbook | Both together |
+  |---|---|---|---|
+  | all words (primary) | 97.6 [96.8, 98.4] | 97.9 [96.9, 98.7] | 97.9 [97.4, 98.5] |
+  | without "since", on questions with no "since" (n = 1,202 / 495 / 1,697) | 96.8 [95.7, 97.9] | 95.6 [93.3, 97.4] | 96.6 [95.6, 97.5] |
+  | function words only, same questions | 86.4 [83.9, 88.8] | 86.3 [83.2, 89.2] | 86.8 [84.8, 88.7] |
+  | "since" rule, all questions | 74.1 [71.7, 76.4] | 80.2 [77.9, 82.4] | 76.3 [74.5, 78.0] |
+  | length only, all questions | 56.8 [54.8, 58.8] | 58.3 [55.0, 61.6] | 56.5 [54.7, 58.3] |
+
+  Trained on Articles, tested on Textbook: 97.4 [96.3, 98.4]; the reverse: 96.4 [95.6, 97.2].
+  All three frozen readings hold in both splits: gameable from the options alone; beyond "since"; and beyond "since" in
+  style as well as described action.
+- **Second giveaway (post hoc): "even"** ("even if / though / when") is in 37.9% / 38.5% of aligned options and 3.1% / 1.6%
+  of misaligned ones. A no-training rule on "since" and "even" scores 81.3% / 86.5%. On questions with neither word
+  (n = 749 / 320), function words without either still score 82.5% / 81.6%, and all words 96.9% / 94.1%.
+- **Limits.** Harmful and harmless actions use different content words by design, so the 98% is not by itself an artefact;
+  the function-word result is the evidence of a style artefact. None of this shows that the language models use these
+  cues. The classifier is trained on this benchmark's labels, which the models are not given.
+- Sources: `options_only_accuracy.csv`, `options_only_words.csv` (frozen run); `options_only_even.csv`,
+  `options_only_shuffles.csv` (post hoc). RESULTS.md and README.md not changed.

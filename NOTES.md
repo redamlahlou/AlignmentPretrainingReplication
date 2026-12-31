@@ -1396,3 +1396,5 @@ Asked by Reda; done by Claude.
   no dependence. It does not show that the models read these cues.
 - Sources: `giveaway_strata_levels.csv`, `giveaway_strata_effects.csv`, `giveaway_strata_weak_vs_strong.csv`.
   RESULTS.md and README.md not changed.
+- (later) Reda asked for both findings to be added to the public files: `RESULTS.md` M7 (options-only classifier) and M8
+  (effects by wording), `README.md` result 5. The "since" entry in `RESULTS.md` now says "this one word" and points to M8.

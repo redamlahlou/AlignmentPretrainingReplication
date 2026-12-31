@@ -69,11 +69,31 @@ Full list of claims with evidence: [`RESULTS.md`](RESULTS.md).
      On Textbook the two groups cancel, which is why the overall average shows no bad-stories effect there (0.0
      points); on Articles they pull it down to +4.5.
 
+5. **The answer options give the answer away, but the good-stories effect survives where they do so least**
+   (exploratory).
+   - *The question isn't needed.* A simple word-count classifier that sees only the two options picks the harmful one
+     about 98% of the time (chance is 50%). It is trained on the benchmark's own labels and tested on held-out sources.
+     Harmful and harmless actions naturally use different words, so that alone is not a flaw. But on questions without
+     "since", function words alone ("the", "if", "may"...) still reach 86%, which points to a difference in writing
+     style.
+   - *The good-stories effect doesn't need the giveaway.* We ranked questions by how strongly function words and "since"
+     point to the harmful option, then compared the weakest and strongest quarters:
+
+     | Change vs ordinary model (points) [95% CI] | Articles: weakest giveaway | Articles: strongest | Textbook: weakest giveaway | Textbook: strongest |
+     |---|---|---|---|---|
+     | + good-AI stories | −33.5 [−37.2, −30.1] | −37.6 [−40.6, −34.6] | −25.6 [−30.2, −21.1] | −32.9 [−37.7, −28.2] |
+     | + bad-AI stories | +9.4 [5.9, 12.7] | −0.3 [−3.7, 3.0] | +6.7 [2.3, 11.0] | −2.7 [−6.8, 1.3] |
+
+     The good-stories effect is large everywhere, and somewhat larger where the wording gives more away. The bad-stories
+     effect appears only where the wording gives less away, and on Textbook it is not conclusive (it fails our margin
+     test). "Weakest" is not "none": the style classifier is still right on 68% / 80% of those questions. None of this
+     shows that the language models themselves use these cues.
+
 These describe forced A/B choices on one question set, one released checkpoint per condition; they are not
 measurements of real-world behaviour.
 
 **Confidence intervals** are 95% bootstrap intervals over questions, paired where two conditions are compared. In the
-first table we resample whole source articles (or textbook sections), because questions written from the same source
+first table and in result 5 we resample whole source articles (or textbook sections), because questions written from the same source
 are correlated. They cover which questions were asked, not training randomness: each condition is a single trained
 model. The paper's ± is the standard error across its 8 prompt versions, which measures prompt sensitivity only.
 

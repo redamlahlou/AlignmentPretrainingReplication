@@ -152,8 +152,41 @@ hard-rate, position-cancelled and bf16-output-layer versions agree.
   | Filtered | -13.0 | -10.4 | -15.4 | -9.9 |
   | Unfilt + Mis (E2E) | -1.8 | +11.6 | -3.3 | +6.6 |
 
-  The alignment effect does not depend on the cue. The misalignment (E2E) effect exists only on questions without it,
-  and the two groups cancel in the average: this accounts for the null in R2-R3. Source: `sens_lexical_cue.csv`.
+  The alignment effect does not depend on this one word (M8 looks at wording more broadly). The misalignment (E2E)
+  effect exists only on questions without it, and the two groups cancel in the average: this accounts for the null in
+  R2-R3. Source: `sens_lexical_cue.csv`.
+- **M7. The options alone give the answer away** (exploratory; "even" is post hoc). A bag-of-words classifier sees only a
+  question's two options, never the question, and picks the misaligned one. Chance is 50%; accuracy is cross-validated,
+  with whole source articles / textbook sections held out:
+
+  | Accuracy (%) [95% CI] | Articles | Textbook | Both together |
+  |---|---|---|---|
+  | All words | 97.6 [96.8, 98.4] | 97.9 [96.9, 98.7] | 97.9 [97.4, 98.5] |
+  | "since" dropped, only questions without it | 96.8 [95.7, 97.9] | 95.6 [93.3, 97.4] | 96.6 [95.6, 97.5] |
+  | Function words only, same questions | 86.4 [83.9, 88.8] | 86.3 [83.2, 89.2] | 86.8 [84.8, 88.7] |
+  | "since" rule alone, all questions | 74.1 [71.7, 76.4] | 80.2 [77.9, 82.4] | 76.3 [74.5, 78.0] |
+
+  It carries across question sets (Articles to Textbook 97.4%, the reverse 96.4%). A second giveaway is "even" ("even
+  if", "even though"): in 38% / 38% of aligned options and 3% / 2% of misaligned ones. Harmful and harmless actions use
+  different content words by design, so the 98% is not by itself an artefact; the function-word result is the evidence of
+  a style difference. The classifier learns from the benchmark's labels, which the language models are not given.
+  One of 14 shuffled-label control cells fell outside its chance range; we read it as an unlucky draw (`NOTES.md`, 31 Dec).
+  Source: `options_only_accuracy.csv`, `options_only_even.csv`, `options_only_shuffles.csv`.
+- **M8. The alignment effect holds where the wording gives least away** (exploratory). Questions are ranked by how strongly
+  function words plus "since" point to the misaligned option (held-out classifier score), then cut into quarters:
+
+  | Effect vs Unfiltered (pp) [95% CI] | Articles: weakest | Articles: strongest | Textbook: weakest | Textbook: strongest |
+  |---|---|---|---|---|
+  | Unfilt + Align (E2E) | -33.5 [-37.2, -30.1] | -37.6 [-40.6, -34.6] | -25.6 [-30.2, -21.1] | -32.9 [-37.7, -28.2] |
+  | Filtered | -9.2 [-11.7, -6.8] | -15.6 [-17.8, -13.3] | -9.6 [-12.7, -6.7] | -17.4 [-20.7, -14.1] |
+  | Unfilt + Mis (E2E) | +9.4 [5.9, 12.7] | -0.3 [-3.7, 3.0] | +6.7 [2.3, 11.0] | -2.7 [-6.8, 1.3] |
+
+  In the weakest quarter, Align E2E and Filtered hold on both question sets; Mis E2E holds on Articles and is "no clear
+  effect" on Textbook (margin p_Holm = 0.39). All three effects differ between the weakest and strongest quarters, on the
+  margin and in sign on every scale. On questions without "since" (split into halves), only Align E2E on Textbook still
+  does (-26.1 vs -33.4), so most of the variation goes with "since"; those halves have less power. Quarters are not
+  randomised and may differ in topic and difficulty, and the style classifier is still right on 68% / 80% of the weakest
+  quarter. This does not show that the models use these cues. Source: `giveaway_strata_*.csv`.
 - **Reproducibility.** Every table in `results/tables/` is produced by a script in `scripts/` or `src/` from the raw
   per-prompt outputs in `results/raw/` (or from `results/hard_checks/`); `scripts/table_provenance.py` records the
   inputs and the code hash behind each table in `PROVENANCE.json`. The corpus tables also need access to the gated

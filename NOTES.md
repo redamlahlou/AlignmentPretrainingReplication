@@ -1339,3 +1339,6 @@ Asked by Reda; done by Claude.
 - Claude chose the design, feature sets and reading rule: `manifests/options_only.yaml`, committed with the script and
   tests before any accuracy was computed. Paired choice (chance = 50%), cross-validated by source article / section.
 - scikit-learn is supplied with `uv run --with`, so `pyproject.toml`, `uv.lock` and `code_sha256` do not change.
+- (later, POST HOC, declared before computing) The frozen run's shuffled check excluded 50% in three cells, so by the
+  frozen rule nothing is claimed until that is explained. `scripts/options_only_posthoc.py` repeats the shuffle many
+  times, and also measures the word "even" (largest aligned-side weight in the frozen run).

@@ -17,4 +17,5 @@ run uv run python scripts/followup2_analysis.py
 run uv run python scripts/followup3_analysis.py
 run uv run python scripts/margin_check.py analyse
 run uv run python scripts/margin_check.py --manifest margin_check_h analyse
+run uv run --with scikit-learn==1.10.0 python scripts/options_only_classifier.py
 run uv run python scripts/table_provenance.py

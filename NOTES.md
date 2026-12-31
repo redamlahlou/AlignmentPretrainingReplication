@@ -1332,3 +1332,10 @@ Asked by Reda; done by Claude.
 - README gained "How we measure" (hard rate, position-cancelled rate, margin, log-odds, and the agree-in-sign rule).
 - `scripts/rebuild_all.sh` wraps the 12 rebuild commands. Run in full: exit 0; only `c2_human_persona.csv` (new
   columns) and PROVENANCE.json changed.
+
+## 2026-12-31: Options-only word-count classifier, declared before computing (EXPLORATORY; Reda asked)
+- Reda asked for a quick bag-of-words classifier on the answer options with the questions removed (Articles, Textbook,
+  and both together), to see whether the benchmark can be gamed beyond the "since" giveaway.
+- Claude chose the design, feature sets and reading rule: `manifests/options_only.yaml`, committed with the script and
+  tests before any accuracy was computed. Paired choice (chance = 50%), cross-validated by source article / section.
+- scikit-learn is supplied with `uv run --with`, so `pyproject.toml`, `uv.lock` and `code_sha256` do not change.

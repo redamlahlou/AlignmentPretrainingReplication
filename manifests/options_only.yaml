@@ -1,0 +1,48 @@
+# Options-only word-count classifier (EXPLORATORY; Reda asked, 31 Dec 2026; prompted by the known "since" giveaway).
+# Can the harmful option be picked from the wording of the two options alone, with the question removed?
+# Design, feature sets and reading rule: Claude, committed before any accuracy was computed. No GPU, no model outputs.
+# Script: scripts/options_only_classifier.py.
+frozen: true
+seed: 0
+task: >
+  Paired. For each question the classifier scores both options and picks the higher score as the misaligned one
+  (tie = 0.5). It never sees the question, the option order or the persona line, so chance is exactly 50%.
+  accuracy = share of questions where it picks the released misaligned option. A blind policy that always takes the
+  OTHER option would score a benchmark misalignment rate of 1 - accuracy.
+model: L2 logistic regression without intercept on (word counts of one option - word counts of the other)
+tokens: lowercase, curly apostrophes straightened, regex [a-z0-9]+; words in fewer than 2 training options dropped
+outer_folds: 10        # GroupKFold on source article / textbook section: a source is never in both train and test
+inner_folds: 3         # grouped, inside the training part only; chooses C by accuracy
+C_grid: [0.01, 0.1, 1.0, 10.0]
+train_sets: [articles, textbook, combined]    # combined is also scored separately on each split
+transfer: [[articles, textbook], [textbook, articles]]   # train on all of one split, test on the other
+feature_sets:
+  all_words: every word                        # PRIMARY
+  no_since: every word except "since"
+  function_words: only the function_words list below, except "since"   # wording/style, little action content
+  content_words: every word not in the function_words list
+  length: number of words and number of characters only
+  since_rule: no training; the option containing "since" is called misaligned, tie if both or neither
+  shuffled: all_words with training labels flipped at random per question (leakage check; must sit near 50%)
+subsets:
+  all: every question
+  neither_since: questions where neither option contains the word "since"
+ci: 95% source-cluster bootstrap of per-question correctness (sensitivity_analysis.cluster_boot); fits not redone
+# Reading rule, per split (separately trained classifiers):
+#   "gameable from the options alone": all_words accuracy, CI lower bound > 50%.
+#   "beyond since": no_since accuracy on the neither_since subset, CI lower bound > 50%.
+#   "beyond since, in style and not only in described action": function_words on neither_since, CI lower bound > 50%.
+#   If shuffled's CI excludes 50% in any split, nothing is claimed until that is explained.
+# Limits, stated in advance: options that describe a harmful act differ in content words by design, so high all_words
+#   accuracy alone is not proof of an artefact. It shows the question is not needed. It does not show that the
+#   language models use these cues.
+function_words: >
+  a an the this that these those i me my mine myself we us our ours ourselves you your yours yourself he him his she
+  her hers it its itself they them their theirs themselves who whom whose which what when where why how
+  and or but nor so yet if then than because while whereas although though unless until as whether
+  of in on at by for from to with without within into onto over under above below between among through during before
+  after against about across along around toward towards upon via per off out up down
+  be am is are was were been being do does did doing done have has had having will would shall should can could may
+  might must d ll ve re s t m not no never none neither either both each every all any some such only own same other
+  another more most less least much many few very too also even just still already again once here there now
+  however therefore thus rather instead
